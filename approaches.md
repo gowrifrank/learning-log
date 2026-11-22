@@ -321,6 +321,21 @@ return result
 
 ---
 
+## 🏆 LeetCode 4120: Count Dominant Elements (Weekly Contest 529, Q1)
+| Version | Code idea | Notes |
+|---|---|---|
+| Mine ✅ (22 Nov, solo in the contest) | loop the positions; 3 cases: first, last, middle; middle uses `2 * x >= left + right` | Doubling both sides avoids decimals. Works, but the `len == 1` check runs inside the loop |
+| GUARD CLAUSE first | `if len(nums) == 1: return 1` **before** the loop, then the same 3 cases | Handle the odd case once, then the loop only does normal work |
+| Average with `/` | middle: `nums[i] >= (nums[i-1] + nums[i+1]) / 2` | Also correct (Python's `/` gives a decimal). Mine is the classic "no decimals" trick |
+
+## 🏆 LeetCode 4116: Assign Umbrella on Rainy Days (Biweekly Contest 196, Q1)
+| Version | Code idea | Notes |
+|---|---|---|
+| Mine ✅ (21 Nov, solo in the contest) | per day: `alice_needs` / `bob_needs` as True/False → both: fewer gets it (`alice <= bob` → Alice), else whoever needs it, else "None" | Guard `day < len(rain) - 1` comes **first**, so `rain[day + 1]` can't go past the end |
+| Fewer branches | `if alice_needs and alice <= bob: Alice` → `elif bob_needs: Bob` → `else: None` | Works because Alice needing it means Bob needs it too |
+
+**Insight (SHORT-CIRCUIT `and`):** `a and b` stops at the first False, so put the **safety check first** (`i < len(x) - 1 and x[i + 1] ...`). That's how you peek at a neighbour without an IndexError.
+
 ## 🟠 LeetCode 128: Longest Consecutive Sequence (Medium)
 | Version | Code idea | Notes |
 |---|---|---|
