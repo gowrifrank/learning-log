@@ -321,6 +321,21 @@ return result
 
 ---
 
+## 🟠 LeetCode 2785: Sort Vowels in a String (Medium)
+| Version | Code idea | Notes |
+|---|---|---|
+| Mine ✅ (23 Nov) | collect vowels → `.sort()` → `list(s)` → walk positions, vowel spot gets `stringlist[i]`, `i += 1` → `"".join` | Own code from the STEP skeleton. 78 ms |
+| Sorted list straight away | `vowels = sorted(ch for ch in s if ch in "aeiouAEIOU")` | `sorted()` takes the letters and gives back a sorted **list** in one line |
+| `iter` + `next` | `it = iter(vowels)` then `next(it)` at each vowel spot | Python hands out "the next one" for you, so no counter. New tool, for later |
+
+**Insight:** the same CONVERT → CHANGE → CONVERT BACK as Mutations and 1528, plus the "next one" counter from 1561. Consonants never move, so only the vowel **spots** matter.
+
+```python
+pets = ['c', 'a', 't']
+str(pets)        # "['c', 'a', 't']"  the printout of the list, brackets and all ❌
+"".join(pets)    # "cat"              the letters glued together ✅
+```
+
 ## 🏆 LeetCode 4120: Count Dominant Elements (Weekly Contest 529, Q1)
 | Version | Code idea | Notes |
 |---|---|---|

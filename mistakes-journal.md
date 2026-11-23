@@ -18,7 +18,7 @@
 | Grow a list | 🟢 quick check ✅ 10-18 | `x = []` then `x.append(item)`, never `x[0] = item` on an empty list |
 | Items vs positions | 🔴 9 slips | `for item in x:` → use `item`. `for i in range(len(x)):` → use `x[i]` |
 | Function vs method | 🟡 | `sorted(x)`, `len(x)`, `max(x)` (around) · `x.sort()`, `x.append()` (after the dot) |
-| The `or` trap | 🔴 new 11-18 (Minion Game) | `x == 'a' or x == 'e'` (full question on each side) · better: `x in "aeiou"` · never `x != 'a' or 'e'` (always True) |
+| The `or` trap | 🔴 2 slips (11-18 Minion Game, 11-23 2785 — brackets don't fix it) | `x == 'a' or x == 'e'` (full question on each side) · better: `x in "aeiou"` · never `x != 'a' or 'e'` (always True) |
 | Gives back vs changes itself | 🔴 new 11-18 (1561: `sorted(piles)` thrown away) | `x = sorted(x)` (gives back, catch it!) · `x.sort()` (changes x, returns `None`, so never `x = x.sort()`) |
 | `=` vs `==` | 🟡 | `=` stores, `==` compares |
 | `return` vs `print` | 🟡 slipped again 11-02 (LeetCode 58 → null) | `return` only inside `def`. HackerRank main code → `print` |
@@ -470,5 +470,12 @@ for l in range(len(nums)):          # l = 0..5 (big list)
 - `for item in nums:` used only to repeat (`item` unused) → "keep going while ..." is a `while`
 - `print(count)` ❌ → `return` (focus area #7 again)
 - ❓ Asked: does `set()` sort? **No.** Small numbers only look sorted; `sorted(set(x))` if order is needed
-- **Lesson:** passing the examples isn't proof. Invent a case where the answer is somewhere else (here, a longer run that doesn't start at the smallest number)
+- **Lesson (128):** passing the examples isn't proof. Invent a case where the answer is somewhere else (here, a longer run that doesn't start at the smallest number)
 
+
+### 2026-11-23: LeetCode 2785, Sort Vowels in a String (Medium) 🟡 → ✅
+- 😩 "Forgot everything", but the skeleton shape (collect → `.sort()` → counter walk) was right first time
+- `newstring = []` then `newstring = s` ❌ the second line **replaced** the list with the string → **TypeError: 'str' object does not support item assignment** → `list(s)`
+- `vowel in 'aeiou' or 'AEIOU'` ❌ the `or` trap **again** (2nd time, both `if`s). Then I added brackets, `(vowel in 'aeiou') or ('AEIOU')`, but that's just how Python already reads it, so still always True. The clue: the output had **every** letter sorted (l, t, c, d too) → `vowel in 'aeiouAEIOU'`
+- `str(newstring)` ❌ gave `"['E', 'O', ...]"` (brackets inside the answer) → `"".join(newstring)`
+- **Lesson:** read the wrong output like a clue. "Everything changed" = my `if` is always True. Brackets/quotes in the answer = I turned a list into text with `str()` instead of `join`
