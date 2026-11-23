@@ -21,6 +21,7 @@
 | The `or` trap | 🔴 2 slips (11-18 Minion Game, 11-23 2785 — brackets don't fix it) | `x == 'a' or x == 'e'` (full question on each side) · better: `x in "aeiou"` · never `x != 'a' or 'e'` (always True) |
 | Gives back vs changes itself | 🔴 new 11-18 (1561: `sorted(piles)` thrown away) | `x = sorted(x)` (gives back, catch it!) · `x.sort()` (changes x, returns `None`, so never `x = x.sort()`) |
 | Call it with `()` | 🟡 new 11-23 (No Idea!: `input.split()`; 11-19 `min.nums`) | `input()`, `min(x)`: the `()` **runs** it. Error says `'builtin_function_or_method'` → look for missing `()` |
+| Don't shadow built-ins | 🔴 new 11-23 (`min = min(nums)` → UnboundLocalError) | `low = min(nums)` · never call a variable `min` `max` `sum` `list` `str` `set` `input` `len` (they turn a different colour in VS Code) |
 | `=` vs `==` | 🟡 | `=` stores, `==` compares |
 | `return` vs `print` | 🟡 slipped again 11-02 (LeetCode 58 → null) | `return` only inside `def`. HackerRank main code → `print` |
 | Nested data `[name, score]` | 🟢 got it 10-18 (Nested Lists + quick check ✅) | `pair[0]` = name, `pair[1]` = score |
@@ -486,3 +487,13 @@ for l in range(len(nums)):          # l = 0..5 (big list)
 - `list(input.split())` ❌ `input` without `()` never **runs**, so `.split` was asked of the function itself (AttributeError: 'builtin_function_or_method' ...) → `input().split()` (already a list, so `list(...)` adds nothing)
 - `else: happiness -= 1` ❌ `else` = **everything** not in A, so a number in neither A nor B lost a point. The sample passed anyway → `elif value in B:`
 - **Lesson:** before writing `else`, count the cases. Three cases (A, B, neither) need `if` + `elif`, with no `else`
+
+### 2026-11-23: Day 08 Ex 2–6 (sets & tuples) 🟡 → ✅ Day 08 complete
+- ✅ Swap first try (`(a, b) = (b, a)`; brackets optional, the comma makes the tuple). Explained why `a = b; b = a` leaves both 9
+- `min = min(nums)` inside the function ❌ **shadowing**: the `=` makes `min` a local name for the whole function, so the right side hits an empty box (UnboundLocalError) → `low` / `high`. Never name a variable `min`, `max`, `sum`, `list`, `str`, `set`, `input`, `len`
+- `print` inside `min_max` instead of `return` ❌ (focus area #7 again) → `return low, high`
+- `values = min_max(...)` printed `(3, 11)` with brackets → unpack: `low, high = min_max(...)`
+- Ex 4: lines indented with no block above ❌ (IndentationError stops the **whole file**) · `" ".split(list)` (split is text-first; `join` is separator-first) · then dropped `.split()` → `len`/`set` counted **letters** (a string = a row of characters); spotted it myself
+- Ex 5: `&` used for "only one of us" ❌ (same as "share") → `^`
+- Ex 6 ✅ first try (`not in` → add, else print + `break`). Tip: `for n in nums:` since the position is never used (focus area #1)
+- **Lesson:** a name points to ONE thing. Built-in tools are names too, so don't reuse them
