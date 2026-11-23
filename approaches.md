@@ -25,7 +25,7 @@
 | **GREEDY** | At every step, make the choice that's best right now (often after sorting) | 1561 (give Bob the smallest, take the pile just below Alice's), 1689 |
 | **COUNT EACH SPOT'S SHARE** | Instead of listing every piece, work out how much each position adds and sum those | The Minion Game (pieces from position i = `len - i`) |
 | **FIND THE START** | Only begin work where something starts (e.g. `num - 1` missing), so nothing is counted twice | 128 |
-| **SET FOR FAST `in`** | Turn the list into a set when you'll ask "is x there?" many times | 128, 1832 |
+| **SET FOR FAST `in`** | Turn the list into a set when you'll ask "is x there?" many times | 128, 1832, No Idea! |
 | **SORT FIRST** | Sorting puts the small and big items in known places, so the pattern becomes positions | 1561, 2160 |
 
 ## ⚖️ How to judge an approach
@@ -320,6 +320,21 @@ return result
 - A **write pointer** is a position that jumps forward by its own rule (`+= 2`), separate from the loop. It's like TWO POINTERS from LeetCode 344, but used for *writing* instead of *swapping*.
 
 ---
+
+## 🔥 HackerRank: No Idea! (Medium)
+| Version | Code idea | Notes |
+|---|---|---|
+| `if` + `else` ❌ | `+1` if in A, else `-1` | Passes the sample by luck. A number in **neither** set wrongly loses a point |
+| Mine ✅ (23 Nov) | A and B as **sets**, loop the array: `if value in A: +1` · `elif value in B: -1` | Everything stays text, no `int()` needed. 50/50 |
+| A and B as **lists** | same loop, but `A = input().split()` | Correct answers, but each `in` scans the whole list: 100,000 × 100,000 checks → timeouts |
+| One line with `sum` | `sum((v in A) - (v in B) for v in inputlist)` | `True` counts as 1, `False` as 0. Clever, for later |
+
+**Insight:** count the cases before writing `else`. Here there are **three** (A, B, neither), so `else` (which means "everything left over") would lump two of them together. When the sample passes, invent an input for the case it doesn't show (here, a number in neither set).
+
+```python
+"5" in {"5", "7"}   # True:  text vs text
+"5" in {5, 7}       # False: text 5 is not the number 5, so keep everything the same type
+```
 
 ## 🟠 LeetCode 2785: Sort Vowels in a String (Medium)
 | Version | Code idea | Notes |

@@ -20,6 +20,7 @@
 | Function vs method | 🟡 | `sorted(x)`, `len(x)`, `max(x)` (around) · `x.sort()`, `x.append()` (after the dot) |
 | The `or` trap | 🔴 2 slips (11-18 Minion Game, 11-23 2785 — brackets don't fix it) | `x == 'a' or x == 'e'` (full question on each side) · better: `x in "aeiou"` · never `x != 'a' or 'e'` (always True) |
 | Gives back vs changes itself | 🔴 new 11-18 (1561: `sorted(piles)` thrown away) | `x = sorted(x)` (gives back, catch it!) · `x.sort()` (changes x, returns `None`, so never `x = x.sort()`) |
+| Call it with `()` | 🟡 new 11-23 (No Idea!: `input.split()`; 11-19 `min.nums`) | `input()`, `min(x)`: the `()` **runs** it. Error says `'builtin_function_or_method'` → look for missing `()` |
 | `=` vs `==` | 🟡 | `=` stores, `==` compares |
 | `return` vs `print` | 🟡 slipped again 11-02 (LeetCode 58 → null) | `return` only inside `def`. HackerRank main code → `print` |
 | Nested data `[name, score]` | 🟢 got it 10-18 (Nested Lists + quick check ✅) | `pair[0]` = name, `pair[1]` = score |
@@ -479,3 +480,9 @@ for l in range(len(nums)):          # l = 0..5 (big list)
 - `vowel in 'aeiou' or 'AEIOU'` ❌ the `or` trap **again** (2nd time, both `if`s). Then I added brackets, `(vowel in 'aeiou') or ('AEIOU')`, but that's just how Python already reads it, so still always True. The clue: the output had **every** letter sorted (l, t, c, d too) → `vowel in 'aeiouAEIOU'`
 - `str(newstring)` ❌ gave `"['E', 'O', ...]"` (brackets inside the answer) → `"".join(newstring)`
 - **Lesson:** read the wrong output like a clue. "Everything changed" = my `if` is always True. Brackets/quotes in the answer = I turned a list into text with `str()` instead of `join`
+
+### 2026-11-23: HackerRank No Idea! (Medium) 🟡 → ✅ 50/50
+- 💡 Own idea: no `int()` needed, because we only ask "is it there?", never do maths. Rule: list, A and B all the same type (all text)
+- `list(input.split())` ❌ `input` without `()` never **runs**, so `.split` was asked of the function itself (AttributeError: 'builtin_function_or_method' ...) → `input().split()` (already a list, so `list(...)` adds nothing)
+- `else: happiness -= 1` ❌ `else` = **everything** not in A, so a number in neither A nor B lost a point. The sample passed anyway → `elif value in B:`
+- **Lesson:** before writing `else`, count the cases. Three cases (A, B, neither) need `if` + `elif`, with no `else`
