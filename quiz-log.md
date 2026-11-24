@@ -208,3 +208,9 @@ for n in [1, 2, 3, 4]:
 - **Q3** positions loop → skipped ❌ → `for i in range(len(nums)): print(i)` prints 0 1 2 (letters vs positions, focus area #1)
 - **Quick** `" ".join(["hi", "there"])` → skipped ❌ → `'hi there'`: the glue goes first, the list goes inside
 - **Still shaky:** positions loops (`range(len(...))`), and `join` (new from 1816)
+
+## 2026-11-24 Warm-up (Day 08 + No Idea! review) 2.75/3
+- **Q1** `low, high = min(nums), max(nums)` → `2 9` ✅ (the right side becomes a tuple first, then it's unpacked)
+- **Q2** `max = max(nums)` inside a def → "local variable, rename it to largest" ✅ · error name ¾: it's **UnboundLocalError** (the local box exists but is still empty), not "max not defined" (that would be a NameError)
+- **Q3** +1 / −1 / nothing → Option 2 `elif x in B` ✅ "else lumps B and the rest together"
+- **Still shaky:** naming the exact error (UnboundLocalError vs NameError)

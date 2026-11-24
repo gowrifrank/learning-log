@@ -25,7 +25,7 @@
 | **GREEDY** | At every step, make the choice that's best right now (often after sorting) | 1561 (give Bob the smallest, take the pile just below Alice's), 1689 |
 | **COUNT EACH SPOT'S SHARE** | Instead of listing every piece, work out how much each position adds and sum those | The Minion Game (pieces from position i = `len - i`) |
 | **FIND THE START** | Only begin work where something starts (e.g. `num - 1` missing), so nothing is counted twice | 128 |
-| **SET FOR FAST `in`** | Turn the list into a set when you'll ask "is x there?" many times | 128, 1832, No Idea! |
+| **SET FOR FAST `in`** | Turn the list into a set when you'll ask "is x there?" many times | 128, 1832, No Idea!, 217 |
 | **SORT FIRST** | Sorting puts the small and big items in known places, so the pattern becomes positions | 1561, 2160 |
 
 ## ⚖️ How to judge an approach
@@ -320,6 +320,16 @@ return result
 - A **write pointer** is a position that jumps forward by its own rule (`+= 2`), separate from the loop. It's like TWO POINTERS from LeetCode 344, but used for *writing* instead of *swapping*.
 
 ---
+
+## 🟢 LeetCode 217: Contains Duplicate (Day 08 bonus)
+| Version | Code idea | Notes |
+|---|---|---|
+| Mine, Way 2 ✅ (24 Nov) | `newset = set(nums)`, then `if len(nums) == len(newset): return False / else: return True` | Came to me first. Always builds the whole set |
+| One line | `return len(nums) != len(set(nums))` | `if X: return True / else: return False` is just `return X` |
+| Mine, Way 1 ✅ submitted | `seen = set()` → `for number in nums:` → `in seen` → `return True`, else `.add` → **after** the loop `return False` | Stops at the first repeat (EARLY EXIT). Day 08 Ex 6 with `return` |
+| Way 3: sort + neighbours | `nums.sort()`, then `nums[i] == nums[i - 1]` for `i` from 1 | No set needed (NEIGHBOUR COMPARE), but sorting is slower and changes the list |
+
+**Insight:** my first loop draft mixed **all three** ideas (`sort` + a safety check + a set). Pick one method and only keep the lines it needs. `return False` goes **after** the loop, because "no repeats" is only true once every number has been checked.
 
 ## 🔥 HackerRank: No Idea! (Medium)
 | Version | Code idea | Notes |
