@@ -502,3 +502,7 @@ for l in range(len(nums)):          # l = 0..5 (big list)
 - ✅ Way 2 (`len` vs `len(set)`) first try; ✅ `return False` placed **after** the loop
 - First loop draft mixed 3 methods: `nums.sort()` (not needed with a set) + `i < len(nums) and` (always True in `range(len(nums))`; that guard is only for peeking at `i + 1`) + `range(len)` with only `nums[i]` used (focus area #1) → `for number in nums:`
 - **Lesson:** pick ONE method and keep only the lines it needs. `if X: return True else: return False` → `return X`
+
+### 2026-11-25: LeetCode 2215, Find the Difference (Easy) ❌ → ✅
+- `set(nums1) ^ set(nums2)` on the setup lines AND `^` again later → both sets equal → `[[], []]` → plain sets first, maths in one place
+- `^` vs `-` mixed up: "in A but not B" = `A - B`; `^` = in exactly one of the two

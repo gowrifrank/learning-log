@@ -321,6 +321,15 @@ return result
 
 ---
 
+## 🟢 LeetCode 2215: Find the Difference of Two Arrays
+| Version | Code idea | Notes |
+|---|---|---|
+| Mine ✅ (25 Nov) | `set1 = set(nums1)`, `set2 = set(nums2)`, append `list(set1 - set2)` and `list(set2 - set1)` | Day 08 Ex 5 again |
+| One line | `return [list(set1 - set2), list(set2 - set1)]` | Build the outer list directly |
+| Loop + `not in` | `[x for x in set1 if x not in set2]` | What `-` does for you |
+
+**Insight:** `-` = one circle minus the overlap; `^` = both circles minus the overlap. Do the maths in **one** place: plain sets first, then combine.
+
 ## 🟢 LeetCode 217: Contains Duplicate (Day 08 bonus)
 | Version | Code idea | Notes |
 |---|---|---|
