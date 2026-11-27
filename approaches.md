@@ -321,6 +321,15 @@ return result
 
 ---
 
+## 🔥 HackerRank: The Captain's Room
+| Version | Code idea | Notes |
+|---|---|---|
+| Mine ✅ (27 Nov) | dictionary count → print the room with count 1 | My own idea. COUNTING |
+| Two sets | new → `seen`, again → `repeated`; answer `seen - repeated` | Sets only |
+| Maths | `(k * sum(set(nums)) - sum(nums)) // (k - 1)` | Needs `int`; no loop of your own |
+
+**Insight:** a set remembers *whether*, a dictionary remembers *how many*.
+
 ## 🟢 LeetCode 2215: Find the Difference of Two Arrays
 | Version | Code idea | Notes |
 |---|---|---|
