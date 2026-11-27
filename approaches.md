@@ -1005,3 +1005,15 @@ Works, but goes through the sentence 5 times and repeats itself. **A is better.*
 ## 🔁 Loops (HackerRank)
 `range(0, n + 1)` gives n+1 items, but `range(n)` gives exactly n.
 **Insight:** for "do something n times", **`range(n)` is the default**. Only change the start or stop when the problem says so.
+
+## LeetCode 2405. Optimal Partition of String (Medium) · 2026-11-27
+**Idea (the box game):** fill boxes left to right; when the next letter is already in the current box, close it and open a new one. Count boxes.
+- `count` starts at **1** (one box is open before any letter).
+- The letter that causes the cut goes **into the new box**, so `.add(letter)` runs every time (write it once, after the `if`).
+- **Pattern:** GREEDY (cut only when forced → fewest pieces) + "seen before?" SET.
+
+## HackerRank: Check Strict Superset (Easy) · 2026-11-27 · 🏅 Python gold
+- `A > B` = A has everything in B **and** at least one extra. `>=` allows equal.
+- **ALL-MUST-PASS FLAG:** start `True`, only look for a failure, print once after the loop. (Starting `False` and flipping to `True` = "any passes" ≠ "all pass".)
+- `not A > B` reads as `not (A > B)`: the comparison runs first.
+- Shorter: `all(A > set(input().split()) for _ in range(n))`

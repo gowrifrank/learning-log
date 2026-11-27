@@ -506,3 +506,8 @@ for l in range(len(nums)):          # l = 0..5 (big list)
 ### 2026-11-25: LeetCode 2215, Find the Difference (Easy) ❌ → ✅
 - `set(nums1) ^ set(nums2)` on the setup lines AND `^` again later → both sets equal → `[[], []]` → plain sets first, maths in one place
 - `^` vs `-` mixed up: "in A but not B" = `A - B`; `^` = in exactly one of the two
+
+### 2026-11-27 · Check Strict Superset + LeetCode 2405
+- `set(value) not in setA`: `in` asks "is this ONE item inside", not "is this set inside". Use `>` / `<=` for set-vs-set.
+- Flag the wrong way round: started False and flipped to True on a pass ("any") when the problem wanted "all". Rule: start True, flip only on a failure.
+- 2405: counter started at 0 (one box is already open → 1); the repeating letter was only added in `else`, so it got lost instead of starting the new box.

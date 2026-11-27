@@ -19,6 +19,7 @@
 | Solved on | Site | Problem | File |
 |---|---|---|---|
 | 2026-11-21 | LeetCode | 🏆 4116 Assign Umbrella on Rainy Days (Biweekly 196 Q1, solo) | `leetcode/2026-11-21_4116_assign_umbrella_on_rainy_days.py` (on disk, not committed yet) |
+| 2026-11-27 | HackerRank | 🏅 Check Strict Superset (Python gold) | `hackerrank/2026-11-27_check_strict_superset.py` (on disk, not committed yet) |
 
 ## 📘 Lessons
 | Day | Topic | Written | Committed |
@@ -41,7 +42,7 @@
 | 4 | 2–8 Nov (vacation from 3 Nov) | Mon ≈ 0.5 h · Tue ≈ 0.1 h · Wed ≈ 0.1 h · Thu ≈ 0.5 h · Fri ≈ 0.1 h | Sat ≈ 0.3 h · Sun ≈ 0.3 h (Diwali) | Mon: LeetCode 58 (fixed `print` → `return`, `append` list-in-list) · Tue: train day, LeetCode 1920 committed from the bank · Wed: progress update · Thu: LeetCode 2011 (first try) + 1470 · Sat: LeetCode 1431 (first try), contest rules (no penalty for skipping) · Sun: LeetCode 1678 (`.replace()` refresher) | 1561 Coins (Medium) |
 | 5 | 9–15 Nov (vacation until 15 Nov) | Mon ≈ 0.1 h · Tue ≈ 0.1 h · Wed ≈ 0.1 h · Thu ≈ 0.1 h · Fri ≈ 0.1 h | Sat ≈ 0.1 h · Sun ≈ 0.1 h | Mon: LeetCode 1832 committed from the bank · Tue: LeetCode 2114 (tired day, code given; redo solo) · Wed: LeetCode 1816 (busy day, code given; `join` introduced) · Thu: LeetCode 1365 (code given) · Fri: LeetCode 1528 (code given) · Sat: LeetCode 1295 (code given) · Sun: LeetCode 2160 (code given) | 1561 Coins (Medium) · Day 08 · **after 15 Nov: relearn + redo 2114, 1816, 1365, 1528, 1295, 2160 solo** |
 | 6 | 16–22 Nov (back at the office) | Mon ≈ 0.5 h · Tue ≈ 0.7 h · Wed ≈ 1.5 h · Thu ≈ 1 h · Fri ≈ 0.1 h | Sat ≈ 2 h (Biweekly 196) · Sun ≈ 1.5 h (Weekly 529) | Mon: warm-up 1.5/4, LeetCode 2114 **solo redo** (spaces + 1), HackerRank String Split and Join (first try) · Tue: Day 08 lesson written, phone numbers scrubbed from git history, LeetCode 151 (**own Medium**), HackerRank Mutations · Wed: `self` explained, LeetCode 1561 (**own Medium**, GREEDY on paper; `sorted` vs `.sort()`), HackerRank The Minion Game (**own Medium**, COUNT EACH SPOT'S SHARE; the `or` trap) · Thu: `\|` PDF fix, Day 08 Ex 1 ✅ (tuples), LeetCode 128 (sets; start rule given on an off day), sets have no order · Fri: LeetCode 2785 given (not done) · Sat: contest rules (no help while live, rating if registered), 🏆 **Biweekly 196: Q1 solo** · Sun: 🏆 **Weekly 529: Q1 solo** | **Day 08 Ex 2–6** · LeetCode 2785 Sort Vowels · upsolve Q2 of both contests → re-teach Day 07 dictionaries (not clicking yet) · relearn 1365, 1528, 1295, 2160, **128** · Mutations slice challenge |
-| 7 | 23–29 Nov | Mon ≈ 2.7 h · Tue ≈ 1 h · Wed ≈ 0.5 h · Fri ≈ 0.7 h (so far) | | Mon: warm-up (unanswered), LeetCode 2785 (**own Medium**; `or` trap 2nd time, `str()` vs `join`), HackerRank No Idea! (**own Medium**, sets; `else` vs `elif` for 3 cases), 🏁 **Day 08 complete** (Ex 2–6: swap, `min_max` + unpack, shadowing `min`, unique words, set maths, first repeat) · Tue: warm-up 2.75/3, Orchestrate post-mortem + Dec plan, LeetCode 217 (Day 08 bonus, both ways) | **Tue 24 Nov plan:** LeetCode Medium + HackerRank Medium + Day 08 bonus LeetCode 217 (→ bank) + Day 07 dictionaries re-teach · upsolve both contest Q2s · commit 4116 from the bank · re-teach Day 07 dictionaries |
+| 7 | 23–29 Nov | Mon ≈ 2.7 h · Tue ≈ 1 h · Wed ≈ 0.5 h · Fri ≈ 2.5 h (so far) | | Mon: warm-up (unanswered), LeetCode 2785 (**own Medium**; `or` trap 2nd time, `str()` vs `join`), HackerRank No Idea! (**own Medium**, sets; `else` vs `elif` for 3 cases), 🏁 **Day 08 complete** (Ex 2–6: swap, `min_max` + unpack, shadowing `min`, unique words, set maths, first repeat) · Tue: warm-up 2.75/3, Orchestrate post-mortem + Dec plan, LeetCode 217 (Day 08 bonus, both ways) | **Tue 24 Nov plan:** LeetCode Medium + HackerRank Medium + Day 08 bonus LeetCode 217 (→ bank) + Day 07 dictionaries re-teach · upsolve both contest Q2s · commit 4116 from the bank · re-teach Day 07 dictionaries |
 
 > ⏱ **Hours are estimated automatically** by Claude from session activity (screenshot clocks, file edits, commit times), so I don't have to note them down. They're rough (±30 min).
 > 🌿 **Variable pace (from 20 Oct):** family comes first. Streaks (LeetCode + GitHub) are the daily minimum; lessons move at whatever pace life allows.
@@ -68,6 +69,7 @@
 | 2026-11-18 | The Minion Game | ✅ 🔥 **Medium** (paper first: who = first letter, how much = letters left; own countdown `multiplier`; fixed `append` (whole word = 1 item), list `.lower()`, and the `or` trap → `not in "AEIOU"`). Pending since 27 Oct ✅ |
 | 2026-11-23 | No Idea! | ✅ 🔥 **Medium** 50/50 (sets for fast `in`; own idea: keep everything as text, no `int()`; fixed `input` without `()`, and `else` → `elif value in B` for the "neither" case). 20 points from the Python gold badge |
 | 2026-11-27 | The Captain's Room | ✅ Easy (**own dictionary COUNTING idea**, first dict by hand since Day 07; 390/400, 10 from Python gold) |
+| 2026-11-27 | Check Strict Superset | ✅ Easy · 🏅 **PYTHON GOLD, 5 stars (max), 400 points** (`>` + all-must-pass flag). 🌧 In the bank |
 
 ## 🟠 LeetCode
 | Date | Problem | Result |
@@ -107,6 +109,7 @@
 | 2026-11-21 | 4116. Assign Umbrella on Rainy Days | ✅ 🏆 **Biweekly Contest 196 Q1: solo, no AI** (True/False "needs" flags, safety check first in the `and`). 🌧 In the bank |
 | 2026-11-22 | 4120. Count Dominant Elements | ✅ 🔥 🏆 **Weekly Contest 529 Q1: solo, no AI** (first / last / middle cases, `2 * x >= left + right`) |
 | 2026-11-25 | 2215. Find the Difference of Two Arrays | ✅ Easy (own code; fixed `^` → `-` and doing the set maths twice) |
+| 2026-11-27 | 2405. Optimal Partition of String | ✅ **Medium, own code** (GREEDY "boxes" + seen-set; fixed count start 1 and the lost repeat letter) |
 | 2026-11-24 | 217. Contains Duplicate | ✅ Easy, Day 08 bonus (**own code, both ways**: `len` + `set` first, then the "seen before?" loop; cleaned out a stray `sort`, an always-True guard and `range(len)`; 0 ms) |
 | 2026-11-23 | 2785. Sort Vowels in a String | ✅ 🔥 **Medium** (own code from the STEP skeleton; fixed `newstring = s` → `list(s)`, the `or` trap again → `in 'aeiouAEIOU'`, `str(list)` → `"".join`; 78 ms) |
 
