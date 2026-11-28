@@ -1017,3 +1017,9 @@ Works, but goes through the sentence 5 times and repeats itself. **A is better.*
 - **ALL-MUST-PASS FLAG:** start `True`, only look for a failure, print once after the loop. (Starting `False` and flipping to `True` = "any passes" ≠ "all pass".)
 - `not A > B` reads as `not (A > B)`: the comparison runs first.
 - Shorter: `all(A > set(input().split()) for _ in range(n))`
+
+## LeetCode 383. Ransom Note (Easy) · 2026-11-28
+- Count the magazine (dictionary COUNTING), then walk the **note** and **use one up** (`-= 1`).
+- Fail when the letter is missing **or** its count is 0: `if k not in d or d[k] == 0` (`not in` first, so `or` skips `d[k]` and there's no KeyError).
+- Way 2: `del d[k]` when the count hits 0 → then only `not in` is needed.
+- One key's value = `d[key]`. `.values()` = all values, takes no argument.
