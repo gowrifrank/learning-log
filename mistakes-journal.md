@@ -516,3 +516,8 @@ for l in range(len(nums)):          # l = 0..5 (big list)
 - 2nd loop walked the wrong string (magazine instead of ransomNote).
 - Used the 1st loop's variable (`letter`) inside the 2nd loop: leftover names keep their LAST value.
 - `dictionary.value()` / `.values(let)` → one key's value is `dictionary[let]`.
+
+### 2026-11-29 · LeetCode 242 Valid Anagram
+- `for i in range(len(s))` + `d[i]` → keys became positions 0, 1, 2 → KeyError: 0. Loop over the letters when the letter is the key.
+- `d[k] += letter` → TypeError int + str. Counting always adds 1.
+- Compared loop variables after the loops (only the LAST items) instead of the dictionaries.

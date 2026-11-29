@@ -21,7 +21,7 @@ class Solution:
         for let in ransomNote:
             if let not in dictionary or dictionary[let] == 0:
                 return False
-            elif let in dictionary:      # always True here → plain else works
+            else:                        # was elif let in dictionary (always True here)
                 dictionary[let] -= 1
 
         return True

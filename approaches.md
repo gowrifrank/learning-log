@@ -1023,3 +1023,8 @@ Works, but goes through the sentence 5 times and repeats itself. **A is better.*
 - Fail when the letter is missing **or** its count is 0: `if k not in d or d[k] == 0` (`not in` first, so `or` skips `d[k]` and there's no KeyError).
 - Way 2: `del d[k]` when the count hits 0 → then only `not in` is needed.
 - One key's value = `d[key]`. `.values()` = all values, takes no argument.
+
+## LeetCode 242. Valid Anagram (Easy) · 2026-11-29
+- **Own idea:** count both strings into two dictionaries, then `return dicts == dictt` (same keys + same counts, order doesn't matter).
+- Other ways: `sorted(s) == sorted(t)`; or one dict, +1 for s and -1 for t, then all counts must be 0.
+- **Pattern:** DICTIONARY COUNTING ×2 + COMPARE.
