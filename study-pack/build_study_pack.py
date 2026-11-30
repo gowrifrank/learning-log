@@ -25,8 +25,8 @@ OUT_PHONE_HTML = HERE / "study-pack-phone.html"
 OUT_PHONE_PDF = HERE / "Python-Study-Pack-Phone.pdf"
 
 # Guides that also get their own PDF (A4 + phone), next to the pack: (file, colour, PDF name).
-# Empty on purpose: everything lives in the one Study Pack (user's choice, 28 Oct).
-STANDALONE = []
+# Tech Map is its own PDF (not Python), added 30 Nov.
+STANDALONE = [("lessons/tech-map.md", "violet", "Tech-Map")]
 
 # (file, colour, one-line description). Order = order in the PDF. Add new lessons here.
 DOCS = [
