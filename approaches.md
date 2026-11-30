@@ -1028,3 +1028,10 @@ Works, but goes through the sentence 5 times and repeats itself. **A is better.*
 - **Own idea:** count both strings into two dictionaries, then `return dicts == dictt` (same keys + same counts, order doesn't matter).
 - Other ways: `sorted(s) == sorted(t)`; or one dict, +1 for s and -1 for t, then all counts must be 0.
 - **Pattern:** DICTIONARY COUNTING ×2 + COMPARE.
+
+## LeetCode 49. Group Anagrams (Medium) · 2026-11-30
+- **Key = the word's letters sorted** (`"".join(sorted(w))`): anagrams share the same key.
+- **Value = a list of the words** with that key. New key → `d[key] = [word]`; seen key → `d[key].append(word)`.
+- Answer = `list(d.values())`.
+- **Pattern:** DICTIONARY OF LISTS (GROUPING). Same if/else shape as counting; `= 1`/`+= 1` becomes `= [w]`/`.append(w)`.
+- Keys must be unchangeable (str, number, tuple). A list as a key → `TypeError: unhashable type: 'list'`.

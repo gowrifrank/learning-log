@@ -521,3 +521,10 @@ for l in range(len(nums)):          # l = 0..5 (big list)
 - `for i in range(len(s))` + `d[i]` → keys became positions 0, 1, 2 → KeyError: 0. Loop over the letters when the letter is the key.
 - `d[k] += letter` → TypeError int + str. Counting always adds 1.
 - Compared loop variables after the loops (only the LAST items) instead of the dictionaries.
+
+### 2026-11-30 · LeetCode 49 Group Anagrams
+- List as a dict key → `unhashable type: 'list'`. Join it into a string first.
+- `dictionary = 1` replaced the whole dictionary → `argument of type 'int' is not a container`. One entry = `dictionary[key]`.
+- Overwrote the loop variable (`string = "".join(...)`) and lost the original word. New value → new name.
+- One shared list can't hold groups that arrive mixed up → one list per key.
+- Big idea: "one key = one value" is true, but the value can be a LIST.
