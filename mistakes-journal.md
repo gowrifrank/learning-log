@@ -528,3 +528,7 @@ for l in range(len(nums)):          # l = 0..5 (big list)
 - Overwrote the loop variable (`string = "".join(...)`) and lost the original word. New value → new name.
 - One shared list can't hold groups that arrive mixed up → one list per key.
 - Big idea: "one key = one value" is true, but the value can be a LIST.
+
+### 2026-12-01 · HackerRank Sales by Match
+- `/` gives a decimal (4.5); `//` keeps the whole part (whole pairs).
+- `print` instead of `return` inside a function → the caller gets None (2nd time, after Day 08 min_max).
