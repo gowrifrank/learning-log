@@ -1035,3 +1035,7 @@ Works, but goes through the sentence 5 times and repeats itself. **A is better.*
 - Answer = `list(d.values())`.
 - **Pattern:** DICTIONARY OF LISTS (GROUPING). Same if/else shape as counting; `= 1`/`+= 1` becomes `= [w]`/`.append(w)`.
 - Keys must be unchangeable (str, number, tuple). A list as a key → `TypeError: unhashable type: 'list'`.
+
+## LeetCode 387. First Unique Character (Easy) · 2026-12-01
+- Count every letter, then walk the string **again in order** and return the first position whose count is 1; `return -1` after the loop.
+- Position: own manual `count += 1`, or `range(len(s))`, or `enumerate(s)` (gives position and letter together).
