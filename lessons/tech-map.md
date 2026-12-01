@@ -130,6 +130,7 @@ Order rule: **foundations first, then whatever your job uses daily, then depth.*
 - 🔴 Fine-tune a model; explain overfitting, loss, evaluation on camera
 
 ### T4 — LLMs, prompting, RAG & agents ⭐
+> 📘 Full detail: see the separate **AI Mastery** guide ([ai-mastery.md](ai-mastery.md), `AI-Mastery.pdf`).
 **Topics:** ➕ embeddings & vector search, ➕ evaluation of LLM apps, ➕ fine-tuning (LoRA) and quantisation, Generative AI, LLMs, prompt engineering, RAG, chatbots, AI agents, agentic system design, functional agents, LangChain, LangGraph, MCP, GenAI/Claude/OpenAI project structure.
 **Why for you:** "talk to your factory twin" assistants are a hot Omniverse use case.
 **Links:** ← T3 → T8 (agent that reads SCADA data), T5 (MCP server for Omniverse).

@@ -27,7 +27,8 @@ OUT_PHONE_PDF = HERE / "Python-Study-Pack-Phone.pdf"
 # Guides that also get their own PDF (A4 + phone), next to the pack: (file, colour, PDF name).
 # Tech Map is its own PDF (not Python), added 30 Nov. Topics-From-My-Sources added 1 Dec.
 STANDALONE = [("lessons/tech-map.md", "violet", "Tech-Map"),
-              ("lessons/tech-topics-from-my-sources.md", "cyan", "Topics-From-My-Sources")]
+              ("lessons/tech-topics-from-my-sources.md", "cyan", "Topics-From-My-Sources"),
+              ("lessons/ai-mastery.md", "pink", "AI-Mastery")]
 
 # (file, colour, one-line description). Order = order in the PDF. Add new lessons here.
 DOCS = [
