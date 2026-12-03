@@ -106,6 +106,7 @@
     <li><a href="#s6" style="--c:var(--orange)">6 · Lists ⭐<small>append, sort vs sorted, in place, nested</small></a></li>
     <li><a href="#s7" style="--c:var(--amber)">7 · Functions<small>return vs print, None, defaults, scope</small></a></li>
     <li><a href="#s8" style="--c:var(--cyan)">8 · Dictionaries<small>get, items, counting pattern</small></a></li>
+    <li><a href="#s8b" style="--c:var(--lime)">8b · Tuples &amp; sets<small>unpack, swap, unique items, set maths, seen before?</small></a></li>
     <li><a href="#s9" style="--c:var(--violet)">9 · Parsing input ⭐<small>split, map, name + numbers, many lines</small></a></li>
     <li><a href="#s10" style="--c:var(--pink)">10 · Pattern library<small>accumulator, filter, best so far, two pointers…</small></a></li>
     <li><a href="#s11" style="--c:var(--red)">11 · Error decoder<small>what each error message really means</small></a></li>
@@ -486,6 +487,55 @@ print(counts)                            # {'b': 1, 'a': 3, 'n': 2}</pre>
     <tr><td>6</td><td>a</td><td><b>yes</b> → 2 + 1</td><td><code>{'b': 1, 'a': 3, 'n': 2}</code></td></tr>
   </table>
   <div class="card key"><h4>🔑 Lists vs dictionaries</h4><p>List = find by <b>position</b> (<code>x[0]</code>), for a sequence of similar things. Dict = find by <b>key</b> (<code>d["name"]</code>), for labelled data, lookups and counting. Phone numbers stay <b>text</b> (<code>"9000000001"</code>): they're labels, not quantities.</p></div>
+</section>
+
+<!-- ===================== 8b ===================== -->
+<section id="s8b" style="--c:var(--lime)">
+  <div class="sec-head"><h2>8b · Tuples &amp; sets</h2><a class="top" href="#toc">↑ contents</a></div>
+  <h3>Tuple ( ): a list that can't change</h3>
+<pre>point = (3, 4)
+point[0]            # 3   (read by position, like a list)
+x, y = point        # UNPACKING: x = 3, y = 4
+a, b = b, a         # SWAP in one line
+(5,)                # one item needs a comma; (5) is just 5
+
+def min_max(nums):
+    return min(nums), max(nums)   # returns ONE tuple
+low, high = min_max([8, 3, 11])   # unpack it</pre>
+  <div class="wr">
+    <div class="card trap"><div class="lbl">❌ Traps</div>
+<pre>point[0] = 1     # TypeError: no item assignment
+x, y = (1, 2, 3) # ValueError: too many values
+min = 5          # hides the built-in min()!</pre></div>
+    <div class="card tip"><div class="lbl">✅ Right</div>
+<pre>point = (1, 4)   # make a NEW tuple
+x, y, z = (1, 2, 3)   # counts must match
+smallest = 5     # own variable name</pre></div>
+  </div>
+  <h3>Set { }: unique items, no order, no positions</h3>
+<pre>s = {1, 2, 3}
+s.add(4)            # add (a repeat is ignored)
+s.remove(1)         # KeyError if missing
+s.discard(99)       # no crash if missing
+3 in s              # True, and VERY fast
+len(set([3, 1, 3])) # 2  (count unique items)
+empty = set()       # {} would be an empty DICT!</pre>
+  <table>
+    <tr><th>Question</th><th>Operator</th><th>a = {1,2,3,4}, b = {3,4,5}</th></tr>
+    <tr><td>In either (all)</td><td><code>a | b</code></td><td><code>{1, 2, 3, 4, 5}</code></td></tr>
+    <tr><td>In both</td><td><code>a &amp; b</code></td><td><code>{3, 4}</code></td></tr>
+    <tr><td>In a, not in b</td><td><code>a - b</code></td><td><code>{1, 2}</code></td></tr>
+    <tr><td>In exactly one</td><td><code>a ^ b</code></td><td><code>{1, 2, 5}</code></td></tr>
+    <tr><td>Is a bigger set of b?</td><td><code>a &gt; b</code> (strict superset)</td><td><code>False</code></td></tr>
+  </table>
+  <h3>⭐ "Seen before?" pattern</h3>
+<pre>seen = set()
+for n in [4, 7, 2, 7, 9]:
+    if n in seen:
+        print("Repeat:", n)   # 7
+        break
+    seen.add(n)</pre>
+  <div class="card key"><h4>🔑 Which container?</h4><p>List = changing sequence (find by position). Tuple = fixed record. Set = unique items and fast <code>in</code> (no order, no <code>[0]</code>). Dict = labelled lookups and counting. A set can't be sorted in place: use <code>sorted(s)</code>, which gives a <b>list</b>.</p></div>
 </section>
 
 <!-- ===================== 9 ===================== -->
