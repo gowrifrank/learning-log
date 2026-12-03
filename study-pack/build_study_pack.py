@@ -42,6 +42,7 @@ DOCS = [
     ("lessons/day07-dictionaries.md", "orange", "Day 07 lesson: dictionaries"),
     ("lessons/day08-sets-tuples.md", "cyan", "Day 08 lesson: tuples & sets"),
     ("lessons/day09-files-json.md", "cyan", "Day 09 lesson: files & JSON"),
+    ("approaches.md", "lime", "Every problem: my way, other ways, better ways, named patterns"),
 ]
 
 CSS_EXTRA = """<style>
