@@ -532,3 +532,14 @@ for l in range(len(nums)):          # l = 0..5 (big list)
 ### 2026-12-01 · HackerRank Sales by Match
 - `/` gives a decimal (4.5); `//` keeps the whole part (whole pairs).
 - `print` instead of `return` inside a function → the caller gets None (2nd time, after Day 08 min_max).
+
+### 2026-12-02 · LeetCode 347 Top K Frequent Elements
+- `.sort()` on a dictionary → `AttributeError: 'dict' object has no attribute 'sort'`. `.sort()` is a list method; use `sorted(d, key=d.get)` or the BEST SO FAR loop.
+- Looped over a name that didn't exist (`dictionary` instead of `mostfrequent`).
+- `while count <= k` ran k + 1 rounds → empty dictionary → `KeyError: ''` (the start value of `maxkey` was never replaced). Starting at 0, use `<`.
+- Appended `maxvalue` (the count) instead of `maxkey` (the number).
+- Left an unneeded `nums.sort()` in: it was the slowest line.
+
+### 2026-12-03 · LeetCode 442 Find All Duplicates in an Array
+- No code mistakes (own idea, first try).
+- Learned: "O(n) time" and "constant space" are separate conditions; a set that grows with the input is not constant space.

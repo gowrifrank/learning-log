@@ -1039,3 +1039,18 @@ Works, but goes through the sentence 5 times and repeats itself. **A is better.*
 ## LeetCode 387. First Unique Character (Easy) · 2026-12-01
 - Count every letter, then walk the string **again in order** and return the first position whose count is 1; `return -1` after the loop.
 - Position: own manual `count += 1`, or `range(len(s))`, or `enumerate(s)` (gives position and letter together).
+
+## LeetCode 347. Top K Frequent Elements (Medium) · 2026-12-02
+- **Own way:** COUNT with a dictionary, then repeat k times: BEST SO FAR over the dictionary (best count + best key), append the key, `del` it, reset the best. About k × (different numbers) steps.
+- **Shortcut:** `sorted(counts, key=counts.get, reverse=True)[:k]`. `sorted()` on a dict gives the **keys** as a list; `key=counts.get` says what to sort by (the value); `reverse=True` = biggest first. Time: n log n.
+- **Better (the follow-up wants faster than n log n): BUCKETS.** Make a list where the **position = a count** and the item = the numbers with that count. Walk from the biggest position down until you have k numbers. About n steps. (Idea only: try it yourself later.)
+- **Library:** `collections.Counter(nums).most_common(k)` does the counting and the top k in one call (later, with libraries).
+- **Pattern:** DICTIONARY COUNTING + BEST SO FAR repeated k times.
+
+## LeetCode 442. Find All Duplicates in an Array (Medium) · 2026-12-03
+- **Own way (first try):** a set of numbers seen **exactly once so far**. Already in the set → second time → append to the answer and remove it. Not in the set → add it. Time O(n).
+- **Space:** this is NOT constant. The set can grow with the input. LeetCode accepts it anyway because it only checks the answer, not the memory rule.
+- **Other way:** dictionary COUNTING, then keep the keys whose count is 2 (O(n) time, O(n) space).
+- **Meets constant space: SIGN-FLIP.** Every number is 1..n, so the number `x` points to position `x - 1` in the same list. Flip the value there to negative to mean "x seen"; if it is already negative, `x` is a duplicate. The input list is the notebook. (Idea only: try it yourself later.)
+- **Lesson:** "O(n) time" and "constant space" are two separate conditions; a container that grows with the input breaks the second one.
+- **Pattern:** "SEEN BEFORE?" SET (toggle version).
