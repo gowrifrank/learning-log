@@ -23,6 +23,13 @@
 | 2026-11-27 | HackerRank | 🏅 Check Strict Superset (Python gold) | `hackerrank/2026-11-27_check_strict_superset.py` (on disk, not committed yet) |
 | 2026-12-02 | LeetCode | 347 Top K Frequent Elements (Medium) | `leetcode/2026-12-02_0347_top_k_frequent_elements.py` (on disk, not committed yet) |
 
+## 📥 To upsolve (not committed — unsolved during contest)
+> Attempted but not AC. Code + bug diagnosis live in [approaches.md](approaches.md); the file itself doesn't go on GitHub until it passes.
+
+| Date | Site | Problem | Note |
+|---|---|---|---|
+| 2026-12-05 | LeetCode | 4132 Valid Prefix Sum Rearrangement (Biweekly 197 Q2) | Attempt used wrong checks (pair-sum loop instead of prefix-sum logic); key insight found: last prefix sum = total sum, so `sum(nums) == k` ⇒ impossible. Need full problem text (examples 2–3, constraints) to finish properly. |
+
 ## 📘 Lessons
 | Day | Topic | Written | Committed |
 |---|---|---|---|
@@ -124,6 +131,18 @@
 | 2026-11-23 | 2785. Sort Vowels in a String | ✅ 🔥 **Medium** (own code from the STEP skeleton; fixed `newstring = s` → `list(s)`, the `or` trap again → `in 'aeiouAEIOU'`, `str(list)` → `"".join`; 78 ms) |
 
 **Queue:** see dated list in [schedule.md](schedule.md). Order: 1672 Richest Customer Wealth → 412 Fizz Buzz → 1342 Steps to Zero → 9 Palindrome Number → 58 Length of Last Word → 1512 Good Pairs → 1 Two Sum → 1920 Build Array from Permutation → 771 Jewels and Stones
+
+## 🧰 "Use the input as storage" practice (once every 5 days, from 4 Dec)
+> Pattern: **IN-PLACE MARKING** (sign flip, index as a hash). How to find it: see 442 in [approaches.md](approaches.md). One problem every 5 days, on any day it fits (12 Dec is the Orchestrate contest, so shift if needed).
+
+| Target date | Problem | Level | Done |
+|---|---|---|---|
+| 9 Dec | 448. Find All Numbers Disappeared in an Array | Easy | |
+| 14 Dec | 442 redo from scratch with the sign flip (explain `x - 1` and `abs`) | Medium | |
+| 19 Dec | 645. Set Mismatch | Easy | |
+| 24 Dec | 268. Missing Number | Easy | |
+| 29 Dec | 287. Find the Duplicate Number | Medium | |
+| 3 Jan | 41. First Missing Positive | Hard | |
 
 ## 📆 Sunday review (every week)
 Go through everything from the week, about 30–45 min:

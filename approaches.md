@@ -1054,3 +1054,30 @@ Works, but goes through the sentence 5 times and repeats itself. **A is better.*
 - **Meets constant space: SIGN-FLIP.** Every number is 1..n, so the number `x` points to position `x - 1` in the same list. Flip the value there to negative to mean "x seen"; if it is already negative, `x` is a duplicate. The input list is the notebook. (Idea only: try it yourself later.)
 - **Lesson:** "O(n) time" and "constant space" are two separate conditions; a container that grows with the input breaks the second one.
 - **Pattern:** "SEEN BEFORE?" SET (toggle version).
+
+### 🧭 How to FIND the sign-flip idea (nobody invents it from nothing: you reach it in 3 small steps)
+1. **Solve it the simple way first:** a set of "seen" numbers. Correct, but O(n) space.
+2. **Ask "can I drop the extra memory?" and read the constraints for clues.** The numbers are exactly 1..n, so each number can have its own spot: a plain list of tick boxes (`seen[number]`) replaces the set. Still extra memory, but now it is a list **indexed by the number**.
+3. **Ask "is there free space I'm already holding?"** `nums` has n spots and we need n tick boxes. All values are positive, so the **sign is unused**: the sign becomes the tick box, and the second list disappears.
+
+**Clues that say "mark inside the input":** the values are 1..n (same size as the list) · the problem asks for **constant extra space** (no set / dict / second list allowed, so the only memory left is the input itself) · the values are positive, so the sign is free.
+
+**Misreads to avoid (all happened on 3 Dec):**
+- `nums[x - 1]` is **the item at position `x - 1`**, not "the previous element". The `- 1` only fixes "numbers start at 1, positions start at 0".
+- `-nums[x - 1]` is the **sign flipped** on that item. The `- 1` is inside the brackets and is already used up when the position is worked out.
+- `for number in nums` gives **values**, not positions, and it reads each item as it is *now*, so an item can already be negative (hence `abs`).
+- The tick goes on the spot that belongs to the number we just read, not on the item we are reading.
+
+**Related problems (same trick):** 448 Find All Numbers Disappeared in an Array · 645 Set Mismatch · 268 Missing Number · 287 Find the Duplicate Number · 41 First Missing Positive. Schedule: progress.md → "Use the input as storage".
+
+## LeetCode 4130. Time Needed to Receive Candy (Medium, Biweekly 197 Q1, solo AC) · 2026-12-05
+- Round-by-round simulation: each bag, work out how many of the base 4/8 each queue actually uses (capped by how many people are left), spill the unused share to the other queue, subtract, advance the clock by 5 if children still remain.
+- Bob = the last child, so `numChildren += 1` tracks "children left including Bob"; the moment that hits 0, Bob was just served.
+- **Why it's still correct even though adult-side spillover (children deficit → extra candies to adults) was never coded:** any round where the children's queue has a deficit is, by definition, the round that empties it completely — which means Bob (always last) is served in that exact round. So no later round ever depends on how the leftover candies were credited to adults; the gap is invisible to this specific question.
+- **Pattern:** ROUND SIMULATION + SPILLOVER (one-directional check is enough here because the "short" side is always the terminating side for the thing you're asked about).
+
+## LeetCode 4132. Valid Prefix Sum Rearrangement (Biweekly 197 Q2, attempted, not AC) · 2026-12-05
+- Attempt checked `if sum(nums) < k: return nums` and ran a pair-sum (`i + j == k`) double loop — both are the wrong question. The real question is about **prefix sums** (running totals as you place elements one by one), not pair sums.
+- **Verified insight to keep:** the *last* prefix sum, no matter the order, is always `sum(nums)` (the whole array placed). So if `sum(nums) == k`, **no rearrangement can ever work** — that's an instant `return []`, not `< k`.
+- Full correct solution not written up yet — need the complete problem text (examples 2–3, constraints: are negatives allowed? array length bound?) before committing to an approach. Revisit with the full statement.
+- **Pattern to watch for:** PREFIX SUM vs PAIR SUM — don't reach for a two-loop pair check just because a problem mentions a target `k`; check what's actually being summed (a running prefix, not two elements).
