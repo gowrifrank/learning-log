@@ -129,6 +129,7 @@
 | 2026-11-27 | 2405. Optimal Partition of String | ✅ **Medium, own code** (GREEDY "boxes" + seen-set; fixed count start 1 and the lost repeat letter) |
 | 2026-11-24 | 217. Contains Duplicate | ✅ Easy, Day 08 bonus (**own code, both ways**: `len` + `set` first, then the "seen before?" loop; cleaned out a stray `sort`, an always-True guard and `range(len)`; 0 ms) |
 | 2026-11-23 | 2785. Sort Vowels in a String | ✅ 🔥 **Medium** (own code from the STEP skeleton; fixed `newstring = s` → `list(s)`, the `or` trap again → `in 'aeiouAEIOU'`, `str(list)` → `"".join`; 78 ms) |
+| 2026-12-06 | 136. Single Number | ✅ Easy (own dict COUNTING; fixed `.values()` → `.items()` for the unpack; XOR CANCEL alternate noted for O(1) space) |
 
 **Queue:** see dated list in [schedule.md](schedule.md). Order: 1672 Richest Customer Wealth → 412 Fizz Buzz → 1342 Steps to Zero → 9 Palindrome Number → 58 Length of Last Word → 1512 Good Pairs → 1 Two Sum → 1920 Build Array from Permutation → 771 Jewels and Stones
 

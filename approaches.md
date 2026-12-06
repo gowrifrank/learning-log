@@ -27,6 +27,7 @@
 | **FIND THE START** | Only begin work where something starts (e.g. `num - 1` missing), so nothing is counted twice | 128 |
 | **SET FOR FAST `in`** | Turn the list into a set when you'll ask "is x there?" many times | 128, 1832, No Idea!, 217 |
 | **SORT FIRST** | Sorting puts the small and big items in known places, so the pattern becomes positions | 1561, 2160 |
+| **XOR CANCEL** | `a ^ a = 0` and `a ^ 0 = a`, so XOR-ing every number together cancels every pair, leaving only the unpaired one | 136 |
 
 ## ⚖️ How to judge an approach
 1. **Correct?** Does it handle the tricky inputs (duplicates, uppercase, empty, the smallest and largest values)?
@@ -1081,3 +1082,8 @@ Works, but goes through the sentence 5 times and repeats itself. **A is better.*
 - **Verified insight to keep:** the *last* prefix sum, no matter the order, is always `sum(nums)` (the whole array placed). So if `sum(nums) == k`, **no rearrangement can ever work** — that's an instant `return []`, not `< k`.
 - Full correct solution not written up yet — need the complete problem text (examples 2–3, constraints: are negatives allowed? array length bound?) before committing to an approach. Revisit with the full statement.
 - **Pattern to watch for:** PREFIX SUM vs PAIR SUM — don't reach for a two-loop pair check just because a problem mentions a target `k`; check what's actually being summed (a running prefix, not two elements).
+
+## LeetCode 136. Single Number (Easy) · 2026-12-06
+- **Own way:** dictionary COUNTING, then scan for the key whose count is 1 (fixed `.values()` → `.items()`: `.values()` only hands over the counts, with nothing to pair them with a key, so unpacking into `key, value` had no second part to unpack). O(n) time, O(n) space.
+- **Classic alternate — XOR CANCEL:** `result = 0; for n in nums: result ^= n; return result`. Every paired number XORs with itself and cancels to 0 (`a ^ a = 0`), and XOR doesn't care about order, so only the unpaired number survives. O(n) time, **O(1) space** — meets the follow-up constraint the dict version doesn't.
+- **Pattern:** DICTIONARY COUNTING + XOR CANCEL.
