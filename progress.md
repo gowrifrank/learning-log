@@ -130,6 +130,7 @@
 | 2026-11-24 | 217. Contains Duplicate | ✅ Easy, Day 08 bonus (**own code, both ways**: `len` + `set` first, then the "seen before?" loop; cleaned out a stray `sort`, an always-True guard and `range(len)`; 0 ms) |
 | 2026-11-23 | 2785. Sort Vowels in a String | ✅ 🔥 **Medium** (own code from the STEP skeleton; fixed `newstring = s` → `list(s)`, the `or` trap again → `in 'aeiouAEIOU'`, `str(list)` → `"".join`; 78 ms) |
 | 2026-12-06 | 136. Single Number | ✅ Easy (own dict COUNTING; fixed `.values()` → `.items()` for the unpack; XOR CANCEL alternate noted for O(1) space) |
+| 2026-12-07 | 238. Product of Array Except Self | ✅ **Medium, Blind 75** (first recursion attempt + nested-loop brute force tried, then taught prefix/suffix pass; shown full code after two tries per teaching rules). O(n) time, O(1) extra space (output array reused for both passes) |
 
 **Queue:** see dated list in [schedule.md](schedule.md). Order: 1672 Richest Customer Wealth → 412 Fizz Buzz → 1342 Steps to Zero → 9 Palindrome Number → 58 Length of Last Word → 1512 Good Pairs → 1 Two Sum → 1920 Build Array from Permutation → 771 Jewels and Stones
 

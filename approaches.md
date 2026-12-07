@@ -28,6 +28,7 @@
 | **SET FOR FAST `in`** | Turn the list into a set when you'll ask "is x there?" many times | 128, 1832, No Idea!, 217 |
 | **SORT FIRST** | Sorting puts the small and big items in known places, so the pattern becomes positions | 1561, 2160 |
 | **XOR CANCEL** | `a ^ a = 0` and `a ^ 0 = a`, so XOR-ing every number together cancels every pair, leaving only the unpaired one | 136 |
+| **PREFIX/SUFFIX PASS** | Build a left-to-right running total/product and a right-to-left running total/product in two separate single loops, then combine at each position — avoids an O(n²) nested loop | 238 |
 
 ## ⚖️ How to judge an approach
 1. **Correct?** Does it handle the tricky inputs (duplicates, uppercase, empty, the smallest and largest values)?
@@ -1087,3 +1088,28 @@ Works, but goes through the sentence 5 times and repeats itself. **A is better.*
 - **Own way:** dictionary COUNTING, then scan for the key whose count is 1 (fixed `.values()` → `.items()`: `.values()` only hands over the counts, with nothing to pair them with a key, so unpacking into `key, value` had no second part to unpack). O(n) time, O(n) space.
 - **Classic alternate — XOR CANCEL:** `result = 0; for n in nums: result ^= n; return result`. Every paired number XORs with itself and cancels to 0 (`a ^ a = 0`), and XOR doesn't care about order, so only the unpaired number survives. O(n) time, **O(1) space** — meets the follow-up constraint the dict version doesn't.
 - **Pattern:** DICTIONARY COUNTING + XOR CANCEL.
+
+## LeetCode 238. Product of Array Except Self (Medium, Blind 75) · 2026-12-07
+- **First attempt (recursion):** tried a recursive helper, but called it as a free function (`recursion(nums)`) instead of `self.recursion(nums)` → `NameError`. Deeper issue: recursion doesn't fit here — this problem isn't "shrink to a smaller version of the same question," it's "combine a left-side running value with a right-side running value," which is naturally an iterative two-pass shape, not a recursive one.
+- **Second attempt (nested loop, brute force):** for each `i`, loop over the rest of the array and multiply — correct idea, but O(n²), and the problem requires O(n) and forbids division (so the one-line `total = math.prod(nums)` then divide-out trick is explicitly blocked).
+- **Accepted solution — PREFIX/SUFFIX PASS:**
+  ```python
+  class Solution:
+      def productExceptSelf(self, nums: list[int]) -> list[int]:
+          n = len(nums)
+          answer = [1] * n
+
+          prefix = 1
+          for i in range(n):
+              answer[i] = prefix
+              prefix = prefix * nums[i]
+
+          suffix = 1
+          for i in range(n - 1, -1, -1):
+              answer[i] = answer[i] * suffix
+              suffix = suffix * nums[i]
+
+          return answer
+  ```
+  Pass 1 (left to right) fills `answer[i]` with the product of everything *before* `i`. Pass 2 (right to left) multiplies in the product of everything *after* `i`. Left-product × right-product = everything except `nums[i]`, with no division and O(1) extra space (the running `prefix`/`suffix` variables, not full extra arrays).
+- **Pattern:** PREFIX/SUFFIX PASS (added to the pattern library) — two single linear passes, one from each direction, combined at each position; generalizes beyond multiplication (works for sums, max, etc. wherever there's no clean "undo" operation like division).
