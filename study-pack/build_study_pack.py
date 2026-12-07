@@ -31,7 +31,14 @@ STANDALONE = [("lessons/tech-map.md", "violet", "Tech-Map"),
               ("lessons/ai-mastery.md", "pink", "AI-Mastery"),
               ("lessons/daa-mastery.md", "orange", "Algorithms-Mastery"),
               ("github-art-2027.md", "lime", "GitHub-Art-2027"),
-              ("hackathons/orchestrate-playbook.md", "amber", "Orchestrate-Playbook")]
+              ("hackathons/orchestrate-playbook.md", "amber", "Orchestrate-Playbook"),
+              # Ideal-contest replays, one per past edition + the shared AI workflow guide (8 Dec).
+              ("hackathons/orchestrate-ideal/00-ai-workflow-models.md", "violet", "Orchestrate-00-AI-Workflow"),
+              ("hackathons/orchestrate-ideal/01-may26-support-triage.md", "cyan", "Orchestrate-01-May26-Support-Triage"),
+              ("hackathons/orchestrate-ideal/02-june26-evidence-review.md", "pink", "Orchestrate-02-Jun26-Evidence-Review"),
+              ("hackathons/orchestrate-ideal/03-aug26-notification-router.md", "lime", "Orchestrate-03-Aug26-Notification-Router"),
+              ("hackathons/orchestrate-ideal/04-sep26-buy-or-wait.md", "orange", "Orchestrate-04-Sep26-Buy-or-Wait"),
+              ("hackathons/orchestrate-ideal/05-oct26-ghost-data.md", "amber", "Orchestrate-05-Oct26-Ghost-Data")]
 
 # (file, colour, one-line description). Order = order in the PDF. Add new lessons here.
 DOCS = [
