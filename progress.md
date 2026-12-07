@@ -18,9 +18,7 @@
 
 | Solved on | Site | Problem | File |
 |---|---|---|---|
-| 2026-11-21 | LeetCode | 🏆 4116 Assign Umbrella on Rainy Days (Biweekly 196 Q1, solo) | `leetcode/2026-11-21_4116_assign_umbrella_on_rainy_days.py` (on disk, not committed yet) |
 | 2026-11-27 | LeetCode | 349 Intersection of Two Arrays (first try) | `leetcode/2026-11-27_0349_intersection_of_two_arrays.py` (on disk, not committed yet) |
-| 2026-11-27 | HackerRank | 🏅 Check Strict Superset (Python gold) | `hackerrank/2026-11-27_check_strict_superset.py` (on disk, not committed yet) |
 | 2026-12-02 | LeetCode | 347 Top K Frequent Elements (Medium) | `leetcode/2026-12-02_0347_top_k_frequent_elements.py` (on disk, not committed yet) |
 
 ## 📥 To upsolve (not committed — unsolved during contest)

@@ -28,7 +28,10 @@ OUT_PHONE_PDF = HERE / "Python-Study-Pack-Phone.pdf"
 # Tech Map is its own PDF (not Python), added 30 Nov. Topics-From-My-Sources added 1 Dec.
 STANDALONE = [("lessons/tech-map.md", "violet", "Tech-Map"),
               ("lessons/tech-topics-from-my-sources.md", "cyan", "Topics-From-My-Sources"),
-              ("lessons/ai-mastery.md", "pink", "AI-Mastery")]
+              ("lessons/ai-mastery.md", "pink", "AI-Mastery"),
+              ("lessons/daa-mastery.md", "orange", "Algorithms-Mastery"),
+              ("github-art-2027.md", "lime", "GitHub-Art-2027"),
+              ("hackathons/orchestrate-playbook.md", "amber", "Orchestrate-Playbook")]
 
 # (file, colour, one-line description). Order = order in the PDF. Add new lessons here.
 DOCS = [
@@ -118,6 +121,10 @@ def render(path: str, in_pack: set | None = None) -> str:
     if in_pack is None:
         in_pack = {slug(p) for p, _, _ in DOCS}
     folder = pathlib.PurePosixPath(path).parent
+
+    # Images: the generated HTML sits in study-pack/, so relative src= would break in the PDF.
+    body = re.sub(r'src="(?!https?:|data:|#)([^"]+)"',
+                  lambda m: 'src="%s"' % (REPO / (folder / m.group(1)).as_posix()).resolve().as_uri(), body)
 
     def fix_link(m: re.Match) -> str:
         href = m.group(1)

@@ -54,3 +54,4 @@ for i in range(len(nums)):
         print(f"{nums[i]} is already present and is the first duplicate")
         break
 
+
