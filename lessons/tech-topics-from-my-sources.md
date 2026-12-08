@@ -1,7 +1,7 @@
 # Topics From My Own Sources
 
 > **Topics only, no lessons yet.** Every topic and subtopic I found in my own material, sorted into the tracks of the [Tech Map](tech-map.md) so I can add them to my basics PDF later.
-> Started: 1 Dec 2026 · Version 1 · own pace, no deadlines.
+> Started: 1 Dec 2026 · **Version 2 (9 Dec 2026): added sections 15–26 from my work documents and text notes** · own pace, no deadlines.
 
 ---
 
@@ -16,6 +16,8 @@
 | `LI` | My LinkedIn profile |
 | `SS` | Screenshots on my phone: LinkedIn posts I saved (Oct 2025 → Nov 2026), robotics clips |
 | `JD` | Job posts I saved (NVIDIA, Apple, Google, defence labs and others) |
+| `WD` | Skills I used in my 2026 work (general skill names only, v2) |
+| `NT` | My own text notes: career skills list, "next in line" tool ideas, to-do lists, AI training plan (v2) |
 
 **Marks:**
 - ➕ = **not in the Tech Map yet**. Add it.
@@ -23,7 +25,7 @@
 
 **What I skipped on purpose:** games and level design, memes, finance, personal posts.
 
-**How much I read:** my phone has about 16,000 screenshots. I read a spread of about 140 of them (the LinkedIn ones from 2026 gave the most), plus all four documents in full. So this list is a **strong first pass, not the full list**. See section 16.
+**How much I read:** my phone has about 16,000 screenshots. I read a spread of about 140 of them (the LinkedIn ones from 2026 gave the most), plus all four documents in full. So this list is a **strong first pass, not the full list**. See section 28.
 
 ---
 
@@ -166,7 +168,117 @@
 
 ---
 
-## 15. Add to the Tech Map (the ➕ topics, by track)
+*Sections 15–26 were added in version 2: general skill names only, from my 2026 work (`WD`) and my own text notes (`NT`).*
+
+## 15. CAD files and conversion (T5)
+
+- ➕ **CAD and scan formats:** JT · STEP · NWD · DWG · E57: what each one stores and why they get so heavy `WD`
+- ➕ **CAD to USD conversion:** importers and converters · converting many files in one batch `WD`
+- ➕ **Stage units and up-axis:** metres and Z-up, and what breaks when they are wrong `WD`
+- ➕ **Working with very large files:** splitting, checkpoints, resuming `WD`
+- ➕ **2D drawings to 3D:** reading coordinates from 2D layouts to place assets `NT`
+
+## 16. Mesh optimisation (T5)
+
+- ➕ **Retopology:** what it is · manual vs automated · judging visual quality after reduction `WD`
+- ➕ **LODs (levels of detail):** making LODs by hand and automatically `WD` `NT`
+- ➕ **Triangle budgets** for large scenes: where the triangles go, what to cut first `WD`
+- ➕ **Simplifying small parts** into basic shapes (cylinders, boxes) `WD`
+- ➕ **Recognising repeated parts:** naming rules and shape matching `WD`
+- ➕ **Instancing:** one mesh, many copies · keeping instances from Blender to USD · checking them visually `NT`
+- ➕ **Finding similar assets** and grouping look-alikes automatically `NT`
+
+## 17. Materials and textures (T5)
+
+- ➕ **UV unwrapping** and adding UVs to USD meshes `WD`
+- ➕ **PBR texture maps:** base colour, normal, roughness, metallic, ambient occlusion `WD`
+- ➕ **OmniPBR and MDL** (Material Definition Language): binding materials to prims `WD` `NT`
+- ➕ **Automating texturing:** scripting Substance Painter · auto-binding textures · material templates `NT`
+
+## 18. Point clouds to meshes (T5, T7)
+
+- ➕ **Laser scanning basics:** E57 files · point density · millions of points `WD`
+- ➕ **CloudCompare basics:** cleaning, slicing, sub-sampling a point cloud `WD`
+- ➕ **Surface reconstruction:** ways to turn points into a mesh, and their trade-offs `WD`
+- ➕ **Limits of scan data:** what a scan can and cannot give you `WD`
+
+## 19. Isaac Sim physics in practice (T6)
+
+- ➕ **Rigid bodies, colliders and joints:** fixed joints · articulation roots · testing one assembly on its own `WD`
+- ➕ **Centre of mass and bounding boxes:** local vs world bounds · why a moved pivot breaks physics `WD`
+- ➕ **Cloth physics vs scripted deformation** `WD`
+- ➕ **Cables and ropes** as chains of joints `WD`
+- ➕ **Conveyors and pushers:** surface velocity · pusher motion · snapping parts together `WD` `NT`
+- ➕ **Physics callbacks:** subscribing to the physics step, cleaning up old subscriptions `WD`
+- ➕ **Scripting a scene safely:** setup and teardown · read-only checks before changing anything `WD`
+- ➕ **Debugging method:** when stuck, start fresh, diagnose first, change one thing at a time `WD`
+- ➕ **More to try:** human rigging · fluid simulation `NT`
+
+## 20. Parametric assets (T5)
+
+- ➕ **Parametric assets:** build an object from numbers (length, spacing, width, height) `WD` `NT`
+- ➕ **Modular kits:** repeated pieces · tileable pieces · end caps · optional pieces `NT`
+- ➕ **From measurements to rules:** turning real dimensions into parameters `NT`
+
+## 21. Blender scripting (T2, T5)
+
+- ➕ **Blender Python API (bpy):** add-on structure (`bl_info`) · operators · side-bar panels `WD`
+- ➕ **Add-on ideas to practise:** automatic UV seams · box collision proxies · an offline asset browser `WD`
+- ➕ **Batch jobs in Blender:** bulk import, screenshots, polycount and size report `NT`
+- ➕ **Auto-renaming parts** by position and function `NT`
+
+## 22. Pipeline tooling and standards (T2, T5)
+
+- ➕ **Reusable building blocks:** scripts · templates · plugins · import presets · export utilities · validation scripts `NT`
+- ➕ **Asset versioning** and reusing assets across projects `NT`
+- ➕ **NVIDIA SimReady specification:** physics properties · semantic labels · articulation metadata `NT`
+- ➕ **USD schema authoring:** defining your own schemas `NT`
+- ➕ **Plugins for DCC tools** (Blender, Maya, Substance) and Omniverse **Kit SDK extensions** in Python and C++ `NT`
+- ➕ **Automated QA** of assets and scenes `NT`
+- ➕ **Performance monitoring UI** (GPU, frame time) inside a sim `NT`
+
+## 23. AI for 3D and engineering work (T3, T4)
+
+- ➕ **Local models vs cloud models:** when to run an LLM on your own machine `WD`
+- ➕ **Learning from demonstrations:** recording human steps as training data (imitation learning) `NT`
+- ➕ **Models that generate meshes:** direct prediction vs step-by-step (autoregressive) models like MeshGPT and PolyGen `NT`
+- ➕ **Context engineering:** writing handoff notes so another AI or person can continue the work `WD`
+- ➕ **Tokens and model choice:** what a token is, what costs tokens, which model for which job `WD`
+- ➕ **Testing AI agents:** batch runs and checking results automatically `WD`
+- ➕ **Agent frameworks:** MCP · LangGraph · agentic architectures `NT`
+- ➕ **NVIDIA AI stack:** Replicator (synthetic data) · Cosmos world models · NeMo · PhysicsNeMo · cuOpt (optimisation) `NT`
+
+## 24. Twin platforms and integration (T5, T8, T11)
+
+- ➕ **Linking a sim to real controllers:** mapping joints in the scene to PLC tags over OPC UA `NT`
+- ➕ **From scripts to a tool:** wrapping scripts in a simple UI or web app `WD` `NT`
+- ➕ **Industrial software map:** CAE · CAD · PLM · PDM · ERP · MES · SCADA · EDA `NT`
+- ➕ **Cloud native:** Docker · Kubernetes · full-stack app development `NT`
+
+## 25. Simulation science, the "Masters" list (T3, T6)
+
+*From my career notes: the deep skills simulation roles ask for.*
+
+- ➕ **Classical mechanics:** Lagrangian dynamics · multibody dynamics `NT`
+- ➕ **Contact and friction models** · writing custom behaviours `NT`
+- ➕ **FEM and deformables** `NT`
+- ➕ **Numerical methods:** numerical integration · solver design · model reduction · linear algebra `NT`
+- ➕ **GPU programming:** CUDA · NVIDIA Warp kernels · contributing to Newton or PhysX open source `NT`
+- ➕ **Controller co-simulation:** Simulink / Simscape with the sim · HIL / SIL · RL for robots in Isaac Lab `NT`
+- ➕ **Showing the work:** workshop papers (ICRA, IROS, CoRL) · public GitHub reference code, tutorials, blog posts · a portfolio `NT`
+
+## 26. Python and setup skills (T1, T2)
+
+- ➕ **CLI tools** with argparse or click `NT`
+- ➕ **Python packaging** (Real Python's packaging track) `NT`
+- ➕ **Reading list:** Automate the Boring Stuff · Fluent Python chapters 1–8 `NT`
+- ➕ **Git workflows** for a team `NT`
+- ➕ **Workstation setup:** choosing a Linux distro for Isaac Sim, ROS 2, Blender and Docker · sizing hardware for big sims · documenting a setup so it can be rebuilt `WD`
+- **Job titles from my notes:** Senior 3D Technical Artist · Omniverse Solutions Architect · Digital Twin Engineer · Industrial AI Solutions Engineer · Developer Relations (Omniverse / OpenUSD) `NT`
+
+---
+
+## 27. Add to the Tech Map (the ➕ topics, by track)
 
 | Track | New topics to add |
 |---|---|
@@ -179,10 +291,16 @@
 | **T7** | URDF/MJCF and its checks · mobile bases · MoveIt 2 · OpenCV · mixed reality |
 | **T8** | WMS/WCS/FMS chain · AMR fleet · intralogistics · FAT/SAT and commissioning documents · industrial control basics |
 | **T11** | four-pillar twin · closed-loop intelligence · MBSE · scan-to-model · industry map |
+| **v2: T1 / T2** | CLI tools · packaging · Git workflows · Linux/hardware setup · Blender bpy add-ons · reusable pipeline tooling |
+| **v2: T3 / T4** | mesh-generating models · learning from demonstrations · local vs cloud models · context engineering · tokens · MCP / LangGraph · Replicator, Cosmos, NeMo, cuOpt · Lagrangian / multibody dynamics · numerical methods |
+| **v2: T5** | CAD formats + conversion · stage units · retopology · LODs · triangle budgets · instancing · UV / PBR / OmniPBR / MDL · surface reconstruction · parametric assets · SimReady spec · USD schemas · Kit extensions |
+| **v2: T6** | fixed joints · centre of mass · cloth vs scripted · cables · conveyors and pushers · physics callbacks · contact / FEM · CUDA / Warp · co-simulation |
+| **v2: T8 / T11** | sim-to-PLC over OPC UA · scripts → tool · industrial software map · Docker / Kubernetes |
 
-## 16. How this list was made, and what is missing
+## 28. How this list was made, and what is missing
 
 - **Read in full:** FY Goals document · resume (June 2026 + robotics draft) · LinkedIn profile notes.
+- **Added in v2 (9 Dec 2026):** general skill names from my 2026 work and my own text notes (career skills, tool ideas, to-do, AI retopology plan). Personal items skipped. Only general skills are listed: no company, client or project names and nothing about how my team works, because this repo is public.
 - **Read as a sample:** about 140 of about 16,000 phone screenshots. The big folder "JD - Nvidia" is mostly my LinkedIn feed (6,000 images), and only part of it is about robotics. Instagram, Reddit, Chrome and YouTube screenshots were memes and finance, so I skipped them.
 - **So:** the real number of topics is probably higher. The most likely gaps are rarely-saved subjects.
 - **To get a full list:** run text recognition (OCR) over all the screenshots, then sort by topic. This needs a small tool installed on the PC (OCR). Ask Claude when ready.
