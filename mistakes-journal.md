@@ -543,3 +543,23 @@ for l in range(len(nums)):          # l = 0..5 (big list)
 ### 2026-12-03 · LeetCode 442 Find All Duplicates in an Array
 - No code mistakes (own idea, first try).
 - Learned: "O(n) time" and "constant space" are separate conditions; a set that grows with the input is not constant space.
+
+### 2026-12-06 · LeetCode 136 Single Number
+- `for key, value in dictionary.values()` → `TypeError: cannot unpack non-iterable int object`. `.values()` hands over only the counts; `.items()` gives key and value together.
+
+### 2026-12-07 · LeetCode 238 Product of Array Except Self
+- Called a method as a plain function (`recursion(nums)` instead of `self.recursion(nums)`) → NameError. Also: recursion was the wrong tool; the shape is "left running product x right running product".
+- One loop with a `count` and `loopcount` tried to do the nested-loop idea (wrong answer). Needed: two separate passes, prefix then suffix.
+
+### 2026-12-08 · LeetCode 724 Find Pivot Index (not AC, retry 9 Dec)
+- Ran `prefix` from the left and `suffix` from the right in ONE loop: the two ranges overlap, so "left of i / right of i" was never true. Also added `nums[i]` to the left sum before comparing (the pivot is on neither side) and returned `i + 1`.
+- Fix: `right = total - left - nums[i]`, one running `left`, update `left` AFTER the check.
+
+### 2026-12-08 · Day 09 Files & JSON
+- `f.dump(...)` instead of `json.dump(..., f)` → AttributeError. `dump`/`load` belong to the json module; the file goes in as an argument.
+- Prices stored as `"10"` text → compared character by character (`"8"` > `"12"`). JSON keeps numbers as numbers, so don't quote them.
+- `max(value)` inside the loop looks at ONE item per round; finding the best across items needs BEST SO FAR variables outside the loop.
+- `loaded[bestfruit]` where `bestfruit` was a price → KeyError. Dictionaries look up key → value only, never value → key.
+- Updated the best fruit's name but not `bestprice` → worked only because mango was last in the dict. Test with the data reordered.
+- `json.load(f.split())` and `f.items()`: called dict/str methods on the FILE. `load` first (store the result), then use the result.
+- Put a personal goal in a sentence in a public repo; swap for a neutral made-up sentence.

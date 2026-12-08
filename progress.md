@@ -40,6 +40,8 @@
 | 06 | functions, return vs print, break vs return | 2026-10-15 | ✅ 2026-10-17 (6 commits, one per part) |
 | 07 | dictionaries | 2026-10-17 (lesson), Parts 1–2 on 2026-10-18 | ✅ Parts 1–2 2026-10-18 · Parts 3–4 2026-10-21 · bonus Two Sum (own sorted-list algorithm) 2026-10-22 |
 | 08 | sets & tuples (unpacking, swap, return two values, set maths, "seen before?") | 2026-11-17 | ✅ 2026-11-23 (Ex 1–6; bonus LeetCode 217 open) |
+| 09 | files & JSON (open/with, w/a/r, text vs number, json.dump/load, word counts to JSON) | 2026-11-27 | ✅ 2026-12-09 (Ex 1–6 + set bonus; explain-back answered; HackerRank Intro to Sets bonus still open) |
+| 10 | list comprehensions (filter, if/else, dict and set comprehensions) | 2026-12-09 | not started (lesson drafted) |
 
 ## ⏱ Weekly hours (target: 10–12 h on weekdays, weekends = bonus)
 | Week | Dates | Weekday h | Weekend h (bonus) | Topics covered | Backlog |
