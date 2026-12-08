@@ -31,9 +31,9 @@ STANDALONE = [("lessons/tech-map.md", "violet", "Tech-Map"),
               ("lessons/ai-mastery.md", "pink", "AI-Mastery"),
               ("lessons/daa-mastery.md", "orange", "Algorithms-Mastery"),
               ("github-art-2027.md", "lime", "GitHub-Art-2027"),
-              ("hackathons/orchestrate-playbook.md", "amber", "Orchestrate-Playbook"),
-              # Ideal-contest replays, one per past edition + the shared AI workflow guide (8 Dec).
-              ("hackathons/orchestrate-ideal/00-ai-workflow-models.md", "violet", "Orchestrate-00-AI-Workflow"),
+              # Orchestrate: 00 = master guide (old playbook + AI workflow merged, 9 Dec),
+              # 01-05 = one self-contained guide per past edition, 06 = RL Gyms.
+              ("hackathons/orchestrate-ideal/00-orchestrate-master-guide.md", "violet", "Orchestrate-00-Master-Guide"),
               ("hackathons/orchestrate-ideal/01-may26-support-triage.md", "cyan", "Orchestrate-01-May26-Support-Triage"),
               ("hackathons/orchestrate-ideal/02-june26-evidence-review.md", "pink", "Orchestrate-02-Jun26-Evidence-Review"),
               ("hackathons/orchestrate-ideal/03-aug26-notification-router.md", "lime", "Orchestrate-03-Aug26-Notification-Router"),
@@ -70,6 +70,27 @@ CSS_EXTRA = """<style>
   .doc li > p { margin: 0; }
   .answers { border-top: 2px dashed var(--c); margin-top: 6mm; padding-top: 2mm; }
   .back { float: right; font-size: 8pt; color: var(--muted); border: 1px solid var(--line); border-radius: 20px; padding: 1mm 3mm; }
+  /* Guide layout (hackathon guides, 9 Dec): hero banner, "at a glance" cards, solo worksheet, page breaks */
+  .hero { background: radial-gradient(circle at 12% 15%, #1e1b4b 0%, transparent 55%), radial-gradient(circle at 92% 85%, #083344 0%, transparent 55%);
+          border: 1px solid var(--line); border-radius: 14px; padding: 6mm 7mm 4mm; margin-bottom: 4mm; }
+  .hero .tag { color: var(--c); letter-spacing: 2.5px; font-size: 8pt; font-weight: 700; margin: 0; }
+  .doc .hero h1 { border: 0; padding: 0; margin: 1.5mm 0 1mm; font-size: 23pt; color: #f5f7ff; }
+  .hero p { color: var(--muted); font-size: 10pt; margin: 1mm 0; }
+  .hero .stats { margin-top: 3mm; gap: 3mm; }
+  .hero .stat { padding: 2mm 4mm; min-width: 30mm; }
+  .hero .stat b { font-size: 13pt; color: var(--c); }
+  .glance { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin: 2mm 0 3mm; }
+  .glance .card { margin: 0; border-left: 4px solid var(--k, var(--c)); }
+  .glance .card.wide { grid-column: 1 / -1; }
+  .doc .glance h3 { margin: 0 0 1.5mm; font-size: 10.5pt; color: var(--k, var(--c)); }
+  .glance .card table { font-size: 8.6pt; margin: 1mm 0; }
+  .glance .card th, .glance .card td { padding: 0.7mm 2mm; }
+  .doc thead:not(:has(th:not(:empty))) { display: none; }   /* "| | |" tables: no empty header bar */
+  .glance .card ul, .glance .card ol { margin: 0.5mm 0 0.5mm; }
+  .solo { border: 2px dashed var(--amber); border-radius: 10px; padding: 3mm 4mm; margin: 2mm 0 3mm; background: #17140a; break-inside: avoid; }
+  .doc .solo h3, .doc .solo h4 { color: var(--amber); margin-top: 0; }
+  .write { border-bottom: 1px dotted var(--muted); height: 6.5mm; }
+  .pb { break-before: page; height: 0; }
 </style>
 </head>"""
 
@@ -83,6 +104,17 @@ PHONE_STACK_CSS = """<style>
   table.stack tr { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 2.5mm; break-inside: avoid; }
   table.stack td, table.stack tr:nth-child(even) td { background: none; border: 0; padding: 0.8mm 2.5mm; }
   table.stack td::before { content: attr(data-label); display: block; font-size: 7pt; font-weight: 700; color: var(--c); text-transform: uppercase; letter-spacing: 0.5px; }
+  .glance { display: block; }
+  .glance .card { margin-bottom: 3mm; break-inside: auto; }
+  .doc .hero h1 { font-size: 19pt; }
+  .hero .stat { min-width: 0; flex: 1 1 40%; }
+  /* Long unbroken words in code (file paths, snake_case names) are wider than 95 mm, and one of them
+     makes Chrome shrink the WHOLE phone PDF. Let code break anywhere instead (9 Dec). */
+  pre, code { overflow-wrap: anywhere; }
+  .solo { break-inside: auto; }   /* taller than a phone page: "avoid" left blank pages */
+  .pb { display: none; }          /* forced breaks after the cards left blank pages on phone */
+  .doc table { break-inside: auto; }   /* a tall table may split between rows on a small page */
+  .doc tr { break-inside: avoid; }
 </style>
 </head>"""
 
