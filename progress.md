@@ -27,6 +27,7 @@
 | Date | Site | Problem | Note |
 |---|---|---|---|
 | 2026-12-05 | LeetCode | 4132 Valid Prefix Sum Rearrangement (Biweekly 197 Q2) | Attempt used wrong checks (pair-sum loop instead of prefix-sum logic); key insight found: last prefix sum = total sum, so `sum(nums) == k` ⇒ impossible. Need full problem text (examples 2–3, constraints) to finish properly. |
+| 2026-12-08 | LeetCode | 724 Find Pivot Index (Easy) | Retry tomorrow. First try ran `prefix` and `suffix` from opposite ends in one loop (they overlap, and `prefix` included the pivot). Fix: `total = sum(nums)`, one running `left`, `right = total - left - nums[i]`, add `nums[i]` to `left` AFTER the check. |
 
 ## 📘 Lessons
 | Day | Topic | Written | Committed |
@@ -129,6 +130,7 @@
 | 2026-11-23 | 2785. Sort Vowels in a String | ✅ 🔥 **Medium** (own code from the STEP skeleton; fixed `newstring = s` → `list(s)`, the `or` trap again → `in 'aeiouAEIOU'`, `str(list)` → `"".join`; 78 ms) |
 | 2026-12-06 | 136. Single Number | ✅ Easy (own dict COUNTING; fixed `.values()` → `.items()` for the unpack; XOR CANCEL alternate noted for O(1) space) |
 | 2026-12-07 | 238. Product of Array Except Self | ✅ **Medium, Blind 75** (first recursion attempt + nested-loop brute force tried, then taught prefix/suffix pass; shown full code after two tries per teaching rules). O(n) time, O(1) extra space (output array reused for both passes) |
+| 2026-12-08 | 485. Max Consecutive Ones | ✅ Easy (own code, first try, 0 ms; ACCUMULATOR with a reset + BEST SO FAR). Tired day: swapped in after 724 was parked for tomorrow |
 
 **Queue:** see dated list in [schedule.md](schedule.md). Order: 1672 Richest Customer Wealth → 412 Fizz Buzz → 1342 Steps to Zero → 9 Palindrome Number → 58 Length of Last Word → 1512 Good Pairs → 1 Two Sum → 1920 Build Array from Permutation → 771 Jewels and Stones
 

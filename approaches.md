@@ -28,6 +28,7 @@
 | **SET FOR FAST `in`** | Turn the list into a set when you'll ask "is x there?" many times | 128, 1832, No Idea!, 217 |
 | **SORT FIRST** | Sorting puts the small and big items in known places, so the pattern becomes positions | 1561, 2160 |
 | **XOR CANCEL** | `a ^ a = 0` and `a ^ 0 = a`, so XOR-ing every number together cancels every pair, leaving only the unpaired one | 136 |
+| **STREAK COUNTER** | Count a run with `count += 1`, reset it to `0` when the run breaks, and keep a BEST SO FAR of the longest run | 485 |
 | **PREFIX/SUFFIX PASS** | Build a left-to-right running total/product and a right-to-left running total/product in two separate single loops, then combine at each position — avoids an O(n²) nested loop | 238 |
 
 ## ⚖️ How to judge an approach
@@ -1113,3 +1114,14 @@ Works, but goes through the sentence 5 times and repeats itself. **A is better.*
   ```
   Pass 1 (left to right) fills `answer[i]` with the product of everything *before* `i`. Pass 2 (right to left) multiplies in the product of everything *after* `i`. Left-product × right-product = everything except `nums[i]`, with no division and O(1) extra space (the running `prefix`/`suffix` variables, not full extra arrays).
 - **Pattern:** PREFIX/SUFFIX PASS (added to the pattern library) — two single linear passes, one from each direction, combined at each position; generalizes beyond multiplication (works for sums, max, etc. wherever there's no clean "undo" operation like division).
+
+## LeetCode 485. Max Consecutive Ones (Easy) · 2026-12-08
+- **Own way (accepted, first try, 0 ms):** `count` is the run length right now, `countmax` is the longest run so far. A `1` adds 1 to `count`; a `0` resets `count` to 0. After the if/else, `if countmax < count: countmax = count`. The best-so-far check sits inside the loop, after the if/else, so a run of 1s at the very end still counts.
+- **Shorter:** `countmax = max(countmax, count)` replaces the 2-line `if`.
+- **Alternate (string trick):** join the numbers into text and split on `"0"`; the longest piece is the answer. Clear to read, but builds extra strings.
+- **Pattern:** STREAK COUNTER (ACCUMULATOR with a reset + BEST SO FAR).
+
+## LeetCode 724. Find Pivot Index (Easy) · 2026-12-08 (not AC, retry 2026-12-09)
+- **First try (wrong):** one loop with `prefix += nums[i]` and `suffix += nums[x - 1 - i]`, compare, `return i + 1`. On `[1,7,3,6,5,6]` it returned 6 instead of 3. The two sums walk toward each other and overlap (at step `i`, `suffix` is the last `i+1` numbers, not everything right of `i`), `prefix` already counted the pivot, and `+ 1` isn't needed since the answer is an index.
+- **Fix to try:** `total = sum(nums)`, `left = 0`, then for each `i`: `right = total - left - nums[i]`; if `left == right` return `i`; add `nums[i]` to `left` AFTER the check; return `-1` at the end.
+- **Compare with 238:** 238 needed an answer at every index, so it built prefix and suffix in two passes. 724 needs one yes/no per index, so the total replaces the whole suffix pass.
