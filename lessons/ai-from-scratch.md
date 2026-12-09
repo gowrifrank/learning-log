@@ -506,7 +506,7 @@ for i in range(5, len(temps)):
         print(f"reading {i}: {temps[i]} °C looks abnormal")   # → reading 7: 75 °C
 ```
 
-**Real-to-sim connection:** the live twin reads the real state (positions, speeds, faults) so the simulation starts from *now*, predicts minutes ahead, and the result goes back to people or controllers. My PARI work linking the twin to robot control systems was exactly this.
+**Real-to-sim connection:** the live twin reads the real state (positions, speeds, faults) so the simulation starts from *now*, predicts minutes ahead, and the result goes back to people or controllers.
 
 **I can explain it if…**
 

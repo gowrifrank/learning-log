@@ -31,17 +31,9 @@ STANDALONE = [("lessons/tech-map.md", "violet", "Tech-Map"),
               ("lessons/ai-mastery.md", "pink", "AI-Mastery"),
               ("lessons/ai-from-scratch.md", "lime", "AI-From-Scratch"),  # ground-up AI book, 9 Dec
               ("lessons/daa-mastery.md", "orange", "Algorithms-Mastery"),
-              ("github-art-2027.md", "lime", "GitHub-Art-2027"),
-              # Orchestrate: 00 = master guide (old playbook + AI workflow merged, 9 Dec),
-              # 01-05 = one self-contained guide per past edition, 06 = RL Gyms.
-              ("hackathons/orchestrate-ideal/00-orchestrate-master-guide.md", "violet", "Orchestrate-00-Master-Guide"),
-              ("hackathons/orchestrate-ideal/01-may26-support-triage.md", "cyan", "Orchestrate-01-May26-Support-Triage"),
-              ("hackathons/orchestrate-ideal/02-june26-evidence-review.md", "pink", "Orchestrate-02-Jun26-Evidence-Review"),
-              ("hackathons/orchestrate-ideal/03-aug26-notification-router.md", "lime", "Orchestrate-03-Aug26-Notification-Router"),
-              ("hackathons/orchestrate-ideal/04-sep26-buy-or-wait.md", "orange", "Orchestrate-04-Sep26-Buy-or-Wait"),
-              ("hackathons/orchestrate-ideal/05-oct26-ghost-data.md", "amber", "Orchestrate-05-Oct26-Ghost-Data"),
-              ("hackathons/orchestrate-ideal/06-rl-gym-from-scratch.md", "cyan", "RL-Gym-06-From-Scratch"),
-              ("hackathons/orchestrate-ideal/07-orchestrate-compared.md", "violet", "Orchestrate-07-Editions-Compared")]
+              ("github-art-2027.md", "lime", "GitHub-Art-2027")]
+# Contest guides (Orchestrate 00-08, RL Gym) moved to the PRIVATE claude-context repo on 10 Dec:
+# build them with claude-context/contests/build_pdfs.py (it reuses this file's builder and styles).
 
 # (file, colour, one-line description). Order = order in the PDF. Add new lessons here.
 DOCS = [
@@ -82,7 +74,8 @@ CSS_EXTRA = """<style>
   .hero .stat { padding: 2mm 4mm; min-width: 30mm; }
   .hero .stat b { font-size: 13pt; color: var(--c); }
   .glance { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin: 2mm 0 3mm; }
-  .glance .card { margin: 0; border-left: 4px solid var(--k, var(--c)); }
+  .glance .card { margin: 0; border-left: 4px solid var(--k, var(--c)); min-width: 0; }
+  .glance .card code { overflow-wrap: anywhere; }   /* a long path in a half-width card shrank the whole A4 PDF (10 Dec) */
   .glance .card.wide { grid-column: 1 / -1; }
   .doc .glance h3 { margin: 0 0 1.5mm; font-size: 10.5pt; color: var(--k, var(--c)); }
   .glance .card table { font-size: 8.6pt; margin: 1mm 0; }
