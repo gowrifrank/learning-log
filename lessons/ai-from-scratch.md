@@ -274,18 +274,29 @@ A good request has: **role/goal** (what we're doing and why) · **context** (the
 | 70B | ~140 GB | ~70 GB | ~40 GB | ❌ (needs 2 GPUs or offloading) |
 
 - **Quantisation:** storing each weight in fewer bits (16 → 4). It's a bit less accurate and far smaller. **GGUF** is the common file format for it.
-- **Good local picks for me (Dec 2026, verify versions):** NVIDIA **Nemotron** (Nano for agents and tools), **Qwen** (strong at code), **gpt-oss-20b** (OpenAI's open model), **Gemma** (small, fast). Whisper for speech-to-text.
+- **Good local picks for me (Dec 2026, verify versions):** NVIDIA **Nemotron 3 Nano** (my main one: agents and tools), **gpt-oss-20b** (OpenAI), **Gemma 4** (Google, fast), **Mistral Small** (France). Whisper for speech-to-text. See the box below before using Chinese models such as Qwen or DeepSeek.
 - **Check the rules first:** for work, use only models on the company's approved list; some companies ban models from certain makers or countries (chapter 27).
 - **When local wins:** private data (my documents, resumes), offline, no per-token cost, experiments. **When cloud wins:** hardest reasoning and coding, very long context.
 - **Serving:** Ollama or llama.cpp for my PC; **vLLM**, **TensorRT-LLM** and **NIM** (NVIDIA's packaged model servers) for production.
 
-**Try it (when I decide to install Ollama):** `ollama run qwen3:8b`, then ask it to summarise a job ad. Watch the GPU memory in `nvidia-smi`.
+**Try it (tonight's setup):** `ollama run nemotron-3-nano` (24 GB download), then ask it to summarise a job ad. Watch GPU memory with `nvidia-smi`. Step-by-step: *Local AI setup* note in my 1-year-plan folder (`notes/local-ai-setup.md`).
+
+> **📦 Which model, and can I trust it?**
+>
+> | Question | Answer |
+> |---|---|
+> | Does my data leave the PC? | **No**, when the model runs locally in Ollama: the model file is only numbers and works offline. The data risk is with *apps and websites* (e.g. the DeepSeek chat app sends everything to its servers), not with a downloaded model. |
+> | Are Chinese models (Qwen, DeepSeek, Kimi) safe? | Strong and widely used, but: they dodge topics sensitive in China (trained-in censorship); CrowdStrike (Nov 2025) found DeepSeek-R1 wrote **less secure code** when prompts touched those topics; no backdoor has been proven in Qwen. |
+> | Are American models automatically safe? | No. Hidden "sleeper" behaviour is possible in **any** model and hard to detect. Trust comes from habits, not the flag. |
+> | My rule | Private material (resume, documents, Job Agent) and code for my projects → **Nemotron** or **gpt-oss**. Chinese models only to compare. Always review the code it writes; never let a local agent act without a sandbox or my OK (chapter 14). Some employers ban Chinese models on work machines: check before using one at work. |
+> | Why Nemotron first? | It fits my 4090, it's built for agents and tools, NVIDIA publishes much of its training data, and it is the brain inside NVIDIA's agent blueprints (NemoClaw, FOX). That's useful talk for NVIDIA interviews. |
 
 **I can explain it if…**
 
 - [ ] I can estimate the VRAM for a 14B model at 4-bit (~8–9 GB)
 - [ ] I can say what quantisation trades away
 - [ ] I can name two reasons to run locally and one reason not to
+- [ ] I can say why a local Chinese model doesn't send my data to China, and what the real risks are
 
 ### Quiz, Part 3
 
