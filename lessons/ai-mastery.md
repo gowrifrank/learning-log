@@ -1,6 +1,7 @@
 # AI Mastery: Zero to Expert
 
 > The AI track of the [Tech Map](tech-map.md) (T3 + T4), expanded into its own guide.
+> 📗 New to AI? Read **[AI From Scratch](ai-from-scratch.md)** first (9 Dec 2026): the ground-up book, including 2026 agents, Physical AI and the GPU stack. This guide then climbs to expert.
 > From "what is a model?" to designing production agent systems, with the topics the market is talking about now (late 2026).
 > Started: 1 Dec 2026 · Version 1 · own pace, no deadlines.
 > Sources merged in: Tech Map T3/T4, *Topics From My Sources* (section 10), *AI Agents: Zero to Hero* (Oct 2026).

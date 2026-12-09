@@ -2,7 +2,7 @@
 
 > A living document. It groups ~100 topics into **12 tracks**, puts them in an order where each one builds on the last, and shows how they connect.
 > We rewrite it as we learn: each finished lesson gets ticked ✅ and its notes go into the track.
-> Started: 30 Nov 2026 · Version 2 (30 Nov: added missing topics; own pace)
+> Started: 30 Nov 2026 · Version 3 (9 Dec: 🆕 2026 in-depth topics added, see §3b; the new ground-up book is [AI From Scratch](ai-from-scratch.md))
 
 ---
 
@@ -10,6 +10,7 @@
 
 - **Python stays the daily habit.** This map runs *alongside* it, **at our own pace**: no deadlines. Do one lesson at a time, from top to bottom.
 - Items marked **➕** were added because they were missing from the original list but are needed to connect the rest.
+- Items marked **🆕** were added on 9 Dec 2026 from our research into what NVIDIA and the robotics field shipped in 2026. Each has a row in §3b.
 - Each track has three levels:
   - 🟢 **Basics**: you can explain it to a friend.
   - 🟡 **Working**: you can use it in a project.
@@ -122,7 +123,8 @@ Order rule: **foundations first, then whatever your job uses daily, then depth.*
 - 🔴 Design a system on a whiteboard: services, data, scaling, failure handling
 
 ### T3 — AI / ML foundations ⭐
-**Topics:** ➕ maths for AI (vectors, matrices, probability, gradients), ➕ computer vision, ➕ reinforcement learning, ➕ MLOps, AI vs ML vs DL, data science, NumPy, pandas, machine learning, deep neural networks, NLP, multimodal, advanced model training, running models locally.
+**Topics:** ➕ maths for AI (vectors, matrices, probability, gradients), ➕ computer vision, ➕ reinforcement learning, ➕ MLOps, AI vs ML vs DL, data science, NumPy, pandas, machine learning, deep neural networks, NLP, multimodal, advanced model training, running models locally, 🆕 decision models (predictive → prescriptive), 🆕 data streaming & time-series prediction (anomaly detection, forecasting).
+> 📗 Start here: **AI From Scratch** ([ai-from-scratch.md](ai-from-scratch.md), `AI-From-Scratch.pdf`), Parts 1–2 and 5.
 **Why for you:** synthetic data from Omniverse is used to train these models; you need to speak the language.
 **Links:** ← T2 (Python), T9 (GPUs train them) → T4, T7.
 - 🟢 AI ⊃ ML ⊃ Deep Learning; training vs inference; what a "model" is
@@ -131,7 +133,7 @@ Order rule: **foundations first, then whatever your job uses daily, then depth.*
 
 ### T4 — LLMs, prompting, RAG & agents ⭐
 > 📘 Full detail: see the separate **AI Mastery** guide ([ai-mastery.md](ai-mastery.md), `AI-Mastery.pdf`).
-**Topics:** ➕ embeddings & vector search, ➕ evaluation of LLM apps, ➕ fine-tuning (LoRA) and quantisation, Generative AI, LLMs, prompt engineering, RAG, chatbots, AI agents, agentic system design, functional agents, LangChain, LangGraph, MCP, GenAI/Claude/OpenAI project structure.
+**Topics:** ➕ embeddings & vector search, ➕ evaluation of LLM apps, ➕ fine-tuning (LoRA) and quantisation, Generative AI, LLMs, prompt engineering, RAG, chatbots, AI agents, agentic system design, functional agents, LangChain, LangGraph, MCP, GenAI/Claude/OpenAI project structure, 🆕 local AI (Ollama, quantisation, Nemotron, Qwen, gpt-oss), 🆕 coding agents (Claude Code, Codex, Antigravity), 🆕 open agent harnesses (Hermes Agent, OpenClaw), 🆕 agent sandboxes & safety (NVIDIA OpenShell, NemoClaw), 🆕 agent skills & memory.
 **Why for you:** "talk to your factory twin" assistants are a hot Omniverse use case.
 **Links:** ← T3 → T8 (agent that reads SCADA data), T5 (MCP server for Omniverse).
 - 🟢 What an LLM does (predict next token), prompt, context, tokens
@@ -139,7 +141,7 @@ Order rule: **foundations first, then whatever your job uses daily, then depth.*
 - 🔴 Design a multi-agent system with reliability, observability and security
 
 ### T5 — OpenUSD & the Omniverse platform ⭐⭐
-**Topics:** ➕ 3D maths (transforms, matrices, quaternions), ➕ Omniverse Replicator (synthetic data), ➕ Omniverse Blueprints (e.g. Mega), ➕ Cosmos world foundation models, ➕ AOUSD standard, OpenUSD, USD Composer, Kit SDK, extensions, Nucleus, RTX rendering, Live Sync/Live Connect, end-to-end Omniverse pipeline, enterprise solutions on Omniverse, emerging NVIDIA tech.
+**Topics:** ➕ 3D maths (transforms, matrices, quaternions), ➕ Omniverse Replicator (synthetic data), ➕ Omniverse Blueprints (e.g. Mega), ➕ Cosmos world foundation models, ➕ AOUSD standard, OpenUSD, USD Composer, Kit SDK, extensions, Nucleus, RTX rendering, Live Sync/Live Connect, end-to-end Omniverse pipeline, enterprise solutions on Omniverse, emerging NVIDIA tech, 🆕 Cosmos Predict / Transfer / Reason, 🆕 USD optimisation (instancing, payloads, LODs, scene budgets), 🆕 real-to-sim with Omniverse NuRec (3D Gaussian splatting).
 **Why for you:** this is your home turf as a user. The gap is **coding it**.
 **Links:** ← T2 → T6, T7, T8.
 - 🟢 Stage, prim, attribute, layer, reference, payload (in plain words)
@@ -147,7 +149,7 @@ Order rule: **foundations first, then whatever your job uses daily, then depth.*
 - 🔴 Design an enterprise pipeline: CAD → USD → Nucleus → live twin → users
 
 ### T6 — Physics & simulation ⭐
-**Topics:** PhysX, Newton, NVIDIA Warp, discrete-event simulation, MATLAB, Simulink, COMSOL.
+**Topics:** PhysX, Newton, NVIDIA Warp, 🆕 differentiable simulation (Warp), discrete-event simulation, MATLAB, Simulink, COMSOL.
 **Why for you:** a twin is only as trustworthy as its physics.
 **Links:** ← T5, T9 (Warp = Python that runs on the GPU) → T7.
 - 🟢 Rigid body vs articulation vs soft body; time step; continuous vs discrete-event sim
@@ -155,7 +157,7 @@ Order rule: **foundations first, then whatever your job uses daily, then depth.*
 - 🔴 Choose the right solver for a problem and explain the trade-off
 
 ### T7 — Robotics & Physical AI ⭐⭐
-**Topics:** ➕ ROS 2, ➕ kinematics (forward/inverse), ➕ control (PID), ➕ SLAM & navigation, ➕ sensors (lidar, depth cameras), ➕ Jetson edge AI, ➕ Isaac ROS / GR00T (humanoids), robotics, Isaac Sim, Isaac Lab, next-generation robot joints (actuators), point clouds, point cloud → sim-ready asset pipeline, physical AI, automation → autonomy, real-world AI applications.
+**Topics:** ➕ ROS 2, ➕ kinematics (forward/inverse), ➕ control (PID), ➕ SLAM & navigation, ➕ sensors (lidar, depth cameras), ➕ Jetson edge AI, ➕ Isaac ROS / GR00T (humanoids), robotics, Isaac Sim, Isaac Lab, next-generation robot joints (actuators), point clouds, point cloud → sim-ready asset pipeline, physical AI, automation → autonomy, real-world AI applications, 🆕 robot foundation models (GR00T, Skild Brain, π), 🆕 LLM agents driving robots (RoboClaw, ROSClaw), 🆕 sim-to-real **both ways** (domain randomisation ↔ real-to-sim), 🆕 robot safety (NVIDIA Halos for Robotics), 🆕 reinforcement learning in Isaac Lab (PPO, reward design).
 **Why for you:** NVIDIA's biggest bet; your AMR/KUKA background fits perfectly.
 **Links:** ← T3, T6 → T8.
 - 🟢 Sensors, actuators, joints, the sense–think–act loop; what a point cloud is
@@ -163,7 +165,7 @@ Order rule: **foundations first, then whatever your job uses daily, then depth.*
 - 🔴 Sim-to-real: train in sim, deploy on a real robot, explain the gap
 
 ### T8 — Industrial integration ⭐⭐
-**Topics:** ➕ OPC UA & MQTT in depth, ➕ PLC basics (IEC 61131-3), ➕ Asset Administration Shell (AAS), ➕ Metropolis (video analytics for factories), integration between Omniverse, MES, SCADA, DES, PLM, robotics and IoT; Kepware; OPC UA; MQTT; virtual commissioning; cuOpt; industrial digitalization; reusable architecture patterns.
+**Topics:** ➕ OPC UA & MQTT in depth, ➕ PLC basics (IEC 61131-3), ➕ Asset Administration Shell (AAS), ➕ Metropolis (video analytics for factories), integration between Omniverse, MES, SCADA, DES, PLM, robotics and IoT; Kepware; OPC UA; MQTT; virtual commissioning; cuOpt; industrial digitalization; reusable architecture patterns, 🆕 IoT ↔ twin live link (real-to-sim state sync), 🆕 Kafka & time-series databases, 🆕 camera inspection agents (TAO, DeepStream, Metropolis VSS + Cosmos Reason), 🆕 factory planning & operations agents (Mega, FOX blueprint).
 **Why for you:** this is where you become an **architect**, not just a user. Clients pay for this.
 **Links:** ← T2, T5 → T11.
 - 🟢 What MES, SCADA, PLM, DES each do and who uses them; the ISA-95 pyramid
@@ -171,21 +173,21 @@ Order rule: **foundations first, then whatever your job uses daily, then depth.*
 - 🔴 Reusable reference architecture for "factory twin", with patterns you can reuse across clients
 
 ### T9 — Accelerated computing ⭐
-**Topics:** ➕ TensorRT, Triton & NIM (fast model serving), parallel computing, CUDA, GPU & CPU work, GPU profiling (Nsight), unified memory, DGX Spark, accelerated computing platforms, inference & compute optimisation.
+**Topics:** ➕ TensorRT, Triton & NIM (fast model serving), parallel computing, CUDA, GPU & CPU work, GPU profiling (Nsight), unified memory, DGX Spark, accelerated computing platforms, inference & compute optimisation, 🆕 CUDA-X libraries (cuBLAS, cuDNN, cuDF, cuOpt, RAPIDS), 🆕 vLLM / TensorRT-LLM.
 **Links:** ← T1 → T10, T6 (Warp), T3 (training speed).
 - 🟢 Serial vs parallel; threads, blocks, grids; why copies between CPU and GPU cost time
 - 🟡 First CUDA kernel (via Python first: Numba or Warp); profile with Nsight
 - 🔴 Optimise a real workload and explain the before/after numbers
 
 ### T10 — Data centre & AI infrastructure ○→⭐
-**Topics:** ➕ storage for AI, ➕ power & cooling, ➕ OVX servers (Omniverse), AI data centre, GPU fabrics, GPU-to-GPU communication, NVLink, NVSwitch, spine-leaf networks, InfiniBand, Ethernet, PCIe, CXL, distributed AI infrastructure, AI reliability & observability, cloud (Azure/AWS/GCP).
+**Topics:** ➕ storage for AI, ➕ power & cooling, ➕ OVX servers (Omniverse), AI data centre, GPU fabrics, GPU-to-GPU communication, NVLink, NVSwitch, spine-leaf networks, InfiniBand, Ethernet, PCIe, CXL, distributed AI infrastructure, AI reliability & observability, cloud (Azure/AWS/GCP), 🆕 BlueField DPUs & DOCA, 🆕 NVIDIA Sentry (agent monitoring on DPUs).
 **Links:** ← T9 → T11. (SLI lives here as history.)
 - 🟢 Why one GPU isn't enough; what each link (PCIe, NVLink, InfiniBand) connects
 - 🟡 Draw a DGX/OVX cluster: GPUs, switches, storage, network
 - 🔴 Size infrastructure for an enterprise Omniverse + AI deployment
 
 ### T11 — Architecture & certifications ⭐
-**Topics:** ➕ C4 & UML diagrams, ➕ communication & technical writing (your YouTube series), ➕ cost estimation, AI systems architecture, application architecture, solution design, end-to-end solutions architect, AI security & governance, production AI engineering, TOGAF, cloud certs, NVIDIA DLI certificates, problem solving & aptitude.
+**Topics:** ➕ C4 & UML diagrams, ➕ communication & technical writing (your YouTube series), ➕ cost estimation, AI systems architecture, application architecture, solution design, end-to-end solutions architect, AI security & governance, 🆕 functional safety standards (IEC 61508, ISO 13849), 🆕 AI evals & guardrails, production AI engineering, TOGAF, cloud certs, NVIDIA DLI certificates, problem solving & aptitude.
 - 🟢 What an architect does vs a developer; architecture diagrams (C4)
 - 🟡 Write a solution design doc for a real-looking problem
 - 🔴 TOGAF + one cloud cert + DLI certs; lead a design review
@@ -197,6 +199,47 @@ Order rule: **foundations first, then whatever your job uses daily, then depth.*
 - 🟢 Transistor → gate → adder → CPU; the steps of a chip flow (spec → RTL → synthesis → layout → fab)
 - 🟡 Write a small Verilog module and simulate it
 - 🔴 Explain how AI tools now help design chips
+
+---
+
+## 3b. 2026 update: in-depth topics 🆕
+
+> Added 9 Dec 2026 from our research. Facts about products change fast: check versions before you use them (verify).
+> **Level** uses the same 🟢 basics / 🟡 hands-on / 🔴 expert ladder. "Aim" = how far I need to go for a Robotics & Physical AI role.
+> Plain-words explanations of every row: **AI From Scratch**, chapter in brackets.
+
+| Topic | Track | What it is (one line) | Why it matters for me | Aim |
+|---|---|---|---|---|
+| **Local AI** | T4 | Open-weight models on my RTX 4090 with Ollama; 4-bit quantisation fits ~30B models in 24 GB [ch 11] | Private, free experiments; agents over my own files | 🟡 |
+| **Nemotron** | T4 | NVIDIA's open model family (Nano/Super/Ultra), MoE, built for agents and tool use [ch 8, 11] | The default brain in NVIDIA blueprints | 🟢→🟡 |
+| **Claude Code / Codex / Antigravity** | T4 | Coding agents from Anthropic, OpenAI and Google: read the repo, edit, run, test [ch 13] | How I'll write Python, Kit and Isaac code faster | 🟡 |
+| **Hermes Agent** | T4 | Nous Research's open (MIT) agent with persistent memory and self-improving skills [ch 13] | Shows how agents learn new skills; runs inside NemoClaw | 🟢 |
+| **OpenClaw / "claws"** | T4 | Open agent runtime linking models to tools and chat apps [ch 13] | The harness under NemoClaw and ROSClaw | 🟢 |
+| **OpenShell** | T4/T11 | NVIDIA's open (Apache 2.0) sandbox runtime controlling an agent's files, network, credentials and tools [ch 14] | The safe way to let agents touch real systems | 🟢→🟡 |
+| **NemoClaw** | T4 | NVIDIA blueprint = model (Nemotron) + harness (OpenClaw / Hermes / Deep Agents) + OpenShell [ch 14] | Base of FOX and enterprise agents (Siemens, Cadence) | 🟡 |
+| **Agentic AI & AI agents** | T4 | Models in a think → act → observe loop with tools, memory, MCP [ch 12] | My Job Agent; "talk to your twin" assistants | 🟡→🔴 |
+| **NVIDIA Sentry + DOCA** | T10 | Agent watchdog on BlueField-4 DPUs, built on DOCA; quarantines rogue agents from outside the host [ch 14] | Data-centre security language for architect roles | 🟢 |
+| **Cosmos** | T5/T7 | World foundation models: Predict (future video), Transfer (sim → photoreal variations), Reason (physical VLM) [ch 19] | Synthetic data at scale from my Omniverse scenes | 🟡 |
+| **Real-to-sim (NuRec, 3DGS)** | T5/T7 | Camera captures → Gaussian splats → OpenUSD scenes Isaac Sim can render [ch 21] | Bridges my scan-to-USD skill to neural reconstruction | 🟡 |
+| **Sim-to-real, both ways** | T7 | Domain randomisation, system ID and noise models one way; scanning and live state sync the other [ch 21] | The core Physical AI skill interviewers probe | 🟡→🔴 |
+| **USD optimisation skills** | T5 | Instancing, payloads, LODs, triangle and material budgets, clean hierarchies, validators [ch 21] | My edge: huge factory scenes that run in real time | 🔴 |
+| **IoT ↔ real-to-sim connection** | T8 | OPC UA / MQTT → stream → twin starts from the live state and predicts ahead [ch 18] | Live operational twins (what FOX shows) | 🟡 |
+| **Data streaming & prediction** | T3/T8 | Kafka, time-series DBs, anomaly detection, forecasting, predictive maintenance [ch 18] | Turns a twin from a 3D picture into a decision tool | 🟡 |
+| **Decision models** | T3/T8 | Descriptive → predictive → prescriptive; forecast → optimise → test in twin → act [ch 17] | How twins earn money for clients | 🟡 |
+| **cuOpt** | T8/T9 | NVIDIA's open GPU solver for routing and LP/MILP [ch 17] | AMR and port fleet planning | 🟡 |
+| **Reinforcement learning** | T3/T7 | Learn a policy from reward by trial and error; PPO in Isaac Lab [ch 16] | Robot skills; RL Gym hackathon | 🟡 |
+| **Robot foundation models** | T7 | VLAs that see, read and act: GR00T, Skild Brain, π [ch 20] | Where robotics hiring is heading | 🟢→🟡 |
+| **Skild AI** | T7 | Robot-brain company: "omni-bodied" Skild Brain; $14B+ valuation (Jan 2026); ABB/UR partners; bought Fetch [ch 20] | Possible employer; shows the market | 🟢 |
+| **RoboClaw / ROSClaw** | T7 | LLM agents that drive robots: one VLM controller for data, learning and execution / OpenClaw ↔ ROS 2 [ch 20] | Agents meet robots: a portfolio project idea | 🟢→🟡 |
+| **Camera-based inspection agents** | T8 | TAO (train) + DeepStream (run) + Metropolis VSS with Cosmos Reason (ask the video) [ch 22] | Twin-first inspection systems for clients | 🟡 |
+| **Factory planning** | T5/T8 | Layout, flow and robot reach tested in a twin before building; Mega for robot fleets [ch 23] | My daily work, now with AI on top | 🔴 |
+| **FOX blueprint** | T8 | NVIDIA Factory Operations blueprint: an autonomous factory-manager agent on NemoClaw + AI-Q + Nemotron with Omniverse operational twins (June 2026) [ch 23] | The exact job I want to do, as a product | 🟡 |
+| **NVIDIA Halos for Robotics** | T7/T11 | Full-stack robot safety: IGX Thor, Holoscan Sensor Bridge, Halos OS, certification lab (IEC 61508 / ISO 13849) [ch 23] | Safety language for industrial robot roles | 🟢 |
+| **CUDA-X** | T9 | NVIDIA's shelf of GPU libraries on CUDA: cuBLAS, cuDNN, cuDF, cuOpt, TensorRT, DOCA… [ch 24] | Know what to reach for before writing kernels | 🟢→🟡 |
+| **Warp** | T6/T9 | Python GPU kernels (`@wp.kernel`), differentiable; Newton physics is built on it [ch 24] | The realistic path to GPU coding for me | 🟡 |
+| **Copperclad** | ? | Not found in our research: spelling to confirm with Gowri | | |
+
+**Order to learn them (fits the sprint):** local AI → agents & safety (OpenShell, NemoClaw) → RL in Isaac Lab → Cosmos + real-to-sim → IoT live link + decision models + cuOpt → inspection agents → FOX / Halos as the "putting it together" study → Warp / CUDA-X.
 
 ---
 

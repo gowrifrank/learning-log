@@ -29,6 +29,7 @@ OUT_PHONE_PDF = HERE / "Python-Study-Pack-Phone.pdf"
 STANDALONE = [("lessons/tech-map.md", "violet", "Tech-Map"),
               ("lessons/tech-topics-from-my-sources.md", "cyan", "Topics-From-My-Sources"),
               ("lessons/ai-mastery.md", "pink", "AI-Mastery"),
+              ("lessons/ai-from-scratch.md", "lime", "AI-From-Scratch"),  # ground-up AI book, 9 Dec
               ("lessons/daa-mastery.md", "orange", "Algorithms-Mastery"),
               ("github-art-2027.md", "lime", "GitHub-Art-2027"),
               # Orchestrate: 00 = master guide (old playbook + AI workflow merged, 9 Dec),
