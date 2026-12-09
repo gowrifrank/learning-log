@@ -280,7 +280,7 @@
 
 ## 27. Add to the Tech Map (the ➕ topics, by track)
 
-> ✅ 9 Dec 2026: the v2 rows below are now in the Tech Map, §3c, each with a one-line explanation; the AI rows are AI From Scratch Part 8.
+> ✅ 9 Dec 2026: every row below is now inside its track in the Tech Map (v5), with a one-line explanation; the AI rows are also AI From Scratch Part 8.
 
 | Track | New topics to add |
 |---|---|
