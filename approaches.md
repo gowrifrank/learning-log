@@ -30,6 +30,7 @@
 | **XOR CANCEL** | `a ^ a = 0` and `a ^ 0 = a`, so XOR-ing every number together cancels every pair, leaving only the unpaired one | 136 |
 | **STREAK COUNTER** | Count a run with `count += 1`, reset it to `0` when the run breaks, and keep a BEST SO FAR of the longest run | 485 |
 | **PREFIX/SUFFIX PASS** | Build a left-to-right running total/product and a right-to-left running total/product in two separate single loops, then combine at each position — avoids an O(n²) nested loop | 238 |
+| **ALL PAIRS (i < j)** | Nested loops over every two positions; `i < j` (filter, or inner loop starting at `i + 1`) counts each pair once and never pairs a position with itself | 1512 |
 | **LOOP TO THE LONGER, GUARD EACH SIDE** | When two sequences have different lengths, loop to the longer one and check `if i < len(a)` for each sequence on its own (or loop to the shorter and slice the leftover after the loop with `s[shorter:]`) | 1768 |
 
 ## ⚖️ How to judge an approach
@@ -1134,3 +1135,9 @@ Works, but goes through the sentence 5 times and repeats itself. **A is better.*
 - **Alternate A (shorter + slice):** loop to `min(x1, x2)` adding both letters, then after the loop `finalstring += word1[shorter:] + word2[shorter:]`. One of the two slices is always `""`, so no `if` is needed.
 - **Alternate B (two independent ifs):** loop to the longer length with `if i < x1:` add `word1[i]`, then a separate `if i < x2:` add `word2[i]` (not `elif`, since both can be True).
 - **Pattern:** LOOP TO THE LONGER, GUARD EACH SIDE (new). Also: slicing past the end is safe (`"ab"[5:]` is `""`), indexing past the end is an IndexError.
+
+## LeetCode 1512. Number of Good Pairs (Easy) · 2026-12-10
+- **Own way (accepted on Run, first try, 0 ms):** two full loops over every position, `if nums[i] == nums[j] and i < j: count += 1`. The `i < j` test is what stops a pair being counted twice (as `(0, 3)` and `(3, 0)`) and stops a position matching itself. 36 combinations checked for 6 numbers.
+- **Tighter:** start the inner loop at `i + 1` (`for j in range(i + 1, len(nums))`) and drop `i < j`: only the 15 useful combinations are visited.
+- **O(n) alternate (dictionary COUNTING):** count how many times each value appears; a value seen `c` times makes `c * (c - 1) // 2` pairs. Or walk once, and for each number add how many times it was already seen before adding it to the dictionary.
+- **Pattern:** ALL PAIRS (i < j).

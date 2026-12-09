@@ -569,3 +569,7 @@ for l in range(len(nums)):          # l = 0..5 (big list)
 - `elif` branches that only run when the first `if` is False can't fire at an index where the `if` is still True (`i == x1 - 1`): trace with the real input to see which branch runs at each `i`.
 - `word1[count:]` where `count` was the LONGER length → empty string. The leftover starts at the shorter length.
 - Fixed by looping to the longer length and using `word1[i]` / `word2[i]` in the elif branches.
+
+### 2026-12-10 · LeetCode 1512 Number of Good Pairs
+- No code mistakes (own nested loops, `i < j` inside the `if`, first try).
+- Learned: a screenshot with "Accepted" under Test Result is the Run on the examples; only Submit counts.
