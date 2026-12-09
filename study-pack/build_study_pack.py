@@ -40,7 +40,8 @@ STANDALONE = [("lessons/tech-map.md", "violet", "Tech-Map"),
               ("hackathons/orchestrate-ideal/03-aug26-notification-router.md", "lime", "Orchestrate-03-Aug26-Notification-Router"),
               ("hackathons/orchestrate-ideal/04-sep26-buy-or-wait.md", "orange", "Orchestrate-04-Sep26-Buy-or-Wait"),
               ("hackathons/orchestrate-ideal/05-oct26-ghost-data.md", "amber", "Orchestrate-05-Oct26-Ghost-Data"),
-              ("hackathons/orchestrate-ideal/06-rl-gym-from-scratch.md", "cyan", "RL-Gym-06-From-Scratch")]
+              ("hackathons/orchestrate-ideal/06-rl-gym-from-scratch.md", "cyan", "RL-Gym-06-From-Scratch"),
+              ("hackathons/orchestrate-ideal/07-orchestrate-compared.md", "violet", "Orchestrate-07-Editions-Compared")]
 
 # (file, colour, one-line description). Order = order in the PDF. Add new lessons here.
 DOCS = [

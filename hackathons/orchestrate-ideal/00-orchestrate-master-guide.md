@@ -80,9 +80,10 @@ That message becomes prompt #1.
 
 ### 📚 Which PDF when
 - **00 (this one)**: read once, fully
-- **01–05**: one per past edition, with its own Solo Hour, models, prompt script and self-grading. Use them as **mock contests**
+- **01–05**: one per past edition: use as **mock contests**
 - **06**: RL Gyms (a different contest)
-- Contest day: this guide's §7 runbook + §9 rubric
+- **07**: all five editions compared
+- Contest day: §7 runbook + §9 rubric
 </div>
 </div>
 
