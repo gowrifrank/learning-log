@@ -563,3 +563,9 @@ for l in range(len(nums)):          # l = 0..5 (big list)
 - Updated the best fruit's name but not `bestprice` → worked only because mango was last in the dict. Test with the data reordered.
 - `json.load(f.split())` and `f.items()`: called dict/str methods on the FILE. `load` first (store the result), then use the result.
 - Put a personal goal in a sentence in a public repo; swap for a neutral made-up sentence.
+
+### 2026-12-09 · LeetCode 1768 Merge Strings Alternately
+- Looped only over `len(word1)`, so extra letters of the longer `word2` were never visited.
+- `elif` branches that only run when the first `if` is False can't fire at an index where the `if` is still True (`i == x1 - 1`): trace with the real input to see which branch runs at each `i`.
+- `word1[count:]` where `count` was the LONGER length → empty string. The leftover starts at the shorter length.
+- Fixed by looping to the longer length and using `word1[i]` / `word2[i]` in the elif branches.

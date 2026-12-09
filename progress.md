@@ -43,6 +43,15 @@
 | 09 | files & JSON (open/with, w/a/r, text vs number, json.dump/load, word counts to JSON) | 2026-11-27 | ✅ 2026-12-09 (Ex 1–6 + set bonus; explain-back answered; HackerRank Intro to Sets bonus still open) |
 | 10 | list comprehensions (filter, if/else, dict and set comprehensions) | 2026-12-09 | not started (lesson drafted) |
 
+## 🤖 AI track: newbie → veteran (from 9 Dec 2026)
+> Reference: [lessons/ai-handbook.md](lessons/ai-handbook.md) (tokens, context, models, token saving, local models, autonomy, glossary) + the ladder [lessons/ai-mastery.md](lessons/ai-mastery.md). One handbook part per sitting, then explain it back. The capstone is a real work pipeline; its plan stays private (not in this repo).
+
+| Date | What | Status |
+|---|---|---|
+| 2026-12-09 | Handbook written (Parts 1–8); AI Mastery linked to it | ✅ written · ⏳ not in the Study Pack PDFs yet · not committed |
+| next | **Lesson 1 = Part 1 (tokens)**: the 6-turn sum + 4 explain-back questions | ⏳ |
+| next | Stage 2 needs the home PC: install Ollama, `ollama run gemma4 --verbose` | later |
+
 ## ⏱ Weekly hours (target: 10–12 h on weekdays, weekends = bonus)
 | Week | Dates | Weekday h | Weekend h (bonus) | Topics covered | Backlog |
 |---|---|---|---|---|---|
@@ -133,6 +142,7 @@
 | 2026-12-06 | 136. Single Number | ✅ Easy (own dict COUNTING; fixed `.values()` → `.items()` for the unpack; XOR CANCEL alternate noted for O(1) space) |
 | 2026-12-07 | 238. Product of Array Except Self | ✅ **Medium, Blind 75** (first recursion attempt + nested-loop brute force tried, then taught prefix/suffix pass; shown full code after two tries per teaching rules). O(n) time, O(1) extra space (output array reused for both passes) |
 | 2026-12-08 | 485. Max Consecutive Ones | ✅ Easy (own code, first try, 0 ms; ACCUMULATOR with a reset + BEST SO FAR). Tired day: swapped in after 724 was parked for tomorrow |
+| 2026-12-09 | 1768. Merge Strings Alternately | ✅ Easy (own loop to the longer length; two fixes: leftover loop range, then `word1[i]` instead of the `[count:]` slice that started past the end). LOOP TO THE LONGER, GUARD EACH SIDE |
 
 **Queue:** see dated list in [schedule.md](schedule.md). Order: 1672 Richest Customer Wealth → 412 Fizz Buzz → 1342 Steps to Zero → 9 Palindrome Number → 58 Length of Last Word → 1512 Good Pairs → 1 Two Sum → 1920 Build Array from Permutation → 771 Jewels and Stones
 

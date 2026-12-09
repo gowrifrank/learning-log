@@ -30,6 +30,7 @@
 | **XOR CANCEL** | `a ^ a = 0` and `a ^ 0 = a`, so XOR-ing every number together cancels every pair, leaving only the unpaired one | 136 |
 | **STREAK COUNTER** | Count a run with `count += 1`, reset it to `0` when the run breaks, and keep a BEST SO FAR of the longest run | 485 |
 | **PREFIX/SUFFIX PASS** | Build a left-to-right running total/product and a right-to-left running total/product in two separate single loops, then combine at each position — avoids an O(n²) nested loop | 238 |
+| **LOOP TO THE LONGER, GUARD EACH SIDE** | When two sequences have different lengths, loop to the longer one and check `if i < len(a)` for each sequence on its own (or loop to the shorter and slice the leftover after the loop with `s[shorter:]`) | 1768 |
 
 ## ⚖️ How to judge an approach
 1. **Correct?** Does it handle the tricky inputs (duplicates, uppercase, empty, the smallest and largest values)?
@@ -1125,3 +1126,11 @@ Works, but goes through the sentence 5 times and repeats itself. **A is better.*
 - **First try (wrong):** one loop with `prefix += nums[i]` and `suffix += nums[x - 1 - i]`, compare, `return i + 1`. On `[1,7,3,6,5,6]` it returned 6 instead of 3. The two sums walk toward each other and overlap (at step `i`, `suffix` is the last `i+1` numbers, not everything right of `i`), `prefix` already counted the pivot, and `+ 1` isn't needed since the answer is an index.
 - **Fix to try:** `total = sum(nums)`, `left = 0`, then for each `i`: `right = total - left - nums[i]`; if `left == right` return `i`; add `nums[i]` to `left` AFTER the check; return `-1` at the end.
 - **Compare with 238:** 238 needed an answer at every index, so it built prefix and suffix in two passes. 724 needs one yes/no per index, so the total replaces the whole suffix pass.
+
+## LeetCode 1768. Merge Strings Alternately (Easy) · 2026-12-09
+- **Accepted (own code, two fixes after hints):** `count` = the longer length, loop `range(count)`. `if i < x1 and i < x2` adds one letter from each; once the shorter string runs out, `elif x1 > x2` adds `word1[i]` or `elif x2 > x1` adds `word2[i]`. Safe because `i` is always below the longer length, and only the longer string can still have a letter when the first `if` fails.
+- **First attempt (wrong):** looped `range(x1)` only, so a longer `word2` was never reached. `elif` lines checked `i == x1 - 1`, but at that index the first `if` is still True, so they never ran.
+- **Second attempt (wrong):** looped to the longer length but added `word1[count:]` / `word2[count:]` with `break`. `count` is the longer length, so the slice started past the end and gave `""`. The leftover starts at the SHORTER length.
+- **Alternate A (shorter + slice):** loop to `min(x1, x2)` adding both letters, then after the loop `finalstring += word1[shorter:] + word2[shorter:]`. One of the two slices is always `""`, so no `if` is needed.
+- **Alternate B (two independent ifs):** loop to the longer length with `if i < x1:` add `word1[i]`, then a separate `if i < x2:` add `word2[i]` (not `elif`, since both can be True).
+- **Pattern:** LOOP TO THE LONGER, GUARD EACH SIDE (new). Also: slicing past the end is safe (`"ab"[5:]` is `""`), indexing past the end is an IndexError.
