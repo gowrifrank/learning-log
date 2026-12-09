@@ -3,7 +3,7 @@
 > For me (Gowri), starting from zero: no maths degree, Python since Oct 2026, expert in Omniverse, Isaac Sim and 3D.
 > Each chapter is **one idea**: a picture in plain words, an example from my own work, the few words to know, a tiny bit of Python where it helps, and an **"I can explain it if…"** checklist. Each part ends with a quiz; the answers are at the end of the part.
 > Read one chapter a day. Don't move on until you can say the chapter out loud to someone.
-> Written 9 Dec 2026. Newer than [AI Mastery](ai-mastery.md) and meant to come **before** it: this book builds the ground, AI Mastery climbs to expert. Facts about products change fast: anything marked (verify) needs a fresh check.
+> Written 9 Dec 2026; Part 8 (working with AI every day) added later the same day. Newer than [AI Mastery](ai-mastery.md) and meant to come **before** it: this book builds the ground, AI Mastery climbs to expert. Facts about products change fast: anything marked (verify) needs a fresh check.
 
 ---
 
@@ -18,7 +18,8 @@
 | 5. Decisions | 16–18 | Reinforcement learning, decision models and optimisation, live data and prediction |
 | 6. Physical AI | 19–23 | World models, robot brains, sim-to-real both ways, camera inspection, factory AI |
 | 7. The GPU stack | 24 | CUDA, CUDA-X, Warp: why GPUs, what I'll code |
-| 8. My path | 25 | A 12-month plan tied to my sprint, plus a glossary |
+| 8. Working with AI every day 🆕 | 25–30 | Tokens, context, choosing a model, saving tokens, autonomy levels, AI for 3D work |
+| 9. My path | 31 | A 12-month plan and a 7-stage route tied to my sprint, plus a glossary |
 
 **How it connects to the rest of my study:** Tech Map tracks T3 (AI/ML) and T4 (LLMs and agents) are this book; T6 and T7 meet it in Part 6. My [6-month sprint](../roadmap-2027.md) picks the courses; this book gives the understanding underneath them.
 
@@ -253,7 +254,7 @@ A good request has: **role/goal** (what we're doing and why) · **context** (the
 3. At question time: embed the question, find the nearest chunks, put them in the prompt.
 4. The model answers **citing** those chunks, which cuts hallucination.
 
-**Example from my life:** "Which conveyor zones in the Linecraft twin use the 1.2 m/s profile?" A RAG bot over our USD naming standards and project docs could answer that with the source file named.
+**Example from my life:** "Which conveyor zones in my practice warehouse twin use the 1.2 m/s profile?" A RAG bot over my own USD naming notes could answer that with the source file named.
 
 **I can explain it if…**
 
@@ -274,6 +275,7 @@ A good request has: **role/goal** (what we're doing and why) · **context** (the
 
 - **Quantisation:** storing each weight in fewer bits (16 → 4). It's a bit less accurate and far smaller. **GGUF** is the common file format for it.
 - **Good local picks for me (Dec 2026, verify versions):** NVIDIA **Nemotron** (Nano for agents and tools), **Qwen** (strong at code), **gpt-oss-20b** (OpenAI's open model), **Gemma** (small, fast). Whisper for speech-to-text.
+- **Check the rules first:** for work, use only models on the company's approved list; some companies ban models from certain makers or countries (chapter 27).
 - **When local wins:** private data (my documents, resumes), offline, no per-token cost, experiments. **When cloud wins:** hardest reasoning and coding, very long context.
 - **Serving:** Ollama or llama.cpp for my PC; **vLLM**, **TensorRT-LLM** and **NIM** (NVIDIA's packaged model servers) for production.
 
@@ -647,9 +649,170 @@ The NVIDIA stack (verify versions):
 
 ---
 
-# Part 8 — My path
+# Part 8 — Working with AI every day 🆕
 
-## 25. Twelve months, in order
+> Added 9 Dec 2026 from my AI-track topics (tokens, context, model choice, saving tokens, local models, autonomy) and the AI rows of [Topics From My Own Sources](tech-topics-from-my-sources.md) §23. These chapters are about *using* AI well, every day, before I build my own agents. Numbers and prices change: anything marked (verify) needs a fresh check.
+
+## 25. Tokens: what I actually pay for
+
+**In one line:** a model reads and writes **tokens**, and every limit and every bill is counted in tokens, so knowing what costs tokens is knowing what costs money and time.
+
+| What uses tokens | Counted as | Rough size (verify) |
+|---|---|---|
+| My message, pasted text, files the AI reads | input | ~¾ of a word per token in English; code and other languages use more |
+| **The whole chat so far**, re-sent every turn | input | grows with every message: turn 30 re-reads turns 1–29 |
+| Tool results (search hits, a file read, a command's output) | input | a long log or a big file can be 10k–50k tokens on its own |
+| Images and screenshots | input | ~1,000–1,600 tokens for a normal screenshot |
+| The answer it writes | output | output usually costs **3–5×** more per token than input |
+| "Thinking" in reasoning models | output | can be larger than the answer itself |
+
+- **Prompt caching:** when the start of a request is the same as last time (system prompt, big documents), providers can reuse it and charge much less for it (often ~10% of the normal input price (verify)). Keeping the stable part *first* and the changing part *last* saves money.
+- **Rate limits and plans:** subscriptions (like a Claude or ChatGPT plan) have usage limits measured in tokens over a time window. Long chats with many files hit the limit sooner.
+
+**Example from my life:** a 3-hour chat where I paste screenshots and logs gets slower and more expensive every turn, because each new message re-sends all of it. Starting a fresh chat with a short handoff note is cheaper than carrying the old one.
+
+**I can explain it if…**
+
+- [ ] I can list four things that use tokens besides my own typing
+- [ ] I can say why message 30 of a chat costs more than message 3
+- [ ] I can say what prompt caching rewards (the same beginning every time)
+
+## 26. The context window: the model's desk
+
+**In one line:** the context window is the model's desk: everything it can look at right now. When the desk is full, old things fall off or get squeezed into a summary, and the model forgets details.
+
+- **What fills it:** instructions (system prompt, rules files like `AGENTS.md`), the chat, files read, tool results, images.
+- **Compaction:** when a long session nears the limit, tools summarise the older part. A summary keeps the gist and loses exact details (a number, a file name, a decision's reason).
+- **Lost in the middle:** models pay most attention to the start and the end of a long context. Put the key instruction at the start, the current task at the end.
+- **Memory outside the window:** files the model reads at the start of each session. My `memory/`, `now.md` and `HANDOFF.md` are exactly this: memory that lives on disk, not in the chat.
+- **Handoff note:** a short file that lets *another* AI (or a person, or me next week) carry on: goal, what's done, what's decided and why, what's next, where things are. Good handoff notes are the most useful context engineering skill I have.
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| It forgets a rule I gave an hour ago | Rule fell out or got summarised | Put rules in a file it reads every time |
+| It repeats work already done | Old progress isn't on the desk | Keep a "done / next" list in a file |
+| Answers get vague and slow | Desk is overloaded | New chat + handoff note |
+
+**I can explain it if…**
+
+- [ ] I can say what compaction keeps and what it loses
+- [ ] I can write a 5-line handoff note for something I'm working on
+- [ ] I can say why rules belong in a file, not in an early chat message
+
+## 27. Choosing a model
+
+**In one line:** pick the smallest, cheapest model that does the job reliably; use the strongest one only where the job is hard or a mistake is costly.
+
+| Job | Kind of model | Why |
+|---|---|---|
+| Hard coding, planning, long reasoning | Frontier cloud model (big, reasoning on) | Fewest mistakes on hard work |
+| Sorting, tagging, short summaries, extraction | Small fast model (cloud or local) | Cheap, quick, good enough |
+| Private files (resume, ID documents, work data) | Local model, or an approved company service | Data never leaves my PC |
+| Looking at images or drawings | Vision-language model (VLM) | Reads pixels as well as text |
+| Speech to text | Whisper-style speech model | Made for audio |
+| Search over my documents | Embedding model + RAG (chapter 10) | Cheap and gives sources |
+| Many small decisions in a loop | Small model for routine steps, big model only at hard steps | Cost stays flat as the loop grows |
+
+- **Local vs cloud** (chapter 11): local = private, offline, no per-token bill, but limited by VRAM. Cloud = strongest models, long context, pay per token.
+- **Licence and origin rules:** open-weight models come with licences (some allow commercial use, some don't). Many companies also keep an **approved model list**, for example banning models from certain makers or countries. Check the list before picking a model for work.
+- **Benchmarks are a hint, not proof.** Test the model on 10–20 examples of *my* task (chapter 15) before trusting it.
+
+**I can explain it if…**
+
+- [ ] I can pick a model kind for three jobs from my week and say why
+- [ ] I can say two things to check before using an open model at work (licence, approved list)
+
+## 28. Saving tokens: a checklist
+
+**In one line:** fewer, cleaner tokens give cheaper, faster and often *better* answers, because the model's attention isn't spread over junk.
+
+| Do | Instead of |
+|---|---|
+| Start a new chat per task, with a handoff note | One endless chat for everything |
+| Point to the exact file and lines | "Look at my whole project" |
+| Paste the error's last 20 lines | The whole 5,000-line log |
+| Crop screenshots to the part that matters, or paste text | Full-screen screenshots |
+| Ask for "only the changed lines" or "a table, max 10 rows" | Open-ended "explain everything" |
+| Keep rules in one short file that's read every time | Repeating rules in every message |
+| Small model for easy steps, big model for hard ones | The biggest model for everything |
+| Turn off "thinking" or use a low effort for simple asks | Deep reasoning for a rename |
+
+**Example from my life:** for a LeetCode question, pasting just my code and the failing test case costs a few hundred tokens; a screenshot of the whole browser costs more and is harder for the model to read.
+
+**I can explain it if…**
+
+- [ ] I can name five ways to cut tokens on a task I did this week
+- [ ] I can say why fewer tokens can give a *better* answer, not just a cheaper one
+
+## 29. Autonomy levels: how much do I let the AI do on its own?
+
+**In one line:** autonomy is earned step by step: the AI gets to do more on its own only after it has been right, measurably, at the level below.
+
+| Level | Who does what | Example |
+|---|---|---|
+| **A0** | No AI | I do it all by hand |
+| **A1** | AI suggests, I do it | Chat gives me ideas; I type the code myself |
+| **A2** | AI drafts, I approve every change | Coding agent proposes edits; I accept each one |
+| **A3** | AI acts on safe, undoable steps; asks me on the rest | Agent edits files and runs tests, asks before deleting or sending |
+| **A4** | AI runs the whole job; I review the results after | Overnight batch; I spot-check the report in the morning |
+| **A5** | AI runs it with alarms; I step in only when something trips | Monitored production system |
+
+How real teams climb the ladder:
+
+1. **Conductor pattern:** the *order of steps* is fixed in code; the model is called only at **judgment points** (classify this, pick that, write this text). Code does everything that has one right answer. This is cheaper and far more predictable than a free agent.
+2. **Shadow mode:** the AI makes its decisions *alongside* the human, but nothing it decides is applied. Compare its choices with the human's for a few weeks.
+3. **Earned auto-apply, per decision type:** when one kind of decision (e.g. "pick the collider shape for a small part") matches the human ≥95% of the time on a test set, let that one kind apply automatically. Other kinds stay manual.
+4. **Humans keep irreversible steps:** publishing, sending, paying, deleting and uploading to shared servers stay with a person, at every level.
+5. **Logs and evals:** every decision is logged with its reason, so mistakes can be found and turned into new test cases (chapter 15).
+
+**Example from my life:** my Job Agent is **A3**: it finds jobs, scores them and builds packs on its own, but stops before Submit. That stop is the "humans keep irreversible steps" rule.
+
+**I can explain it if…**
+
+- [ ] I can place three AI tools I use on the A0–A5 ladder
+- [ ] I can explain the conductor pattern in two sentences
+- [ ] I can say what shadow mode proves before any auto-apply
+
+## 30. AI for 3D and engineering work
+
+**In one line:** the same building blocks (models, tools, data, evals) are now reaching 3D, CAD and simulation work, which is where my experience is.
+
+| Topic | In one line | Where it touches my work |
+|---|---|---|
+| **Models that generate meshes** | Some models predict a whole mesh at once; others (MeshGPT, PolyGen) build it face by face, like an LLM writes words | Fast placeholder assets; AI retopology ideas |
+| **Prompt-based CAD** | Describe a part in words; a model writes the CAD script (e.g. for a parametric modeller) | Quick fixtures and parametric parts |
+| **Learning from demonstrations** | Record a human doing a task; train a model to copy it (imitation learning) | Robot tasks; also "record my steps in a 3D tool" |
+| **Vision models as an "eye"** | A VLM looks at renders or drawings and answers questions | Checking a converted asset looks right |
+| **Speech to text (Whisper)** | Turns audio into text, runs locally | Meeting notes, voice commands |
+| **Replicator** | Omniverse tool that makes labelled synthetic images | Training detectors without photos (chapter 21) |
+| **NeMo / PhysicsNeMo** | NVIDIA frameworks to train and tune language models / physics-informed models | Custom models; fast physics surrogates |
+| **Agent frameworks** | MCP for tools; LangGraph and similar for multi-step agent graphs | Wiring a pipeline agent together |
+| **Testing agents in batches** | Run the agent on 50 known inputs, check each result with code, track the score | The only way to know a change helped (chapter 15) |
+| **VRAM estimation** | params × bytes per param + room for context (chapter 11) | Will this model fit my GPU? |
+
+**I can explain it if…**
+
+- [ ] I can say the difference between "whole mesh at once" and "face by face" generation
+- [ ] I can say why batch testing comes before raising an agent's autonomy
+- [ ] I can pick one row and describe a small project with it
+
+### Quiz, Part 8
+
+1. Name three things besides my own typing that use input tokens.
+2. Why does a long chat get slower and more expensive?
+3. What does compaction lose?
+4. Which model kind for "summarise 200 job ads into one-line tags"?
+5. What is the conductor pattern?
+6. At which autonomy level does the AI act on undoable steps and ask on the rest?
+7. Which steps stay with a human at every level?
+
+**Answers:** 1) Any three of: the chat history re-sent each turn, files read, tool results, images, the system prompt. 2) Every turn re-sends the whole chat, so each message carries more tokens. 3) Exact details: numbers, file names, the reasons behind decisions. 4) A small fast model (local if the ads are private). 5) Steps fixed in code; the model is called only at judgment points. 6) A3. 7) Irreversible ones: publish, send, pay, delete, upload to shared servers.
+
+---
+
+# Part 9 — My path
+
+## 31. Twelve months, in order
 
 | Month | Learn | Build (proof for my plan) |
 |---|---|---|
@@ -663,6 +826,20 @@ The NVIDIA stack (verify versions):
 | Sep–Oct | Chapter 24; Warp | A Warp kernel (point-cloud cleanup or a conveyor physics test) |
 | Nov–Dec | Chapter 23; review | Portfolio piece: "twin-first robot cell" (planning → synthetic data → policy → safety notes) |
 
+### The 7-stage route (how I go from AI user to AI builder)
+
+| Stage | What I can do | Needs | Autonomy I can build |
+|---|---|---|---|
+| 1. Power user | Good prompts, context files, handoff notes, token-aware chats (ch 9, 25–28) | No code | A1–A2 |
+| 2. Local AI | Run and compare models on my PC, estimate VRAM (ch 11, 27) | No code | A1 |
+| 3. Models from Python | Call a model, get JSON back, handle errors (ch 9) | Python: try/except, modules, JSON (PCAP stage) | A2 |
+| 4. Tools + my documents | A model that calls 2–3 functions and answers from my files (ch 10, 12) | Stage 3 | A2–A3 |
+| 5. Conductor workflow | Fixed steps in code, model at judgment points, everything logged (ch 29) | Stage 4 | A3 |
+| 6. Evals + shadow mode | Batch tests, compare with a human, earn auto-apply per decision type (ch 15, 29) | Stage 5 | A3–A4 |
+| 7. Capstone | A pipeline agent on local models that runs a whole job and stops before irreversible steps | Stages 1–6 | A4 |
+
+Stages 1–2 can start now; stage 3 waits for try/except and modules in daily Python.
+
 **Certificates that fit (see sprint):** NVIDIA OpenUSD Development, NVIDIA DLI courses on Isaac Sim / Isaac Lab / Omniverse, a free Hugging Face course (agents or deep RL).
 
 ### Glossary (one line each)
@@ -672,7 +849,10 @@ The NVIDIA stack (verify versions):
 | Activation | The "squash" after each neuron that lets networks learn curves |
 | Agent | A model in a loop that plans, calls tools and observes results |
 | Attention | Each token weighing every other token to understand context |
+| Autonomy level | How much an AI may do alone, A0 (none) to A5 (runs with alarms) |
+| Compaction | Summarising old chat to free room in the context window |
 | Backprop | Working out how to nudge every weight to reduce error |
+| Conductor pattern | Steps fixed in code; the model is called only at judgment points |
 | Context window | How many tokens a model sees at once |
 | Domain randomisation | Varying the sim so real life looks like one more variation |
 | Embedding | Numbers standing for meaning; close numbers = similar meaning |
@@ -680,14 +860,17 @@ The NVIDIA stack (verify versions):
 | Fine-tuning | Extra training of a ready model on my own examples |
 | Gaussian splatting | A 3D scene made of millions of soft blobs, rendered fast |
 | Hallucination | A confident, wrong answer |
+| Handoff note | A short file that lets another AI or person carry on the work |
 | Inference | Using a trained model |
 | MCP | Standard plug between agents and tool servers |
 | MoE | Big model where only a few expert parts run per token |
 | Overfitting | Memorising the training data instead of learning |
 | Policy | The learned "situation → action" rule (RL) |
+| Prompt caching | Reusing an unchanged start of a request, billed cheaper |
 | Quantisation | Storing weights in fewer bits to save memory |
 | RAG | Retrieve my documents, then answer from them |
 | Reward hacking | An RL agent exploiting a loophole in the reward |
+| Shadow mode | AI decides alongside a human, but nothing it decides is applied |
 | Sim-to-real gap | Behaviour that works in sim but fails in reality |
 | Token | A chunk of text a model reads or writes |
 | VLA | Vision-language-action model: sees, reads, acts |
@@ -716,4 +899,5 @@ The NVIDIA stack (verify versions):
 | 5 | ☐ | ☐ | /5 | |
 | 6 | ☐ | ☐ | /5 | |
 | 7 | ☐ | ☐ | – | |
-| 8 | ☐ | ☐ | – | |
+| 8 | ☐ | ☐ | /7 | |
+| 9 | ☐ | ☐ | – | |

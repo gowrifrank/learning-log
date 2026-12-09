@@ -280,6 +280,8 @@
 
 ## 27. Add to the Tech Map (the ➕ topics, by track)
 
+> ✅ 9 Dec 2026: the v2 rows below are now in the Tech Map, §3c, each with a one-line explanation; the AI rows are AI From Scratch Part 8.
+
 | Track | New topics to add |
 |---|---|
 | **T1 / T12** | RTOS, ARM v8, Ada/SPARK, TLA+, FMEA/DFA, ISO 26262, analog and power electronics |

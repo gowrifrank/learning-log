@@ -2,7 +2,7 @@
 
 > A living document. It groups ~100 topics into **12 tracks**, puts them in an order where each one builds on the last, and shows how they connect.
 > We rewrite it as we learn: each finished lesson gets ticked ✅ and its notes go into the track.
-> Started: 30 Nov 2026 · Version 3 (9 Dec: 🆕 2026 in-depth topics added, see §3b; the new ground-up book is [AI From Scratch](ai-from-scratch.md))
+> Started: 30 Nov 2026 · Version 4 (9 Dec: 🆕 2026 in-depth topics in §3b; v2 topics from my own sources in plain words in §3c; the ground-up book is [AI From Scratch](ai-from-scratch.md), with Part 8 on working with AI every day)
 
 ---
 
@@ -136,7 +136,7 @@ Order rule: **foundations first, then whatever your job uses daily, then depth.*
 **Topics:** ➕ embeddings & vector search, ➕ evaluation of LLM apps, ➕ fine-tuning (LoRA) and quantisation, Generative AI, LLMs, prompt engineering, RAG, chatbots, AI agents, agentic system design, functional agents, LangChain, LangGraph, MCP, GenAI/Claude/OpenAI project structure, 🆕 local AI (Ollama, quantisation, Nemotron, Qwen, gpt-oss), 🆕 coding agents (Claude Code, Codex, Antigravity), 🆕 open agent harnesses (Hermes Agent, OpenClaw), 🆕 agent sandboxes & safety (NVIDIA OpenShell, NemoClaw), 🆕 agent skills & memory.
 **Why for you:** "talk to your factory twin" assistants are a hot Omniverse use case.
 **Links:** ← T3 → T8 (agent that reads SCADA data), T5 (MCP server for Omniverse).
-- 🟢 What an LLM does (predict next token), prompt, context, tokens
+- 🟢 What an LLM does (predict next token), prompt, context, tokens; token cost, model choice, autonomy levels (AI From Scratch Part 8)
 - 🟡 Build a RAG chatbot over your own notes; an agent with 2 tools; an MCP server
 - 🔴 Design a multi-agent system with reliability, observability and security
 
@@ -240,6 +240,102 @@ Order rule: **foundations first, then whatever your job uses daily, then depth.*
 | **Copperclad** | ? | Not found in our research: spelling to confirm with Gowri | | |
 
 **Order to learn them (fits the sprint):** local AI → agents & safety (OpenShell, NemoClaw) → RL in Isaac Lab → Cosmos + real-to-sim → IoT live link + decision models + cuOpt → inspection agents → FOX / Halos as the "putting it together" study → Warp / CUDA-X.
+
+---
+
+## 3c. v2 topics from my own sources, in plain words 🆕
+
+> Added 9 Dec 2026: every topic from [Topics From My Own Sources](tech-topics-from-my-sources.md) §15–26, one plain line each, so each one has a "basics" explanation before it gets a lesson. General skills only.
+> **Aim** uses the 🟢 basics / 🟡 hands-on / 🔴 expert ladder. ⭐ = my edge already (3D, USD, Isaac Sim): learn to *code* it, not just use it.
+> AI topics from §23 are explained in full in **AI From Scratch Part 8** (chapters 25–30).
+
+### CAD, meshes and materials (T5) ⭐
+
+| Topic | In one line | Aim |
+|---|---|---|
+| CAD and scan formats | STEP and JT carry exact CAD shapes, NWD and DWG carry plant/building models, E57 carries laser scans; heavy because they keep every tiny detail | 🟡 |
+| CAD → USD conversion | Importers turn CAD into USD meshes; batch scripts do hundreds of files the same way | 🔴 |
+| Stage units and up-axis | USD stages declare metres-per-unit and Y-up or Z-up; a mismatch gives a 100× giant or a robot lying on its side | 🟡 |
+| Very large files | Split by area, save checkpoints, make jobs resumable so one crash doesn't lose hours | 🟡 |
+| 2D drawings → 3D | Read positions from a 2D layout and place 3D assets at those coordinates | 🟡 |
+| Retopology | Rebuilding a mesh with fewer, cleaner faces; by hand or automatic; then judge it by eye | 🔴 |
+| LODs | Several versions of one asset, from detailed to simple; the far-away ones swap in automatically | 🔴 |
+| Triangle budgets | A limit on triangles per scene so it runs in real time; cut hidden and tiny details first | 🔴 |
+| Simplify small parts | Replace bolts and tiny parts with boxes and cylinders | 🟡 |
+| Repeated parts and instancing | Spot identical parts (by name or shape) and store one mesh used many times: less memory, faster scenes | 🔴 |
+| Finding similar assets | Group look-alike assets automatically (shape matching or embeddings) | 🟡 |
+| UV unwrapping | Flatten a 3D surface to 2D so a texture can be painted on it | 🟡 |
+| PBR maps | Base colour, normal, roughness, metallic, AO: the images that make a material look real under any light | 🟡 |
+| OmniPBR and MDL | Omniverse's material description; binding = attaching a material to a prim | 🔴 |
+| Automated texturing | Scripts that apply material templates and bind textures without clicking | 🟡 |
+
+### Scans and point clouds (T5, T7)
+
+| Topic | In one line | Aim |
+|---|---|---|
+| Laser scanning basics | A scanner measures millions of 3D points; density = how close the points are | 🟡 |
+| CloudCompare basics | Free tool to clean, slice and thin out point clouds | 🟡 |
+| Surface reconstruction | Turning points into a mesh (e.g. Poisson, ball-pivoting); each trades smoothness against detail | 🟡 |
+| Limits of scan data | Scans miss hidden surfaces, shiny and dark objects, and carry no part names or physics | 🟢 |
+
+### Isaac Sim physics in practice (T6) ⭐
+
+| Topic | In one line | Aim |
+|---|---|---|
+| Rigid bodies, colliders, joints | Bodies that move, shapes that touch, links that hold them; an articulation root makes a chain one robot | 🔴 |
+| Centre of mass and bounds | Where the weight sits; local vs world bounding boxes; a moved pivot shifts both and breaks physics | 🔴 |
+| Cloth vs scripted deformation | Real cloth sim is costly; a scripted bend often looks the same for less | 🟡 |
+| Cables and ropes | A chain of small bodies joined end to end | 🟡 |
+| Conveyors and pushers | Surface velocity moves parts along a belt; pushers are driven joints | 🔴 |
+| Physics callbacks | Code that runs every physics step; unsubscribe old ones or they pile up | 🟡 |
+| Safe scene scripts | Setup and teardown functions; read-only checks before changing anything | 🟡 |
+| Debugging method | Fresh scene, find the cause first, change one thing at a time | 🟡 |
+
+### Assets, tools and pipelines (T2, T5)
+
+| Topic | In one line | Aim |
+|---|---|---|
+| Parametric assets | An object built from numbers (length, spacing, height), so one script makes every size | 🔴 |
+| Modular kits | Repeating, tileable pieces plus end caps and options, snapped together | 🟡 |
+| Measurements → rules | Turning real dimensions into parameters and limits | 🟡 |
+| Blender Python (bpy) | Scripting Blender: add-ons (`bl_info`), operators (actions), panels (buttons in the side bar) | 🟡 |
+| Blender batch jobs | Import many files, take screenshots, report polycounts, without clicking | 🟡 |
+| Auto-renaming | Name parts from their position and job, by script | 🟢 |
+| Reusable building blocks | Scripts, templates, presets and validators kept as a toolkit, not rewritten each time | 🟡 |
+| Asset versioning | Keeping versions of assets so projects can reuse and roll back | 🟡 |
+| SimReady specification | NVIDIA's rules for sim-ready assets: physics, semantic labels, articulation data | 🔴 |
+| USD schemas | Defining my own prim types and attributes in USD | 🟡 |
+| DCC plugins and Kit extensions | Add-ons for Blender, Maya, Substance; Omniverse extensions in Python (later C++) | 🔴 |
+| Automated QA | Scripts that check assets and scenes against rules before anyone opens them | 🔴 |
+| Performance monitor | A small panel showing GPU load and frame time inside the sim | 🟡 |
+
+### Twins, integration and simulation science (T3, T6, T8, T11)
+
+| Topic | In one line | Aim |
+|---|---|---|
+| Sim ↔ PLC over OPC UA | Map scene joints to PLC tags so a real controller drives the virtual machine | 🟡 |
+| Scripts → tool | Wrap working scripts in a simple UI or web page so others can use them | 🟡 |
+| Industrial software map | CAD (design), CAE (analysis), PLM/PDM (product data), ERP (business), MES (shop floor), SCADA (control), EDA (chips) | 🟢 |
+| Docker and Kubernetes | Package an app with everything it needs (Docker); run many of them reliably (Kubernetes) | 🟡 |
+| Lagrangian / multibody dynamics | The maths that turns a robot's joints and masses into equations of motion | 🟢→🟡 |
+| Contact and friction models | How a simulator decides what happens when things touch and slide | 🟢 |
+| FEM and deformables | Cut a soft object into small elements to compute how it bends | 🟢 |
+| Numerical methods | Time-stepping, solvers, model reduction, linear algebra: how a sim computes the next frame | 🟢→🟡 |
+| GPU programming (CUDA, Warp) | Code that runs thousands of small jobs at once on the GPU (AI From Scratch ch 24) | 🟡 |
+| Co-simulation, SIL / HIL | Running a controller model (Simulink) or real controller hardware against the sim | 🟢→🟡 |
+| Showing the work | Papers at robotics workshops, public reference code, tutorials, a portfolio | 🟡 |
+
+### Python and setup (T1, T2)
+
+| Topic | In one line | Aim |
+|---|---|---|
+| CLI tools | Python scripts with proper options (`argparse`, `click`) | 🟡 |
+| Packaging | Turning code into an installable package (`pyproject.toml`) | 🟡 |
+| Git workflows | Branches, pull requests and reviews for a team | 🟡 |
+| Workstation setup | Pick a Linux for Isaac Sim, ROS 2, Blender and Docker; write the setup down so it can be rebuilt | 🟡 |
+| Reading list | Automate the Boring Stuff; Fluent Python ch 1–8 | 🟢 |
+
+**Order to learn them (fits daily Python + the sprint):** units, instancing and LODs (I already half-know these) → bpy batch jobs → USD Python for conversion checks → physics in practice → parametric assets → SimReady + automated QA → point clouds → OPC UA link → simulation science, a bit each month.
 
 ---
 
