@@ -573,3 +573,8 @@ for l in range(len(nums)):          # l = 0..5 (big list)
 ### 2026-12-10 · LeetCode 1512 Number of Good Pairs
 - No code mistakes (own nested loops, `i < j` inside the `if`, first try).
 - Learned: a screenshot with "Accepted" under Test Result is the Run on the examples; only Submit counts.
+
+### 2026-12-11 · LeetCode 1450 Number of Students Doing Homework at a Given Time
+- Checked only one half of a two-part rule (`queryTime <= endTime`) and forgot `startTime <= queryTime`. It passed both Run examples by luck. Fix: both checks joined with `and`.
+- `for time in endTime` gives the values but not the positions, so the matching `startTime[i]` couldn't be reached. Use `range(len(...))` when two lists must be read together.
+- Habit: before Submit, make one tiny counter-example where each half of the rule matters.

@@ -144,6 +144,7 @@
 | 2026-12-08 | 485. Max Consecutive Ones | ✅ Easy (own code, first try, 0 ms; ACCUMULATOR with a reset + BEST SO FAR). Tired day: swapped in after 724 was parked for tomorrow |
 | 2026-12-09 | 1768. Merge Strings Alternately | ✅ Easy (own loop to the longer length; two fixes: leftover loop range, then `word1[i]` instead of the `[count:]` slice that started past the end). LOOP TO THE LONGER, GUARD EACH SIDE |
 | 2026-12-10 | 1512. Number of Good Pairs | ✅ Easy (own nested loops + `and i < j`, first try, 0 ms). Easier problem chosen; 724 postponed again. ALL PAIRS (i < j) |
+| 2026-12-11 | 1450. Number of Students Doing Homework at a Given Time | ✅ Easy (first try missed the start-time half of the rule and passed the Run by luck; fixed with `range(len(...))` and both checks joined by `and`). PARALLEL LISTS, SAME INDEX |
 
 **Queue:** see dated list in [schedule.md](schedule.md). Order: 1672 Richest Customer Wealth → 412 Fizz Buzz → 1342 Steps to Zero → 9 Palindrome Number → 58 Length of Last Word → 1512 Good Pairs → 1 Two Sum → 1920 Build Array from Permutation → 771 Jewels and Stones
 

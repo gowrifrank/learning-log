@@ -31,6 +31,7 @@
 | **STREAK COUNTER** | Count a run with `count += 1`, reset it to `0` when the run breaks, and keep a BEST SO FAR of the longest run | 485 |
 | **PREFIX/SUFFIX PASS** | Build a left-to-right running total/product and a right-to-left running total/product in two separate single loops, then combine at each position — avoids an O(n²) nested loop | 238 |
 | **ALL PAIRS (i < j)** | Nested loops over every two positions; `i < j` (filter, or inner loop starting at `i + 1`) counts each pair once and never pairs a position with itself | 1512 |
+| **PARALLEL LISTS, SAME INDEX** | Two lists line up by position (item `i` of one goes with item `i` of the other); loop over `range(len(a))` and use `a[i]` and `b[i]` together | 1450 |
 | **LOOP TO THE LONGER, GUARD EACH SIDE** | When two sequences have different lengths, loop to the longer one and check `if i < len(a)` for each sequence on its own (or loop to the shorter and slice the leftover after the loop with `s[shorter:]`) | 1768 |
 
 ## ⚖️ How to judge an approach
@@ -1141,3 +1142,9 @@ Works, but goes through the sentence 5 times and repeats itself. **A is better.*
 - **Tighter:** start the inner loop at `i + 1` (`for j in range(i + 1, len(nums))`) and drop `i < j`: only the 15 useful combinations are visited.
 - **O(n) alternate (dictionary COUNTING):** count how many times each value appears; a value seen `c` times makes `c * (c - 1) // 2` pairs. Or walk once, and for each number add how many times it was already seen before adding it to the dictionary.
 - **Pattern:** ALL PAIRS (i < j).
+
+## LeetCode 1450. Number of Students Doing Homework at a Given Time (Easy) · 2026-12-11
+- **First attempt (wrong, passed both Run examples by luck):** `for time in endTime: if queryTime <= time: student += 1`. It only asked "has the student not finished yet?" and never asked "has the student started?". Counter-example: `startTime = [1, 5]`, `endTime = [10, 10]`, `queryTime = 3` gives 2, answer is 1. Also `for time in endTime` hands over values with no position, so `startTime[i]` couldn't be read.
+- **Fixed (own code):** `for i in range(len(endTime)): if queryTime <= endTime[i] and queryTime >= startTime[i]: student += 1`. Both halves of the rule, joined with `and`, for the same student `i`.
+- **Shorter alternates:** chained comparison `startTime[i] <= queryTime <= endTime[i]`; or `for s, e in zip(startTime, endTime): if s <= queryTime <= e: count += 1`; or `sum(s <= queryTime <= e for s, e in zip(startTime, endTime))`.
+- **Pattern:** PARALLEL LISTS, SAME INDEX (new). Lesson: passing the examples is not proof; invent a small counter-example where each half of the rule matters.
