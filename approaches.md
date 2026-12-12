@@ -1148,3 +1148,7 @@ Works, but goes through the sentence 5 times and repeats itself. **A is better.*
 - **Fixed (own code):** `for i in range(len(endTime)): if queryTime <= endTime[i] and queryTime >= startTime[i]: student += 1`. Both halves of the rule, joined with `and`, for the same student `i`.
 - **Shorter alternates:** chained comparison `startTime[i] <= queryTime <= endTime[i]`; or `for s, e in zip(startTime, endTime): if s <= queryTime <= e: count += 1`; or `sum(s <= queryTime <= e for s, e in zip(startTime, endTime))`.
 - **Pattern:** PARALLEL LISTS, SAME INDEX (new). Lesson: passing the examples is not proof; invent a small counter-example where each half of the rule matters.
+
+## LeetCode 1732. Find the Highest Altitude (Easy) · 2026-12-12
+- **Own way (Accepted, 80/80 testcases, 0 ms, 100% runtime):** `current` is the running altitude (`current += altitude` for each gain), `best` is the highest so far, starting at 0 so the starting point counts. `if current > best: best = current`.
+- **Pattern:** BEST SO FAR over a running total (same as 1672 and 485, with a running sum instead of a count).
