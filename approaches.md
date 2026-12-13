@@ -1152,3 +1152,8 @@ Works, but goes through the sentence 5 times and repeats itself. **A is better.*
 ## LeetCode 1732. Find the Highest Altitude (Easy) · 2026-12-12
 - **Own way (Accepted, 80/80 testcases, 0 ms, 100% runtime):** `current` is the running altitude (`current += altitude` for each gain), `best` is the highest so far, starting at 0 so the starting point counts. `if current > best: best = current`.
 - **Pattern:** BEST SO FAR over a running total (same as 1672 and 485, with a running sum instead of a count).
+
+## LeetCode 2119. A Number After a Double Reversal (Easy) · 2026-12-13
+- **Own way (Accepted, 129/129, 0 ms, 100% runtime):** reverse the text with `[::-1]`, turn it into an int (this drops leading zeros), turn it back into text, reverse again, convert to int, compare with `num`.
+- **Shortest alternate (one line):** `return num == 0 or num % 10 != 0`. Only numbers ending in 0 (other than 0 itself) lose a digit in the double reversal.
+- **Pattern:** no named pattern; the trick is to notice what the reversal drops (trailing zeros).

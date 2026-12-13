@@ -146,6 +146,7 @@
 | 2026-12-10 | 1512. Number of Good Pairs | ✅ Easy (own nested loops + `and i < j`, first try, 0 ms). Easier problem chosen; 724 postponed again. ALL PAIRS (i < j) |
 | 2026-12-11 | 1450. Number of Students Doing Homework at a Given Time | ✅ Easy (first try missed the start-time half of the rule and passed the Run by luck; fixed with `range(len(...))` and both checks joined by `and`). PARALLEL LISTS, SAME INDEX |
 | 2026-12-12 | 1732. Find the Highest Altitude | ✅ Easy (own running total + BEST SO FAR starting at 0; Accepted 80/80, 0 ms). BEST SO FAR over a running total |
+| 2026-12-13 | 2119. A Number After a Double Reversal | ✅ Easy (first try: `.reverse()` on a string, then leading zeros returned on the second reversal; fixed by converting to int between reversals; Accepted 129/129, 0 ms). No named pattern
 
 **Queue:** see dated list in [schedule.md](schedule.md). Order: 1672 Richest Customer Wealth → 412 Fizz Buzz → 1342 Steps to Zero → 9 Palindrome Number → 58 Length of Last Word → 1512 Good Pairs → 1 Two Sum → 1920 Build Array from Permutation → 771 Jewels and Stones
 

@@ -578,3 +578,7 @@ for l in range(len(nums)):          # l = 0..5 (big list)
 - Checked only one half of a two-part rule (`queryTime <= endTime`) and forgot `startTime <= queryTime`. It passed both Run examples by luck. Fix: both checks joined with `and`.
 - `for time in endTime` gives the values but not the positions, so the matching `startTime[i]` couldn't be reached. Use `range(len(...))` when two lists must be read together.
 - Habit: before Submit, make one tiny counter-example where each half of the rule matters.
+
+### 2026-12-13 · LeetCode 2119 A Number After a Double Reversal
+- `str(num).reverse()`: strings have no `.reverse()` (that's a list method). Use `[::-1]`.
+- Converted to int only at the end, so the zeros from the first reversal (`"0081"`) came back on the second reversal and `1800` matched itself (Wrong Answer on Case 2). Fix: convert to int after each reversal, so leading zeros are dropped before the next step.
