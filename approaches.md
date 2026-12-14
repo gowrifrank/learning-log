@@ -1157,3 +1157,9 @@ Works, but goes through the sentence 5 times and repeats itself. **A is better.*
 - **Own way (Accepted, 129/129, 0 ms, 100% runtime):** reverse the text with `[::-1]`, turn it into an int (this drops leading zeros), turn it back into text, reverse again, convert to int, compare with `num`.
 - **Shortest alternate (one line):** `return num == 0 or num % 10 != 0`. Only numbers ending in 0 (other than 0 itself) lose a digit in the double reversal.
 - **Pattern:** no named pattern; the trick is to notice what the reversal drops (trailing zeros).
+
+## LeetCode 1550. Three Consecutive Odds (Easy) · 2026-12-14
+- **Own way (Accepted):** loop `i` over every position that still has two numbers after it (`range(len(arr) - 2)`), and check `arr[i]`, `arr[i + 1]`, `arr[i + 2]` are all odd with `and`. Returns `True` on the first match.
+- **Streak alternate (the STEP plan):** `streak += 1` for each odd, `streak = 0` for each even, return `True` when `streak == 3`. Same answer, and it reads like the 485 counter.
+- **Short arrays:** `range` is empty when `len(arr) < 3`, so the loop never runs and the answer is `False`, with no index error.
+- **Pattern:** FIXED-WIDTH WINDOW (look at 3 neighbours at a time, stop the loop early enough that `i + 2` stays in range).
