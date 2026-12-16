@@ -7,6 +7,7 @@
 | 27 Oct | ~~🟠 HackerRank The Minion Game~~ ✅ done 18 Nov · 🔁 retype LeetCode 42 from memory + dig into it (tonight or 28 Oct) | |
 | next | 📆 **Revision #1 (Days 01–07 + all problems):** study [lessons/revision-1.md](lessons/revision-1.md), then a long quiz (10–15 questions per topic) logged in quiz-log.md. ✅ Topic 1 passed (retake 90%). ⏭ 29 Oct: 3 empty-case drills, then Topic 2 (conditions) | |
 | after the revision quiz | **Day 08: sets & tuples** | `Day 08: ...` |
+| 16 Dec | 🤖 **AI books v2**: `lessons/ai-from-scratch.md` (46 chapters) + `lessons/ai-mastery.md` (L0–L9 missions) rewritten around one made-up Little Factory, answered "Check yourself" boxes, all the new work terms; Tech Map `Cuopt` row fixed; all PDFs rebuilt (`study-pack/`, `cheatsheet/`, `build_study_pack.py`) | `AI books v2: one Little Factory example, answered checks, ~40 new terms` |
 
 > 📈 **From 22 Oct:** weekdays = **LeetCode Medium + HackerRank Medium/Easy**. Easy problems on weekends, holidays and tough days.
 
@@ -20,6 +21,7 @@
 |---|---|---|---|
 | 2026-11-27 | LeetCode | 349 Intersection of Two Arrays (first try) | `leetcode/2026-11-27_0349_intersection_of_two_arrays.py` (on disk, not committed yet) |
 | 2026-12-02 | LeetCode | 347 Top K Frequent Elements (Medium) | `leetcode/2026-12-02_0347_top_k_frequent_elements.py` (on disk, not committed yet) |
+| 2026-12-16 | LeetCode | 238 Product of Array Except Self (Medium, Blind 75) | `leetcode/2026-12-16_0238_product_of_array_except_self.py` (on disk, not committed yet) |
 
 ## 📥 To upsolve (not committed — unsolved during contest)
 > Attempted but not AC. Code + bug diagnosis live in [approaches.md](approaches.md); the file itself doesn't go on GitHub until it passes.
@@ -27,7 +29,6 @@
 | Date | Site | Problem | Note |
 |---|---|---|---|
 | 2026-12-05 | LeetCode | 4132 Valid Prefix Sum Rearrangement (Biweekly 197 Q2) | Attempt used wrong checks (pair-sum loop instead of prefix-sum logic); key insight found: last prefix sum = total sum, so `sum(nums) == k` ⇒ impossible. Need full problem text (examples 2–3, constraints) to finish properly. |
-| 2026-12-08 | LeetCode | 724 Find Pivot Index (Easy) | Retry tomorrow. First try ran `prefix` and `suffix` from opposite ends in one loop (they overlap, and `prefix` included the pivot). Fix: `total = sum(nums)`, one running `left`, `right = total - left - nums[i]`, add `nums[i]` to `left` AFTER the check. |
 
 ## 📘 Lessons
 | Day | Topic | Written | Committed |
@@ -44,13 +45,14 @@
 | 10 | list comprehensions (filter, if/else, dict and set comprehensions) | 2026-12-09 | not started (lesson drafted) |
 
 ## 🤖 AI track: newbie → veteran (from 9 Dec 2026)
-> Reference: [lessons/ai-handbook.md](lessons/ai-handbook.md) (tokens, context, models, token saving, local models, autonomy, glossary) + the ladder [lessons/ai-mastery.md](lessons/ai-mastery.md). One handbook part per sitting, then explain it back. The capstone is a real work pipeline; its plan stays private (not in this repo).
+> Reference (v2, 16 Dec): [lessons/ai-from-scratch.md](lessons/ai-from-scratch.md) (the understanding: 46 chapters, one a day) + [lessons/ai-mastery.md](lessons/ai-mastery.md) (the skills: L0–L9, each with a Little Factory mission and a "Done when" list). Both use the same made-up Little Factory. The handbook's content now lives in AI From Scratch ch 10, 20, 41–44, 46 and the glossary. The capstone is a real work pipeline; its plan stays private (not in this repo).
 
 | Date | What | Status |
 |---|---|---|
-| 2026-12-09 | Handbook written (Parts 1–8); AI Mastery linked to it | ✅ written · ⏳ not in the Study Pack PDFs yet · not committed |
-| next | **Lesson 1 = Part 1 (tokens)**: the 6-turn sum + 4 explain-back questions | ⏳ |
-| next | Stage 2 needs the home PC: install Ollama, `ollama run gemma4 --verbose` | later |
+| 2026-12-09 | Handbook written (Parts 1–8); AI Mastery linked to it | ✅ written · merged into AI From Scratch v2 on 16 Dec · `lessons/ai-handbook.md` (untracked) can go once I OK it |
+| 2026-12-16 | AI From Scratch v2 + AI Mastery v2 rewritten (one continuous example, answered checks, all work terms) | ✅ written · PDFs rebuilt · ⏳ not committed |
+| next | **AI From Scratch ch 1** (one chapter a day) + **AI Mastery L0 mission** (the two-minute talk) | ⏳ |
+| next | AI Mastery L2 needs Ollama (home PC, or any machine): `ollama pull gemma4:e2b` | later |
 
 ## ⏱ Weekly hours (target: 10–12 h on weekdays, weekends = bonus)
 | Week | Dates | Weekday h | Weekend h (bonus) | Topics covered | Backlog |
