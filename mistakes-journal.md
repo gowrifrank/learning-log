@@ -33,6 +33,8 @@
 | Printing on one line | 🟡 | `print(x, end=" ")` · `" ".join(map(str, nums))` · `print(a, b, sep=", ")` |
 | Position tools vs value tools | 🔴 new 10-26 | `x.pop(i)` `x.insert(i, v)` `del x[i]` take a **position** · `x.remove(v)` `v in x` take a **value** · `x.pop()` = last, `x.pop(0)` = first |
 | `range(number)` not `range(list)` | 🔴 4 slips (10-19, 10-24, 10-26, 10-27) | `range(len(nums))` or `range(n)` |
+| `append` vs `extend` | 🔴 new 12-22 (1313: nested `[[2],[4,4,4]]`) | `x.append([4,4,4])` → ONE item, a list inside · `x.extend([4,4,4])` → three items poured in |
+| `range` step goes THIRD | 🔴 new 12-22 (1313: `range(len(nums), 2)` ran zero times) | `range(0, len(nums), 2)` = 0,2,4… · `range(len(nums), 2)` = start 4, stop 2 = empty |
 | One answer per test case (FLAG) | 🟡 new 10-26 | `ok = True` → on failure `ok = False; break` → after the loop `print("Yes" if ok else "No")` |
 | Crash or not? | 🟡 variety quiz 10-28: `"abc"[5:]` (slice → `''`), `range(3, 3)` (→ `[]`), `int(" 8 ")` (→ 8) | empty results are answers, not crashes: `[]`, `''`, `-1`, `None`, `0` · numbers in `print` need no quotes |
 | Name the error | 🟡 retake 10-28: TypeError ✅, but "InputError" for `int("7.8")` | wrong **type** (`"12" + 3`, `[1] + 2`) → `TypeError` · right type, bad **content** (`int("12.5")`, `max([])`) → `ValueError` |
@@ -582,3 +584,10 @@ for l in range(len(nums)):          # l = 0..5 (big list)
 ### 2026-12-13 · LeetCode 2119 A Number After a Double Reversal
 - `str(num).reverse()`: strings have no `.reverse()` (that's a list method). Use `[::-1]`.
 - Converted to int only at the end, so the zeros from the first reversal (`"0081"`) came back on the second reversal and `1800` matched itself (Wrong Answer on Case 2). Fix: convert to int after each reversal, so leading zeros are dropped before the next step.
+
+### 2026-12-22 · LeetCode 1313 Decompress Run-Length Encoded List
+- `range(len(nums), 2)` — wrote the TWO-argument form by mistake, so it read as `range(start=4, stop=2)` and the loop never ran. The step goes THIRD: `range(0, len(nums), 2)`.
+- Mixed the two styles: `2 * i` indexing (which needs `i` to count **pairs**) with a range over every item. They must match — either `range(len(nums) // 2)` with `nums[2*i]`, or `range(0, len(nums), 2)` with `nums[i]`.
+- `IndexError: list index out of range` on `nums[2 * i]`: each pass eats TWO items, so the loop needs **half** as many passes. 4 items = 2 pairs, `i` stops at 1.
+- `append([value] * frequency)` put the whole list in as ONE item (`[[2], [4,4,4]]`). Needed `extend`, which pours the items in individually. Asked "how do we convert list to int?" — wrong mental model; nothing needed converting.
+- Reminder: `extend` was already in [lessons/add-remove-loop-book.md](lessons/add-remove-loop-book.md) §line 37 and [lessons/python-reference.md](lessons/python-reference.md) — read before reaching for a conversion.
