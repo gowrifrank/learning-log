@@ -34,6 +34,7 @@
 | Position tools vs value tools | 🔴 new 10-26 | `x.pop(i)` `x.insert(i, v)` `del x[i]` take a **position** · `x.remove(v)` `v in x` take a **value** · `x.pop()` = last, `x.pop(0)` = first |
 | `range(number)` not `range(list)` | 🔴 4 slips (10-19, 10-24, 10-26, 10-27) | `range(len(nums))` or `range(n)` |
 | `append` vs `extend` | 🔴 new 12-22 (1313: nested `[[2],[4,4,4]]`) | `x.append([4,4,4])` → ONE item, a list inside · `x.extend([4,4,4])` → three items poured in |
+| `{s}` vs `set(s)` | 🔴 new 12-23 (1684: `{allowed}` → `{'ab'}`, answer 0) | `{"ab"}` → one item, the whole string · `set("ab")` → `{'a','b'}`, each character · same for `[s]` vs `list(s)` |
 | `range` step goes THIRD | 🔴 new 12-22 (1313: `range(len(nums), 2)` ran zero times) | `range(0, len(nums), 2)` = 0,2,4… · `range(len(nums), 2)` = start 4, stop 2 = empty |
 | One answer per test case (FLAG) | 🟡 new 10-26 | `ok = True` → on failure `ok = False; break` → after the loop `print("Yes" if ok else "No")` |
 | Crash or not? | 🟡 variety quiz 10-28: `"abc"[5:]` (slice → `''`), `range(3, 3)` (→ `[]`), `int(" 8 ")` (→ 8) | empty results are answers, not crashes: `[]`, `''`, `-1`, `None`, `0` · numbers in `print` need no quotes |
@@ -591,3 +592,8 @@ for l in range(len(nums)):          # l = 0..5 (big list)
 - `IndexError: list index out of range` on `nums[2 * i]`: each pass eats TWO items, so the loop needs **half** as many passes. 4 items = 2 pairs, `i` stops at 1.
 - `append([value] * frequency)` put the whole list in as ONE item (`[[2], [4,4,4]]`). Needed `extend`, which pours the items in individually. Asked "how do we convert list to int?" — wrong mental model; nothing needed converting.
 - Reminder: `extend` was already in [lessons/add-remove-loop-book.md](lessons/add-remove-loop-book.md) §line 37 and [lessons/python-reference.md](lessons/python-reference.md) — read before reaching for a conversion.
+
+### 2026-12-23 · LeetCode 1684 Count the Number of Consistent Strings
+- `{allowed}` made a set holding ONE item (the whole string `'ab'`), so `letter in dictionary` was always False and the answer was 0. Needed `set(allowed)` → `{'a', 'b'}`, which splits the string into characters.
+- Logic itself was right first time (FLAG pattern, reset per word, `break` on the first bad letter) — only the set-building line was wrong.
+- Named a set `dictionary`. Name things for what they are, or the wrong mental model follows.
