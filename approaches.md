@@ -33,6 +33,7 @@
 | **ALL PAIRS (i < j)** | Nested loops over every two positions; `i < j` (filter, or inner loop starting at `i + 1`) counts each pair once and never pairs a position with itself | 1512 |
 | **PARALLEL LISTS, SAME INDEX** | Two lists line up by position (item `i` of one goes with item `i` of the other); loop over `range(len(a))` and use `a[i]` and `b[i]` together | 1450 |
 | **LOOP TO THE LONGER, GUARD EACH SIDE** | When two sequences have different lengths, loop to the longer one and check `if i < len(a)` for each sequence on its own (or loop to the shorter and slice the leftover after the loop with `s[shorter:]`) | 1768 |
+| **WRITE POINTER** | One pointer reads every item, a second pointer says where the next *kept* item is written; the gap between them is the junk you are dropping | 283 (push the zeros back, O(n), O(1) space) |
 
 ## ⚖️ How to judge an approach
 1. **Correct?** Does it handle the tricky inputs (duplicates, uppercase, empty, the smallest and largest values)?
@@ -1163,3 +1164,11 @@ Works, but goes through the sentence 5 times and repeats itself. **A is better.*
 - **Streak alternate (the STEP plan):** `streak += 1` for each odd, `streak = 0` for each even, return `True` when `streak == 3`. Same answer, and it reads like the 485 counter.
 - **Short arrays:** `range` is empty when `len(arr) < 3`, so the loop never runs and the answer is `False`, with no index error.
 - **Pattern:** FIXED-WIDTH WINDOW (look at 3 neighbours at a time, stop the loop early enough that `i + 2` stays in range).
+
+## LeetCode 283. Move Zeroes (Easy) · 2026-12-24
+- **Own way (Accepted 75/75, 716 ms, beats 6.41%):** for each `0`, `nums.append(nums[i])` then `nums.remove(nums[i])`. The zero travels to the back and the rest slides left, so the order survives. It is genuinely correct — when the loop reaches `i`, every earlier zero is already at the back, so "the first `0` in the list" is the one at `i` (brute-tested on 3000 random lists).
+- **Why only 6.41%:** `.remove()` searches the list *and* shifts every item after it one step left. Each zero costs O(n), so the whole thing is O(n²). That is the 716 ms.
+- **Alternate (easy to read):** `kept = [x for x in nums if x != 0]`, then `nums[:] = kept + [0] * (len(nums) - len(kept))`. O(n) time, O(n) extra space. **`nums[:] = ...` is the in-place part — plain `nums = ...` would only rebind the name and the judge would see no change.**
+- **Optimal (the interview answer):** **WRITE POINTER**. Walk once; every non-zero gets written at `nums[write]` and `write += 1`; after the walk fill `write..end` with zeros. O(n) time, O(1) space.
+- **One-pass variant:** swap instead of overwrite — `nums[write], nums[read] = nums[read], nums[write]` — the zero sitting at `write` gets thrown back to `read`, so no second fill loop is needed.
+- **Pattern:** WRITE POINTER (same family as TWO POINTERS, but both move forward: one reads, one writes). Reuse it for 26 Remove Duplicates, 27 Remove Element, 844 Backspace String Compare.
