@@ -151,6 +151,7 @@
 | 2026-12-13 | 2119. A Number After a Double Reversal | ✅ Easy (first try: `.reverse()` on a string, then leading zeros returned on the second reversal; fixed by converting to int between reversals; Accepted 129/129, 0 ms). No named pattern
 | 2026-12-14 | 1550. Three Consecutive Odds | ✅ Easy (own index loop `range(len(arr) - 2)` with three odd checks joined by `and`; Accepted). FIXED-WIDTH WINDOW
 | 2026-12-24 | 283. Move Zeroes | ✅ Easy (own append+remove, Accepted 75/75 but 716 ms / beats 6.41% — O(n²) because `.remove()` shifts; learned the O(n) **WRITE POINTER** version). WRITE POINTER
+| 2026-12-27 | 🏆 Weekly 534 Q1. Maximum Reachable Level | ✅ Easy, 3 pt, **solved solo in the contest** (own simulation loop with a running `time` + `break` once the next level will not fit). Learned the O(1) **BUY IN BULK** version (`min(want, t // rate)` per price band) and binary search on the answer. BANDED COUNTING
 
 **Queue:** see dated list in [schedule.md](schedule.md). Order: 1672 Richest Customer Wealth → 412 Fizz Buzz → 1342 Steps to Zero → 9 Palindrome Number → 58 Length of Last Word → 1512 Good Pairs → 1 Two Sum → 1920 Build Array from Permutation → 771 Jewels and Stones
 
@@ -188,6 +189,7 @@ Full plan: **[schedule.md](schedule.md)**: lessons Day 07–20 before 3 Nov, the
 ## 🎯 Long-term goals
 - ⭐⭐⭐⭐ 4th HackerRank Python star ✅ (26 Oct, 260/400 points) → next: ⭐⭐⭐⭐⭐ gold at 400 points
 - 🏆 LeetCode Biweekly 196 (Sat 21 Nov) + Weekly 529 (Sun 22 Nov): ✅ **Q1 solo in both** (4116, 4120). Next goal: **Q2 in a contest**
+- 🏆 LeetCode Biweekly 198 (19 Dec) + Weekly 534 (Sun 27 Dec): ✅ **Q1 solo in both**. That is 4 contests in a row with Q1 — the standing goal is still **Q2 in a contest** (upsolve 534 Q2 this week)
 - 🏆 LeetCode Weekly 526 (Sun 1 Nov): ✅ **Q1 solved solo, no AI** (4097, Accepted first try). Upsolve later, once the topics are learned: 4098 GCD-Connected Array (Medium, gcd + maths), 4099 Sort With Locked Indices (Medium, swaps/sorting), 4100 Even XOR Parity path (Hard, trees + bits)
 - 🏆 **HackerRank Orchestrate (next edition): Sat 12 Dec 2026, 6 PM IST** (24 h, build an agent). Goal: **top 5%** (last time 55.6, rank 1195/4646). Train the weak parts: AI judge interview (8.7/30), chat transcript (3.7/10), code (14.7/30)
 - 🧪 micro1 Eval Hackathon (HackerRank): open 30 Oct 12:45 PM → 9 Nov 10:45 AM IST, 2 questions (file upload + subjective). Finish **before 3 Nov** (vacation = phone only)
