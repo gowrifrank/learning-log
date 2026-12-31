@@ -54,7 +54,7 @@ uv run pytest -x --pdb    # stop at the first failure and open the debugger ther
 
 When something fails, pytest shows both sides:
 
-```py
+```sh
 >       assert bill(10) == 10 * 12
 E       assert 108 == 120
 E        +  where 108 = bill(10)
