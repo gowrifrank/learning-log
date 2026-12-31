@@ -54,6 +54,14 @@
 | next | **AI From Scratch ch 1** (one chapter a day) + **AI Mastery L0 mission** (the two-minute talk) | ⏳ |
 | next | AI Mastery L2 needs Ollama (home PC, or any machine): `ollama pull gemma4:e2b` | later |
 
+## 📚 Big study books (living documents, [books/](books/README.md))
+> A book that exists is not a chapter that is learned: a chapter counts when its quiz is answered without looking and its program was changed and run.
+
+| Book | State | Chapters learned |
+|---|---|---|
+| Robots From Zero (robotics & physical AI) | ✅ first edition 2026-12-31: 78 chapters, A4 + phone PDF | 0 / 78 |
+| Python From Zero (from "what is Python?" to high-level DSA) | being written | – |
+
 ## ⏱ Weekly hours (target: 10–12 h on weekdays, weekends = bonus)
 | Week | Dates | Weekday h | Weekend h (bonus) | Topics covered | Backlog |
 |---|---|---|---|---|---|
