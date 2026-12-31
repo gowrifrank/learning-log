@@ -199,11 +199,11 @@ Call `hash("chai")` in two different runs of Python and you get two different nu
 :::
 
 ::: can I can …
-- [ ] build a small hash table and explain every line
-- [ ] name the two rules for keys
-- [ ] solve Two Sum in one loop and say why it's correct
-- [ ] find a good key for grouping
-- [ ] say when a dict is the wrong tool
+- build a small hash table and explain every line
+- name the two rules for keys
+- solve Two Sum in one loop and say why it's correct
+- find a good key for grouping
+- say when a dict is the wrong tool
 :::
 
 ::: quiz

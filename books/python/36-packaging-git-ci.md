@@ -126,7 +126,7 @@ The ten commands for 95 % of all days:
 | throw away a change I have not saved | `git restore bill.py` |
 | undo an old commit with a new one | `git revert <number>` |
 
-A commit points to the one before it. A **branch** is nothing but a sticky note with a name on one commit. So the whole history is a graph, and in part 6 you'll learn to walk through graphs:
+A commit points to the one before it. A **branch** is nothing but a sticky note with a name on one commit. So the whole history is a graph, and in chapter 61 you'll learn to walk through graphs:
 
 ```svg
 <svg viewBox="0 0 640 170" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="14">
@@ -218,11 +218,11 @@ Take one of your own small programs. `uv init --lib`, move the code in, write tw
 :::
 
 ::: can I can …
-- [ ] name the job of `pyproject.toml` and the job of the lock file
-- [ ] build a wheel and read its file name
-- [ ] explain working folder, stage, commit and remote
-- [ ] solve a merge conflict without fear
-- [ ] say what CI does and why tests also run on a stranger's computer
+- name the job of `pyproject.toml` and the job of the lock file
+- build a wheel and read its file name
+- explain working folder, stage, commit and remote
+- solve a merge conflict without fear
+- say what CI does and why tests also run on a stranger's computer
 :::
 
 ::: quiz

@@ -198,10 +198,10 @@ Key words: **"prefix"**, **"starts with"**, **"autocomplete"**, **"many words at
 :::
 
 ::: can I can …
-- [ ] draw a trie for five words, with end signs
-- [ ] write `add` and `walk` by heart
-- [ ] say when a set is better, and when a sorted list is
-- [ ] explain why one trie finds a thousand words in a single walk
+- draw a trie for five words, with end signs
+- write `add` and `walk` by heart
+- say when a set is better, and when a sorted list is
+- explain why one trie finds a thousand words in a single walk
 :::
 
 ::: quiz

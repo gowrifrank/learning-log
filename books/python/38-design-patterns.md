@@ -29,7 +29,7 @@ def price(total, kind):
     # ... and with every idea one more
 ```
 
-After: every rule is a function. Functions are things you can pass on (chapter 17):
+After: every rule is a function. Functions are things you can pass on (chapter 16):
 
 ```python
 from typing import Callable
@@ -216,11 +216,11 @@ A drinks machine. Which states does it have? Which events? Draw the table like t
 :::
 
 ::: can I can …
-- [ ] explain cohesion and coupling with the stall
-- [ ] replace a mountain of `if` with functions or a register
-- [ ] hand in a dependency from outside and test with a fake one
-- [ ] draw a state machine as a table
-- [ ] say when a pattern would be too much
+- explain cohesion and coupling with the stall
+- replace a mountain of `if` with functions or a register
+- hand in a dependency from outside and test with a fake one
+- draw a state machine as a table
+- say when a pattern would be too much
 :::
 
 ::: quiz

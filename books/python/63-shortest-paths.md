@@ -11,7 +11,7 @@ BFS would have taken the hill: only one edge. As soon as the edges have **length
 
 Imagine water that runs out of the start through all the pipes, everywhere equally fast. It reaches the nearest place first, then the next nearest … Whenever it arrives somewhere **for the first time**, that was the shortest way there.
 
-In code: a **heap** (chapter 54) always gives you the place with the smallest distance. It's finished for good. From there, look at whether its neighbours have now got cheaper.
+In code: a **heap** (chapter 54) always gives you the place with the smallest distance. It's finished for good. From there, look at whether its neighbours have now got cheaper (this is called **relaxing**).
 
 ```python
 import heapq
@@ -209,10 +209,10 @@ Say why no negative edges are allowed. That's the favourite follow-up question.
 :::
 
 ::: can I can …
-- [ ] write Dijkstra with a heap by heart
-- [ ] explain the line `if d > dist[here]: continue`
-- [ ] get the way itself, not only its length
-- [ ] choose the right one from the table
+- write Dijkstra with a heap by heart
+- explain the line `if d > dist[here]: continue`
+- get the way itself, not only its length
+- choose the right one from the table
 :::
 
 ::: quiz

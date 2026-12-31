@@ -1,4 +1,4 @@
-# Strings: beads on a thread
+# Strings again: a chain that nobody may change
 > A text is a row of characters that nobody may change. Both halves of this sentence matter.
 
 ::: story The bead chain
@@ -187,11 +187,11 @@ You should also be able to do this **without** `groupby`: remember the current c
 :::
 
 ::: can I can …
-- [ ] explain why building in a loop with `+` can be slow
-- [ ] turn a letter into 0 to 25 and back
-- [ ] check palindromes from outside and find them from inside
-- [ ] read a number with several digits by hand
-- [ ] ask the right questions about the characters
+- explain why building in a loop with `+` can be slow
+- turn a letter into 0 to 25 and back
+- check palindromes from outside and find them from inside
+- read a number with several digits by hand
+- ask the right questions about the characters
 :::
 
 ::: quiz

@@ -3,7 +3,7 @@
 | Book | Read on a computer or print (A4) | Read on a phone |
 |---|---|---|
 | **Robots From Zero**: robotics and physical AI, from the first day to expert | [pdf/Robotics-Physical-AI-Zero-to-Expert.pdf](pdf/Robotics-Physical-AI-Zero-to-Expert.pdf) | [phone edition](pdf/Robotics-Physical-AI-Zero-to-Expert-Phone.pdf) |
-| **Python From Zero**: from "what is Python?" to high-level data structures and algorithms | being written | being written |
+| **Python From Zero**: from "what is Python?" to high-level data structures and algorithms | [pdf/Python-Zero-to-DSA-Expert.pdf](pdf/Python-Zero-to-DSA-Expert.pdf) | [phone edition](pdf/Python-Zero-to-DSA-Expert-Phone.pdf) |
 
 GitHub shows only a part of a large PDF. Use the download button at the top right of the file page.
 

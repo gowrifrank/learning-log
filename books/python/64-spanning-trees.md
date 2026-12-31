@@ -157,10 +157,10 @@ Say: "This is a minimum spanning tree. I'll take Kruskal, because I already have
 :::
 
 ::: can I can …
-- [ ] say in one sentence what an MST is, and how it differs from the shortest way
-- [ ] write Kruskal with union-find
-- [ ] change one line in Dijkstra so that it becomes Prim
-- [ ] explain the trick with the invented node
+- say in one sentence what an MST is, and how it differs from the shortest way
+- write Kruskal with union-find
+- change one line in Dijkstra so that it becomes Prim
+- explain the trick with the invented node
 :::
 
 ::: quiz

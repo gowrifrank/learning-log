@@ -129,7 +129,7 @@ print(inversions([2, 4, 1, 3, 5]), inversions([5, 4, 3, 2, 1]), inversions([10**
 3 10 1
 ```
 
-The trick **compression** is worth its weight in gold: if only the order counts, replace giant numbers by their ranks. (With merge sort from chapter 44 it works, too.)
+The trick **compression** is worth its weight in gold: if only the order counts, replace giant numbers by their ranks. (With merge sort from chapter 50 it works, too.)
 
 ## How much does it bring?
 
@@ -191,10 +191,10 @@ Rarely asked, but it impresses. Often it's enough to say: "With a Fenwick tree b
 :::
 
 ::: can I can …
-- [ ] say what running totals can't do
-- [ ] draw a segment tree for 8 numbers and mark the boxes for a question
-- [ ] write the Fenwick tree by heart
-- [ ] explain compression
+- say what running totals can't do
+- draw a segment tree for 8 numbers and mark the boxes for a question
+- write the Fenwick tree by heart
+- explain compression
 :::
 
 ::: quiz

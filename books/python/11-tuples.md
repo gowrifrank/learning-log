@@ -13,7 +13,7 @@ A parcel lies on the platform. On its label: *weight 4 kg, from Chennai, to Madu
 "Because then everybody can trust the label."
 :::
 
-A **tuple** is like a list with a seal. Values in order, but it cannot be changed.
+A **tuple** is like a list with a seal. Values in order, but it cannot be changed. The technical word for that is **immutable**.
 
 ```python
 parcel = (4, "Chennai", "Madurai")

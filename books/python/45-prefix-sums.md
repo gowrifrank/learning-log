@@ -157,10 +157,10 @@ Prefix sums are for data that **stays as it is**. If a single number in front ch
 :::
 
 ::: can I can …
-- [ ] explain the kilometre stones and the leading 0
-- [ ] solve "pieces with sum k" with a dict and say why the window fails
-- [ ] calculate the sum of a rectangle with four look-ups
-- [ ] use a difference array for many "from a to b" changes
+- explain the kilometre stones and the leading 0
+- solve "pieces with sum k" with a dict and say why the window fails
+- calculate the sum of a rectangle with four look-ups
+- use a difference array for many "from a to b" changes
 :::
 
 ::: quiz

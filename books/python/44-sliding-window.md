@@ -159,10 +159,10 @@ Key words: **"substring"**, **"subarray"**, **"in a row"**, together with *longe
 :::
 
 ::: can I can …
-- [ ] write the recipe from memory
-- [ ] say when I write down the best: for "longest" after the while, for "shortest" inside it
-- [ ] explain why it's O(n) although there are two loops
-- [ ] say why negative numbers spoil it
+- write the recipe from memory
+- say when I write down the best: for "longest" after the while, for "shortest" inside it
+- explain why it's O(n) although there are two loops
+- say why negative numbers spoil it
 :::
 
 ::: quiz

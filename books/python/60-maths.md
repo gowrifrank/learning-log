@@ -214,10 +214,10 @@ Not much maths is asked, but almost always one of these things: remainder, gcd, 
 :::
 
 ::: can I can …
-- [ ] calculate the gcd of 84 and 36 on paper
-- [ ] explain why x¹⁰⁰⁰ only takes about 10 squarings
-- [ ] build a sieve and say why you may stop at √n
-- [ ] say when n!, when "n over k" and when 2ⁿ is the answer
+- calculate the gcd of 84 and 36 on paper
+- explain why x¹⁰⁰⁰ only takes about 10 squarings
+- build a sieve and say why you may stop at √n
+- say when n!, when "n over k" and when 2ⁿ is the answer
 :::
 
 ::: quiz

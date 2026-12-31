@@ -60,7 +60,7 @@
 | Book | State | Chapters learned |
 |---|---|---|
 | Robots From Zero (robotics & physical AI) | ✅ first edition 2026-12-31: 78 chapters, A4 + phone PDF | 0 / 78 |
-| Python From Zero (from "what is Python?" to high-level DSA) | being written | – |
+| Python From Zero (from "what is Python?" to high-level DSA) | ✅ first edition 2026-12-31: 77 chapters, A4 + phone PDF | 0 / 77 |
 
 ## ⏱ Weekly hours (target: 10–12 h on weekdays, weekends = bonus)
 | Week | Dates | Weekday h | Weekend h (bonus) | Topics covered | Backlog |

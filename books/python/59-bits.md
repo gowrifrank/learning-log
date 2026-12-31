@@ -213,11 +213,11 @@ Key words: **"without extra memory"**, **"appears twice except one"**, **"power 
 :::
 
 ::: can I can …
-- [ ] turn 153 into binary and back on paper
-- [ ] test, set, delete and flip a bit
-- [ ] explain why XOR finds the lonely number
-- [ ] say what `x & (x − 1)` and `x & −x` do
-- [ ] write a set as a number
+- turn 153 into binary and back on paper
+- test, set, delete and flip a bit
+- explain why XOR finds the lonely number
+- say what `x & (x − 1)` and `x & −x` do
+- write a set as a number
 :::
 
 ::: quiz

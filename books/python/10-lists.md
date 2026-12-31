@@ -27,7 +27,7 @@ Asha Chen 3
 serving Old lady | still waiting: ['Asha', 'Chen', 'Devi']
 ```
 
-Positions and cutting work exactly as with strings: `queue[1]`, `queue[-2:]`, `queue[::-1]`. One big difference: a list **can be changed**.
+Positions and cutting (slices) work exactly as with strings: `queue[1]`, `queue[-2:]`, `queue[::-1]`. One big difference: a list **can be changed**.
 
 ```python
 prices = [12, 20, 5]

@@ -178,10 +178,10 @@ print(peak([1, 2, 1, 3, 5, 6, 4]), round(root(2), 10))
 :::
 
 ::: can I can …
-- [ ] write `first_yes` from memory
-- [ ] find the no-no-yes-yes question in a problem
-- [ ] explain "search the answer" with Koko
-- [ ] say when `insort` is slow anyway
+- write `first_yes` from memory
+- find the no-no-yes-yes question in a problem
+- explain "search the answer" with Koko
+- say when `insort` is slow anyway
 :::
 
 ::: quiz

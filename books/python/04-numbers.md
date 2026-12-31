@@ -80,7 +80,7 @@ print(-7 // 2, -7 % 2)       # careful: floor means DOWN, not "towards zero"
 
 ## int and float
 
-| | `int` | `float` |
+| | `int` (integer) | `float` |
 |---|---|---|
 | Example | `47` | `12.5` |
 | Size | as long as you like | about 16 digits |

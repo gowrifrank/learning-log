@@ -42,7 +42,7 @@ print(list(last))
 
 ## What queues are for
 
-**Somebody makes work, somebody does work, not at the same speed.** Between them stands a queue. Printers, message services, the orders of a shop, video calls. In Python between threads: `queue.Queue` (chapter 34), between asyncio tasks: `asyncio.Queue`.
+**Somebody makes work, somebody does work, not at the same speed.** Between them stands a queue. Printers, message services, the orders of a shop, video calls. In Python between threads: `queue.Queue` (chapter 32), between asyncio tasks: `asyncio.Queue`.
 
 And in DSA: **breadth-first search**. Look at everything that's one step away first, then everything two steps away, then three … Like a wave in water. You'll need it from chapter 61. Here's a first taste: how many steps does it take in a maze?
 
@@ -138,10 +138,10 @@ The largest in the moving window (chapter 44) is a deque in which the useless on
 :::
 
 ::: can I can …
-- [ ] explain LIFO and FIFO with plates and tea
-- [ ] say why `pop(0)` is slow
-- [ ] build a ring with `%`
-- [ ] explain why a queue finds the shortest way
+- explain LIFO and FIFO with plates and tea
+- say why `pop(0)` is slow
+- build a ring with `%`
+- explain why a queue finds the shortest way
 :::
 
 ::: quiz

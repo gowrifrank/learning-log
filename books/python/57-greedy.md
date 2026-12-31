@@ -200,10 +200,10 @@ Say your greedy rule out loud, then **attack it yourself**: "Let me look for a c
 :::
 
 ::: can I can …
-- [ ] say in one sentence what greedy is
-- [ ] give an example where it's wrong
-- [ ] explain "earliest end first" with the exchange argument
-- [ ] test a greedy idea against a slow, certain version
+- say in one sentence what greedy is
+- give an example where it's wrong
+- explain "earliest end first" with the exchange argument
+- test a greedy idea against a slow, certain version
 :::
 
 ::: quiz

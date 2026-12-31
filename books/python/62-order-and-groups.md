@@ -9,7 +9,7 @@ There are several right orders. And if somebody wrote *pour → stove*? Then **n
 
 ## Topological sorting
 
-Given: arrows "a before b". Wanted: an order in which all arrows point forwards.
+Given: arrows "a before b". Wanted: an order in which all arrows point forwards, a **topological order**.
 
 The simplest idea in the world (Kahn, 1962): whoever has **no open condition** can go. Do it, cross out its arrows, now others are free.
 
@@ -209,10 +209,10 @@ Key words: **"prerequisite"**, **"depends on"**, **"in which order"** → topolo
 :::
 
 ::: can I can …
-- [ ] write Kahn's algorithm and say how it notices a cycle
-- [ ] explain the three colours
-- [ ] write union-find by heart, with both tricks
-- [ ] decide between BFS and union-find
+- write Kahn's algorithm and say how it notices a cycle
+- explain the three colours
+- write union-find by heart, with both tricks
+- decide between BFS and union-find
 :::
 
 ::: quiz

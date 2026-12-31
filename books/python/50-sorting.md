@@ -61,6 +61,8 @@ print(insertion(t), selection(t) == bubble(t) == sorted(t))
 
 ## Merge sort: divide, sort, zip
 
+The plan behind it has a name of its own: **divide and conquer**.
+
 ```python
 def merge_sort(a):
     if len(a) < 2: return a
@@ -215,11 +217,11 @@ Often sorting is only the **preparation**: afterwards two pointers, intervals, g
 :::
 
 ::: can I can …
-- [ ] use `key=` with several criteria
-- [ ] explain "stable" with an example
-- [ ] write merge sort from memory
-- [ ] say why quick sort picks its pivot at random
-- [ ] explain why comparing can't be faster than n log n
+- use `key=` with several criteria
+- explain "stable" with an example
+- write merge sort from memory
+- say why quick sort picks its pivot at random
+- explain why comparing can't be faster than n log n
 :::
 
 ::: quiz

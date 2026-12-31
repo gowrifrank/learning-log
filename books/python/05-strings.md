@@ -35,6 +35,8 @@ The last index is always `len(word) - 1`. Eight wagons, last index 7. If you ask
 
 ## Cutting: `[start:stop:step]`
 
+A piece cut out like this is called a **slice**.
+
 ```python
 print(word[0:4])       # from 0 up to, but NOT including, 4
 print(word[4:])        # from 4 to the end

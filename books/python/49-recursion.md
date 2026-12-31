@@ -194,10 +194,10 @@ Say these three sentences and everyone relaxes: *"The function returns … for t
 :::
 
 ::: can I can …
-- [ ] name the two parts of a recursion
-- [ ] explain the pile of paper and `RecursionError`
-- [ ] say what "assume it already works" means, using the towers of Hanoi
-- [ ] work out the cost: sheets × work
+- name the two parts of a recursion
+- explain the pile of paper and `RecursionError`
+- say what "assume it already works" means, using the towers of Hanoi
+- work out the cost: sheets × work
 :::
 
 ::: quiz

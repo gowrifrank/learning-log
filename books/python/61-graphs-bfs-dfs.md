@@ -241,11 +241,11 @@ Say first: "What's a node? What's an edge? Directed? Can there be several separa
 :::
 
 ::: can I can …
-- [ ] build an adjacency list from a list of edges
-- [ ] write BFS with distances by heart
-- [ ] say when BFS and when DFS
-- [ ] see a grid or a puzzle as a graph
-- [ ] explain why "seen" is marked when putting in
+- build an adjacency list from a list of edges
+- write BFS with distances by heart
+- say when BFS and when DFS
+- see a grid or a puzzle as a graph
+- explain why "seen" is marked when putting in
 :::
 
 ::: quiz

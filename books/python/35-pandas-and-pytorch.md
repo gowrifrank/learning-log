@@ -98,7 +98,7 @@ milk    135  135.0      1
 ```
 
 ::: fun You have done this by hand
-`groupby` + `sum` is the counting dictionary of chapter 13: `total[drink] += rupees`. Write it once by yourself, then never again.
+`groupby` + `sum` is the counting dictionary of chapter 12: `total[drink] += rupees`. Write it once by yourself, then never again.
 :::
 
 A **pivot table** is a groupby with two questions, one down the side and one across the top:
@@ -242,11 +242,11 @@ Swap `Linear(1, 1)` for a big network and the taxi rides for pictures, and the l
 :::
 
 ::: can I can …
-- [ ] load a table, look at it with `head`, `info`, `describe`, and find its holes
-- [ ] filter rows, add a column and sort
-- [ ] hear "per" or "each" and answer with `groupby`
-- [ ] merge two tables and check the number of rows
-- [ ] explain training in four steps, with the taxi
+- load a table, look at it with `head`, `info`, `describe`, and find its holes
+- filter rows, add a column and sort
+- hear "per" or "each" and answer with `groupby`
+- merge two tables and check the number of rows
+- explain training in four steps, with the taxi
 :::
 
 ::: quiz

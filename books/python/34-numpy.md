@@ -22,7 +22,7 @@ print(a.dtype, a.shape, np.array([1, 2.5]).dtype)
 int64 (3,) float64
 ```
 
-There is no loop. `a * 2` means *each one times two*. (A list would do something else: `[12, 15] * 2` is the list twice.)
+There is no loop. `a * 2` means *each one times two*. One order for the whole row instead of a loop: that's called **vectorising**. (A list would do something else: `[12, 15] * 2` is the list twice.)
 
 ## Picking and choosing
 

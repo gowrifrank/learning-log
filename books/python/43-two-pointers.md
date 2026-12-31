@@ -177,10 +177,10 @@ A tortoise takes one step, a hare two. In a circle the hare catches up with the 
 :::
 
 ::: can I can …
-- [ ] explain why the two fingers never miss a pair
-- [ ] solve 3Sum without doubles
-- [ ] say why the lower wall moves
-- [ ] tell the five kinds apart
+- explain why the two fingers never miss a pair
+- solve 3Sum without doubles
+- say why the lower wall moves
+- tell the five kinds apart
 :::
 
 ::: quiz

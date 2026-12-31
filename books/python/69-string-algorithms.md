@@ -99,7 +99,7 @@ print(same_windows("chaiandchaiandtea", 7))
 Different words can by chance get the same number (a **collision**). With a remainder of about 2⁶¹ it's extremely rare, with a small one like 1,000,007 it really happens. So compare afterwards, or calculate with two different remainders.
 :::
 
-Where you need it: a virus scanner searches for thousands of patterns at once, `rsync` finds moved blocks, plagiarism checkers compare essays. And together with **binary search over the answer** (chapter 43): *the longest piece that occurs twice* (1044).
+Where you need it: a virus scanner searches for thousands of patterns at once, `rsync` finds moved blocks, plagiarism checkers compare essays. And together with **binary search over the answer** (chapter 51): *the longest piece that occurs twice* (1044).
 
 ## Z: how much looks like the beginning?
 
@@ -208,10 +208,10 @@ KMP by heart is rarely expected. Explain the **idea** ("the pattern knows its ow
 :::
 
 ::: can I can …
-- [ ] work out the borders of "aabaaab" on paper
-- [ ] explain why KMP never goes back in the text
-- [ ] move a rolling number by one letter
-- [ ] write "from the middle outwards" with both kinds of middles
+- work out the borders of "aabaaab" on paper
+- explain why KMP never goes back in the text
+- move a rolling number by one letter
+- write "from the middle outwards" with both kinds of middles
 :::
 
 ::: quiz

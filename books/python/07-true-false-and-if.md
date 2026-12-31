@@ -11,7 +11,7 @@ Uncle Raju has rules, and he applies them without thinking:
 
 ## Two values: True and False
 
-Every decision begins with a question that is either `True` or `False`. This type is called `bool`, after George Boole, who invented calculating with yes and no in 1847.
+Every decision begins with a question that is either `True` or `False`. This type is called `bool` (Boolean), after George Boole, who invented calculating with yes and no in 1847.
 
 ```python
 age = 4

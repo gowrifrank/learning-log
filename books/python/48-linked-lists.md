@@ -177,17 +177,17 @@ print(show(drop_nth_last(make([1, 2, 3, 4, 5]), 2)), "|", show(drop_nth_last(mak
 :::
 
 ::: can I can …
-- [ ] turn a chain round without help and draw every step
-- [ ] say what the dummy is good for
-- [ ] find the middle and a circle
-- [ ] say when a linked list is better than a list, and when it isn't
+- turn a chain round without help and draw every step
+- say what the dummy is good for
+- find the middle and a circle
+- say when a linked list is better than a list, and when it isn't
 :::
 
 ::: quiz
 Q: What does `head.next = before; after = head.next` do wrong?
 A: The arrow is turned before the rest is remembered. `after` then points backwards, and the rest is lost.
 Q: Why `slow is fast` and not `slow == fast`?
-A: We want to know whether it's the same *node*, not whether they hold the same value (chapter 16).
+A: We want to know whether it's the same *node*, not whether they hold the same value (chapter 31).
 Q: How long does it take to find item 500 in a chain?
 A: 500 steps. In a list: one.
 Q: Without a dummy, which case do people forget most often?

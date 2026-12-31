@@ -177,10 +177,10 @@ Key words: **"the k largest / smallest / most frequent / nearest"**, **"always t
 :::
 
 ::: can I can …
-- [ ] calculate the children and the parent of place i
-- [ ] explain climbing up and sinking down
-- [ ] say why a *min* heap finds the *largest* ones
-- [ ] build the two heaps for the median
+- calculate the children and the parent of place i
+- explain climbing up and sinking down
+- say why a *min* heap finds the *largest* ones
+- build the two heaps for the median
 :::
 
 ::: quiz

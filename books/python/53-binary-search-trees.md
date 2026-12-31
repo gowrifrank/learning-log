@@ -5,7 +5,7 @@
 In the library a sign hangs at every shelf: "Smaller numbers to the left, larger ones to the right." You ask at the first shelf, go left, ask, go right … After four signs you're standing in front of your book. And a new book? Follow the signs until there's an empty place. Put it there. Nobody has to move.
 :::
 
-The rule for **every** node: everything on the left is smaller, everything on the right is larger. Not only the children, but the **whole** side!
+The rule for **every** node: everything on the left is smaller, everything on the right is larger. Not only the children, but the **whole** side! That's a **binary search tree**, BST for short.
 
 ```python
 class Node:
@@ -194,10 +194,10 @@ print(height(balanced(list(range(500)))))
 :::
 
 ::: can I can …
-- [ ] draw the way to a number
-- [ ] take out a node with two children
-- [ ] explain why comparing only the children isn't enough
-- [ ] say when a search tree becomes slow and what helps
+- draw the way to a number
+- take out a node with two children
+- explain why comparing only the children isn't enough
+- say when a search tree becomes slow and what helps
 :::
 
 ::: quiz

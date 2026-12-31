@@ -60,7 +60,7 @@ From a million to a billion: way A needs a thousand times longer, way B only **t
 <g fill="none" stroke-width="3.5" stroke-linecap="round">
 <path d="M50 256H600" stroke="#76b900"/><path d="M50 258C90 246 200 240 600 234" stroke="#2fb5a8"/><path d="M50 260L600 160" stroke="#4aa3ff"/>
 <path d="M50 260C250 215 430 140 600 40" stroke="#f0a020"/><path d="M50 260C150 250 260 180 330 25" stroke="#ff6b6b"/><path d="M50 260C100 258 135 200 150 25" stroke="#c678dd"/></g>
-<g fill="currentColor"><text x="560" y="277">more n →</text><text x="160" y="36">O(2ⁿ)</text><text x="340" y="40">O(n²)</text><text x="505" y="66">O(n log n)</text><text x="540" y="156">O(n)</text><text x="535" y="226">O(log n)</text><text x="555" y="252" font-size="12">O(1)</text><text x="14" y="16">steps</text></g>
+<g fill="currentColor"><text x="560" y="277">more n →</text><text x="160" y="36">O(2ⁿ)</text><text x="340" y="40">O(n²)</text><text x="452" y="50">O(n log n)</text><text x="540" y="156">O(n)</text><text x="535" y="226">O(log n)</text><text x="555" y="252" font-size="12">O(1)</text><text x="14" y="16">steps</text></g>
 </svg>
 ```
 
@@ -173,11 +173,11 @@ Write down your guess: how much longer does `sorted` take with 1,000,000 numbers
 :::
 
 ::: can I can …
-- [ ] explain O(n) and O(log n) with the people on the platform
-- [ ] simplify `3n² + 100n + 7`
-- [ ] find the hidden loop in `if x in my_list`
-- [ ] tell from n ≤ 100,000 which ideas are too slow
-- [ ] say time and space for a piece of code, each with a reason
+- explain O(n) and O(log n) with the people on the platform
+- simplify `3n² + 100n + 7`
+- find the hidden loop in `if x in my_list`
+- tell from n ≤ 100,000 which ideas are too slow
+- say time and space for a piece of code, each with a reason
 :::
 
 ::: quiz

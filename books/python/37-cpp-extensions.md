@@ -202,11 +202,11 @@ It also runs without a graphics card, on the normal processor. And Warp can calc
 :::
 
 ::: can I can …
-- [ ] say in which order I try the turbos
-- [ ] explain why few big trips beat many small ones
-- [ ] read a nanobind module and find the serving hatch
-- [ ] name three dangers of C++ behind Python
-- [ ] explain a Warp kernel with "the work of one point"
+- say in which order I try the turbos
+- explain why few big trips beat many small ones
+- read a nanobind module and find the serving hatch
+- name three dangers of C++ behind Python
+- explain a Warp kernel with "the work of one point"
 :::
 
 ::: quiz

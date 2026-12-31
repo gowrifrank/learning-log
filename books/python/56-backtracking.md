@@ -245,11 +245,11 @@ print(brackets(3))
 (With texts you don't need to take anything back: `s + "("` is a **new** text, the old one stays as it was.)
 
 ::: can I can …
-- [ ] write the frame "choose, explore, un-choose" by heart
-- [ ] draw the decision tree for three items
-- [ ] explain why `now[:]` and not `now`
-- [ ] say when `i`, when `i + 1` and when `used`
-- [ ] estimate from n whether trying everything is possible
+- write the frame "choose, explore, un-choose" by heart
+- draw the decision tree for three items
+- explain why `now[:]` and not `now`
+- say when `i`, when `i + 1` and when `used`
+- estimate from n whether trying everything is possible
 :::
 
 ::: quiz

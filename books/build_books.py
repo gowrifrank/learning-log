@@ -13,7 +13,7 @@ Extra building blocks for the chapters:
   ```py       code that is only shown                  ```sh    terminal commands
   ```flow     "Title | small text" per line, "~ text" = the way back (a loop)
   ```layers   "Title | small text" per line, drawn as a stack
-  ```array    "3 7 1 | 0,2 | a=0 b=2"  numbers | cells to colour | pointers under the cells
+  ```array    "3 7 1 | 0,2 | a=0 b=2"  numbers | cells to colour | pointers under the cells (or a few words)
   ```tree     level order, "_" = no child: "8 3 10 1 6 _ 14 | 6,14"
   ```bars     "label | number | text"
   ```formula  a formula in large letters               ```svg    a drawing, put in as it is
@@ -122,6 +122,8 @@ hr{border:0;border-top:1px solid var(--line);margin:4mm 0}
 .cover .note{font-size:7.4pt;line-height:1.45;color:#87927f;max-width:170mm;margin:3mm 0 0}
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}.cover>div{position:relative;z-index:2}
 .cover:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#050705e8 0,#050705c4 24%,#05070500 42%,#05070500 82%,#050705d8 90%,#050705f2 100%)}
+.cover.low{padding-top:15mm}.cover.low h2{max-width:none;font-size:15.5pt}.cover.low .blurb{max-width:none;font-size:11.6pt;margin-top:4mm}
+.cover.low:after{background:linear-gradient(180deg,#050705 0,#050705f0 25%,#05070500 40%,#05070500 82%,#050705d8 90%,#050705f2 100%)}
 .toc{break-after:page}.toc h2{font-size:22pt;color:var(--green);margin-bottom:4mm}
 .toc h3{break-after:avoid;font-size:11.5pt;color:var(--c);margin:4.5mm 0 1.4mm;border-bottom:1px solid var(--line);padding-bottom:1mm}
 .toc h3 small{color:var(--muted);font-weight:400;float:right;font-size:8.5pt}
@@ -156,7 +158,7 @@ hr{border:0;border-top:1px solid var(--line);margin:4mm 0}
 .layers{margin:0 0 4mm;break-inside:avoid}.layers div{background:var(--panel2);border-left:4px solid var(--b);border-radius:1.4mm;padding:2mm 4mm;margin-bottom:1mm;font-weight:700;color:#fff}
 .arr{margin:0 0 4mm;break-inside:avoid;overflow:hidden}.arr .r{display:flex;justify-content:center}
 .arr .r span{width:11mm;text-align:center;font-size:8pt;color:var(--muted);min-height:4mm}.arr .v span{border:1px solid #46533f;background:var(--panel2);color:#fff;font:700 11pt/9mm "Ubuntu Mono",monospace;margin-right:-1px}
-.arr .v span.h{background:var(--c);color:#0a0c0a}.arr .p span{color:var(--c);font-weight:700;font-size:8.6pt}
+.arr .v span.h{background:var(--c);color:#0a0c0a}.arr .p span{color:var(--c);font-weight:700;font-size:8.6pt}.arr .cap{text-align:center;color:var(--c);font-weight:700;font-size:8.6pt}
 .bars{margin:0 0 4mm;break-inside:avoid;font-size:9.2pt}.bars div{display:flex;align-items:center;margin-bottom:1.2mm}
 .bars b{width:46mm;flex:none;font-weight:400;color:var(--text);padding-right:3mm;text-align:right}.bars i{display:block;height:4.6mm;background:var(--c);border-radius:0 1mm 1mm 0}.bars i{flex:none}.bars u{text-decoration:none;color:var(--muted);margin-left:2mm;flex:1;line-height:1.25}
 .fig{margin:0 0 4mm;text-align:center;break-inside:avoid}.fig svg{max-width:100%;height:auto}.fig text{font-family:Ubuntu,sans-serif}
@@ -168,7 +170,8 @@ PHONE = """
 @page{size:100mm 200mm;margin:7mm 6mm 10mm}
 body{font-size:10.6pt;line-height:1.55}.cover,.part{height:199.5mm;padding:12mm 9mm}.cover h1{font-size:30pt}.cover h2{font-size:13pt}.cover .blurb{font-size:10pt;margin-top:4mm}
 .cover{padding-bottom:7mm}.cover .facts{gap:1mm 5mm}.cover .facts b{font-size:11pt}.cover .facts span{font-size:7.4pt}.cover .note{font-size:5.8pt;margin-top:2mm}
-.cover img{top:auto;bottom:0;height:62%}.cover:after{background:linear-gradient(180deg,#050705 0,#050705 38.5%,#05070500 56%,#05070500 74%,#050705d8 84%,#050705f2 100%)}
+.cover.low{padding-top:10mm}.cover.low .tag{font-size:6.2pt;letter-spacing:1.4px}.cover.low h1{font-size:25pt;margin:3mm 0 2mm}.cover.low h2{font-size:11.5pt}.cover.low .blurb{font-size:8.8pt;margin-top:3mm}.cover img{top:auto;bottom:0;height:62%}.cover:after,.cover.low:after{background:linear-gradient(180deg,#050705 0,#050705 38.5%,#05070500 56%,#05070500 74%,#050705d8 84%,#050705f2 100%)}
+.cover.low img{height:56%;bottom:12%}.cover.low:after{background:linear-gradient(180deg,#050705 0,#050705 32%,#05070500 44%,#05070500 78%,#050705 87%,#050705 100%)}
 .part h1{font-size:25pt}.part ol{font-size:9.6pt;margin-top:4mm}.part ol li{margin-bottom:1mm}.part p{font-size:11pt}
 .chap>h1{font-size:19pt}.chap h2{font-size:13.5pt}pre{font-size:8.5pt;padding:2.4mm 2.6mm}table{font-size:8.3pt}th,td{padding:1.1mm 1.3mm;overflow-wrap:anywhere}
 .flow{flex-direction:column}.flow>div{flex:none}.flow>span{transform:rotate(90deg);line-height:1}.back{margin-top:0;border-top:1.5px dashed var(--c);border-radius:2mm}
@@ -234,13 +237,16 @@ def array(text: str) -> str:
         vals = cells.split()
         hi = {int(h) for h in hot.replace(" ", "").split(",") if h}
         under = {}
+        words = [p for p in ptr.split() if "=" not in p]
         for p in ptr.split():
             name, _, i = p.partition("=")
-            under.setdefault(int(i), []).append(name)
+            if i:
+                under.setdefault(int(i), []).append(name)
         row = lambda cls, f: f'<div class="r {cls}">' + "".join(f(i) for i in range(len(vals))) + "</div>"
         out.append('<div class="arr">' + row("", lambda i: f"<span>{i}</span>")
                    + row("v", lambda i: f'<span class="{"h" if i in hi else ""}">{html.escape(vals[i])}</span>')
-                   + (row("p", lambda i: f"<span>{'↑' + ','.join(under[i]) if i in under else ''}</span>") if under else "") + "</div>")
+                   + (row("p", lambda i: f"<span>{'↑' + ','.join(under[i]) if i in under else ''}</span>") if under else "")
+                   + (f'<div class="cap">{html.escape(" ".join(words))}</div>' if words else "") + "</div>")
     return "".join(out)
 
 
@@ -248,7 +254,7 @@ def tree(text: str) -> str:
     spec, _, hot = text.strip().partition("|")
     vals, hi = spec.split(), {h.strip() for h in hot.split(",")}
     depth = len(vals).bit_length()
-    w, dy = 460, 46
+    w, dy = max(460, 34 * 2 ** (depth - 1)), 46
     pos = {}
     for i in range(len(vals)):
         lvl = (i + 1).bit_length() - 1
@@ -270,7 +276,7 @@ def bars(text: str) -> str:
 
 
 def inline(text: str) -> str:
-    out = markdown.markdown(text)
+    out = markdown.markdown(re.sub(r"^(\d+)\. ", r"\1\\. ", text))  # an answer such as "4. Because" is no list
     return re.sub(r"^<p>|</p>$", "", out)
 
 
@@ -326,7 +332,7 @@ def render(text: str, answers: list | None = None, anchor: str = "") -> str:
     for _ in range(3):  # a box may hold a stashed fence
         out = re.sub(r"<p>\s*STASH(\d+)HSATS\s*</p>|STASH(\d+)HSATS", lambda m: stash[int(m.group(1) or m.group(2))], out)
     assert "STASH" not in out
-    return out
+    return re.sub(r"<t[dh][^>]*>.*?</t[dh]>", lambda m: m.group(0).replace(r"\|", "|"), out, flags=re.S)
 
 
 def chapters(book: str) -> list[dict]:
@@ -375,7 +381,7 @@ def page(book: str, pages: dict, phone: bool, tight: frozenset = frozenset()) ->
     quiz = sum(len(p) for _, p in answers)
     css = CSS.replace("BOOKTITLE", b["title"] + " · " + TODAY) + HtmlFormatter(style="monokai", nobackground=True).get_style_defs("pre") + (PHONE if phone else "")
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{b["title"]}</title><style>{css}</style></head><body>
-<section class="cover"><img src="{(HERE / "art" / ART[book][0]).as_uri()}" style="object-position:{ART[book][1]}"><div><div class="tag">{b["tag"]}</div><h1>{b["title"]}</h1><h2>{b["sub"]}</h2><p class="blurb">{b["blurb"]}</p></div>
+<section class="cover{' low' if book == "python" else ''}"><img src="{(HERE / "art" / ART[book][0]).as_uri()}" style="object-position:{ART[book][1]}"><div><div class="tag">{b["tag"]}</div><h1>{b["title"]}</h1><h2>{b["sub"]}</h2><p class="blurb">{b["blurb"]}</p></div>
 <div><div class="facts"><div><b>{len(chs)}</b><span>chapters</span></div><div><b>{round(words / 1000)}k</b><span>words</span></div><div><b>{quiz}</b><span>quiz questions</span></div><div><b>{TODAY}</b><span>this edition</span></div></div>
 <p class="note">{NOTE}</p></div></section>
 <nav class="toc" id="toc"><h2>Contents</h2>{"".join(toc)}</nav>{news(book)}{"".join(body)}</body></html>""", chs

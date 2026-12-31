@@ -216,7 +216,7 @@ Always the same first three sentences: "Are they sorted? Does touching count? Ma
 | 57 Insert Interval | before, touching, after |
 | 253 Meeting Rooms II | events or heap |
 | 435 Non-overlapping Intervals | sort by the end |
-| 452 Burst Balloons | the same, touching counts |
+| 452 Minimum Number of Arrows to Burst Balloons | the same, touching counts |
 | 986 Interval List Intersections | two fingers |
 | 729 / 731 My Calendar I, II | bisect / events |
 | 1094 Car Pooling | events with number of people |
@@ -225,10 +225,10 @@ Always the same first three sentences: "Are they sorted? Does touching count? Ma
 :::
 
 ::: can I can …
-- [ ] write "do they overlap?" in a single line
-- [ ] merge intervals and explain the `max`
-- [ ] count with +1 and −1 how many are there at the same time
-- [ ] say when to sort by start and when by end
+- write "do they overlap?" in a single line
+- merge intervals and explain the `max`
+- count with +1 and −1 how many are there at the same time
+- say when to sort by start and when by end
 :::
 
 ::: quiz

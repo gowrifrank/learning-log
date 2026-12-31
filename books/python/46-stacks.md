@@ -153,7 +153,7 @@ print(largest_rectangle([2, 1, 5, 6, 2, 3]), largest_rectangle([4, 4, 4]))
 bar 0 | 2 |
 bar 1 | 1 |
 bar 2 | 5 | in the rectangle
-bar 3 | 6 | in the rectangle: 2 wide × 5 high = 10
+bar 3 | 6 | in it too: 2 × 5 = 10
 bar 4 | 2 |
 bar 5 | 3 |
 ```
@@ -195,10 +195,10 @@ print(s.min(), s.pop(), s.min(), s.pop(), s.min())
 :::
 
 ::: can I can …
-- [ ] name three things that work like a stack (undo, brackets, function calls)
-- [ ] write the bracket check with all three errors
-- [ ] explain what lies on the pile in "next warmer day"
-- [ ] say why it's O(n)
+- name three things that work like a stack (undo, brackets, function calls)
+- write the bracket check with all three errors
+- explain what lies on the pile in "next warmer day"
+- say why it's O(n)
 :::
 
 ::: quiz

@@ -177,7 +177,7 @@ print(spiral(g))
 ```
 
 ::: warn The copy trap, one last time
-`g = [[0] * 3] * 3` creates **one** row and points to it three times (chapter 12). Correct: `[[0] * 3 for _ in range(3)]`.
+`g = [[0] * 3] * 3` creates **one** row and points to it three times (chapter 10). Correct: `[[0] * 3 for _ in range(3)]`.
 :::
 
 ## The favourite puzzle: product of all others
@@ -219,11 +219,11 @@ The processor never fetches a single number from memory, but always a neighbourh
 :::
 
 ::: can I can …
-- [ ] explain why `a[1000000]` is as fast as `a[0]`
-- [ ] say what amortised means, with the moving house
-- [ ] solve "zeros to the end" with two fingers
-- [ ] turn a grid by 90 degrees
-- [ ] ask the question "what do I need to know about everything behind me?"
+- explain why `a[1000000]` is as fast as `a[0]`
+- say what amortised means, with the moving house
+- solve "zeros to the end" with two fingers
+- turn a grid by 90 degrees
+- ask the question "what do I need to know about everything behind me?"
 :::
 
 ::: quiz

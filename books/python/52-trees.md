@@ -212,10 +212,10 @@ True
 :::
 
 ::: can I can …
-- [ ] say what comes out in pre-, in- and post-order for a small tree
-- [ ] write `floors` with a queue
-- [ ] answer the three questions for "is this tree balanced?"
-- [ ] explain why `diameter` returns something else than it's looking for
+- say what comes out in pre-, in- and post-order for a small tree
+- write `floors` with a queue
+- answer the three questions for "is this tree balanced?"
+- explain why `diameter` returns something else than it's looking for
 :::
 
 ::: quiz
